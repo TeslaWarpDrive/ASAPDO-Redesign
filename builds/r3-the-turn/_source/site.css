@@ -529,7 +529,7 @@ a.cred-in:hover .seal { box-shadow: inset 0 0 0 1.5px var(--blue-light); }
 .sc-ring-bg { stroke: rgba(169,181,255,.16); stroke-width: .6; stroke-dasharray: 1.2 2.2; }
 .sc-ring-draw { stroke: var(--blue-light); stroke-width: .9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 100px 100px; }
 .sc-core { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; text-align: center; gap: 6px; }
-.sc-year { font: 720 clamp(28px, 3.6vw, 50px)/1 var(--display); letter-spacing: -0.035em; color: #fff; }
+.sc-year { font: 720 max(20px, calc(var(--size) * .075))/1 var(--display); letter-spacing: -0.035em; color: #fff; }
 .sc-only { font: 600 clamp(15px, 1.4vw, 19px)/1.3 var(--sans); color: var(--blue-light); }
 .sc-core::before { content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--R) * 1.25); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(64,84,178,.38), transparent 68%); opacity: 1; transition: opacity .6s var(--ease); z-index: -1; }
 .sc.live:not(.sealed) .sc-core::before { opacity: .35; }
@@ -555,7 +555,7 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
 @media (max-width: 960px) {
   .sc-grid { grid-template-columns: 1fr; grid-template-areas: "head" "stage" "copy"; gap: 10px; }
   .sc .h-sec { max-width: 16ch; margin-bottom: 4px; }
-  .sc-stage { --size: min(78vw, 46svh, 520px); --ps: .74; margin: 8px 0 14px; }
+  .sc-stage { --size: min(78vw, 46svh, 520px); --ps: .64; margin: 8px 0 14px; }
   .sc.live .sc-legend { gap: 6px; }
   .sc.live .sc-legend li { font-size: 15px; grid-template-columns: 24px 1fr; gap: 10px; }
   .sc.live .sc-legend .sc-l, .sc.live .sc-more { display: none; }
@@ -563,7 +563,7 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
 }
 @media (max-width: 640px) {
   .sc-stage { --size: min(88vw, 47svh); --ps: .6; }
-  .sc-year { font-size: 27px; } .sc-only { font-size: 14px; }
+  .sc-only { font-size: 14px; }
   .sc .h-sec { font-size: 34px; }
   .sc-eyebrow { margin-bottom: 6px; }
 }
@@ -591,3 +591,12 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
 .creds-story .cred-in { flex-direction: column; align-items: flex-start; gap: 14px; }
 .creds-story .seal, .creds-foot .seal { width: 52px; height: 52px; }
 @media (max-width: 640px) { .creds-foot .seal { width: 44px; height: 44px; } }
+/* pinned showcase clears the floating header, and tightens on short desktop windows */
+.sc.live .sc-pin { padding-top: 84px; box-sizing: border-box; }
+@media (min-width: 961px) and (max-height: 860px) {
+  .sc.live .h-sec { font-size: clamp(34px, 6.2svh, 52px); margin-bottom: 14px; }
+  .sc.live .sc-legend { gap: 6px; } .sc.live .sc-legend li { font-size: 15px; line-height: 1.35; }
+  .sc.live .sc-more { margin-top: 12px; font-size: 15px; } .sc.live .sc-eyebrow { margin-bottom: 4px; }
+  .sc.live .sc-stage { --size: min(560px, 44vw, 64svh); --ps: .82; }
+}
+@media (min-width: 961px) and (max-height: 680px) { .sc.live .sc-legend .sc-l { display: none; } }

@@ -1,10 +1,10 @@
-// Round 3 rev 2: scrub the credentials showcase forward and back. node sc-check.mjs <width> <outprefix> [page] [rm]
+// Round 3 rev 2: scrub the credentials showcase forward and back. node sc-check.mjs <width[xheight]> <outprefix> [page] [rm]
 import puppeteer from 'puppeteer-core';
-const [, , w, out, pg = 'index.html', rm] = process.argv; const mob = +w < 600;
+const [, , wh, out, pg = 'index.html', rm] = process.argv; const [w, hh] = wh.split('x'); const mob = +w < 600;
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
 const p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
 if (rm) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-await p.setViewport({ width: +w, height: mob ? 844 : 900, isMobile: mob, hasTouch: mob });
+await p.setViewport({ width: +w, height: +hh || (mob ? 844 : 900), isMobile: mob, hasTouch: mob });
 await p.goto('http://127.0.0.1:8755/' + pg, { waitUntil: 'networkidle0' });
 if (rm) { await p.evaluate(() => document.querySelector('[data-sc]').scrollIntoView()); await new Promise(r => setTimeout(r, 800)); await p.screenshot({ path: `${out}-rm.jpg`, type: 'jpeg', quality: 60, fullPage: false }); const el = await p.$('[data-sc]'); await el.screenshot({ path: `${out}-rm-full.jpg`, type: 'jpeg', quality: 55 }); }
 else {
