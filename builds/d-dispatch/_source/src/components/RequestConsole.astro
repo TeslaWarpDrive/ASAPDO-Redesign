@@ -1,0 +1,122 @@
+---
+import { AREAS, ASSIGNMENTS, ROLES, SKILLS, SMS_CONSENT } from '../data';
+import SignalMap from './SignalMap.astro';
+
+interface Props { headingLevel?: 1 | 2; id?: string }
+const { headingLevel = 1, id = 'request' } = Astro.props;
+const H = headingLevel === 1 ? 'h1' : 'h2';
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const STEPS = ['Roles', 'Skills', 'Schedule', 'Assignment', 'Contact'];
+---
+<section class="console" id={id} aria-labelledby={`${id}-h`}>
+  <div class="ambient" data-ambient aria-hidden="true"></div>
+  <div class="console-grid">
+    <div class="panel glass rq" data-rq>
+      <div class="rq-head">
+        <H id={`${id}-h`} class="rq-title">Request apartment staff in about a minute.</H>
+        <div class="watch" aria-live="off">
+          <span class="mono label">Your time</span>
+          <span class="mono watch-face" data-watch>00:00</span>
+          <span class="watch-bar" aria-hidden="true"><span data-watch-bar></span></span>
+        </div>
+      </div>
+
+      <ol class="steps mono" aria-label="Request steps">
+        {STEPS.map((s, i) => <li data-step-dot={i} class={i === 0 ? 'is-on' : ''}><span>{String(i + 1).padStart(2, '0')}</span><span class="step-name">{s}</span></li>)}
+      </ol>
+
+      <form class="rq-form" novalidate aria-label="Staff request (design concept, sends nothing)">
+        <fieldset data-step="0">
+          <legend>Which roles do you need?</legend>
+          <div class="chips">
+            {ROLES.map((r) => <label class="chip"><input type="checkbox" name="role" value={r.name} /><span>{r.name}</span></label>)}
+          </div>
+          <div class="row">
+            <label class="field field--count">
+              <span>How many people</span>
+              <span class="stepper">
+                <button type="button" class="step-btn" data-count="-1" aria-label="One fewer">−</button>
+                <input type="number" name="count" min="1" max="50" value="1" inputmode="numeric" />
+                <button type="button" class="step-btn" data-count="1" aria-label="One more">+</button>
+              </span>
+            </label>
+          </div>
+          <p class="err" data-err hidden>Pick at least one role to continue.</p>
+        </fieldset>
+
+        <fieldset data-step="1">
+          <legend>Any extra skills? <span class="opt">Optional</span></legend>
+          <div class="chips">
+            {SKILLS.map((s) => <label class="chip"><input type="checkbox" name="skill" value={s} /><span>{s}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2">
+          <legend>When do you need them?</legend>
+          <div class="row">
+            <label class="field"><span>Start date</span><input type="date" name="start" /></label>
+            <label class="field"><span>Shift starts</span>
+              <select name="shift"><option>7:00 AM</option><option selected>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>Other</option></select>
+            </label>
+          </div>
+          <div class="days" role="group" aria-label="Days needed">
+            {DAYS.map((d, i) => <label class="chip chip--day"><input type="checkbox" name="day" value={d} checked={i < 5} /><span>{d}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3">
+          <legend>What kind of assignment, and where?</legend>
+          <div class="chips" role="radiogroup" aria-label="Assignment type">
+            {ASSIGNMENTS.map((a, i) => <label class="chip"><input type="radio" name="assignment" value={a} checked={i === 0} /><span>{a}</span></label>)}
+          </div>
+          <div class="row">
+            <label class="field"><span>Property area</span>
+              <select name="area" data-area>
+                {AREAS.map((a) => <option value={a.name}>{a.name}</option>)}
+              </select>
+            </label>
+            <label class="field"><span>Property name</span><input type="text" name="property" autocomplete="organization" /></label>
+          </div>
+          <p class="fine-print">4-hour minimum billed per assignment. Cancel by 6 PM the day before.</p>
+        </fieldset>
+
+        <fieldset data-step="4">
+          <legend>Who should we call back?</legend>
+          <div class="row">
+            <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required /></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+            <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="sms" /><span>{SMS_CONSENT}</span></label>
+          <p class="err" data-err hidden>Add your name and a valid email so the branch can reach you.</p>
+        </fieldset>
+
+        <div class="rq-nav">
+          <button type="button" class="key key--ghost" data-back hidden>Back</button>
+          <button type="button" class="key" data-next>Next</button>
+          <button type="button" class="key key--signal" data-route hidden>Route my request</button>
+        </div>
+      </form>
+
+      <div class="rq-done" data-done hidden tabindex="-1">
+        <p class="mono label" data-scramble>Request routed</p>
+        <p class="rq-done-line"><span data-done-branch></span> will take it from here.</p>
+        <p class="dim">Design concept: nothing was sent. On the live site this would reach the branch, and a recruiter would call you back. Need someone today? Call <a data-done-phone href="tel:9724326667">972-432-6667</a>.</p>
+        <button type="button" class="key key--ghost" data-reset>Start a new request</button>
+      </div>
+    </div>
+
+    <SignalMap />
+
+    <div class="tiles-row">
+    <div class="panel tile"><p class="mono label">Assignments</p><p class="tile-big">Temporary, temp-to-hire or buy out</p></div>
+    <div class="panel tile"><p class="mono label">Minimum</p><p class="tile-big">4 hours billed per assignment</p></div>
+    <div class="panel tile"><p class="mono label">Screening</p><p class="tile-big">Every candidate interviewed in person</p></div>
+    <div class="panel tile"><p class="mono label">Covered</p><p class="tile-big">Insured, with payroll services</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/request';
+</script>

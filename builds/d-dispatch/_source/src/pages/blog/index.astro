@@ -1,0 +1,13 @@
+---
+import Console from '../../layouts/Console.astro';
+import { POSTS } from '../../data';
+---
+<Console title="Blog" description="Advice for apartment job seekers and property teams." path="/blog/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Field notes</p>
+    <h1>Advice for job seekers and property teams.</h1>
+  </div>
+  <section class="wrap" aria-label="Posts">
+    <ul class="posts">{POSTS.map((p) => <li><a href={p.href}><strong>{p.title}</strong><span>{p.local ? 'Read here' : 'Read on asapdo.com'}</span></a></li>)}</ul>
+  </section>
+</Console>

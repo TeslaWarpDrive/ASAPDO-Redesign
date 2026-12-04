@@ -1,0 +1,39 @@
+---
+import Console from '../layouts/Console.astro';
+import { AREAS, SMS_CONSENT } from '../data';
+import BranchBoard from '../components/BranchBoard.astro';
+---
+<Console title="Contact" description="Contact ASAP Personnel." path="/contact/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Open a channel</p>
+    <h1>Let’s move forward together.</h1>
+    <p class="lede">Call 972-432-6667, or leave a message and the right branch will get back to you.</p>
+  </div>
+  <section class="wrap" aria-label="Message form">
+    <div class="panel glass" data-contact>
+      <form class="rq-form" novalidate aria-label="Contact (design concept, sends nothing)">
+        <div class="row">
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+          <label class="field"><span>Your area</span><select name="area">{AREAS.map((a) => <option>{a.name}</option>)}</select></label>
+        </div>
+        <label class="field"><span>Message</span><textarea name="msg" rows="4"></textarea></label>
+        <label class="consent"><input type="checkbox" name="sms" /><span>{SMS_CONSENT}</span></label>
+        <div class="rq-nav static"><button type="button" class="key key--signal" data-send>Send message</button></div>
+        <p class="mono dim" role="status" data-out></p>
+      </form>
+    </div>
+  </section>
+  <section class="section wrap" aria-label="Branches"><BranchBoard /></section>
+  <script>
+    const root = document.querySelector('[data-contact]')!;
+    root.querySelector('[data-send]')!.addEventListener('click', () => {
+      const f = root.querySelector('form')!;
+      const ok = [...f.querySelectorAll<HTMLInputElement>('[required]')].every((i) => i.value.trim() && i.checkValidity());
+      root.querySelector('[data-out]')!.textContent = ok
+        ? 'Design concept: nothing was sent. On the live site this message would go to the branch you picked.'
+        : 'Add your name and a valid email first.';
+    });
+  </script>
+</Console>

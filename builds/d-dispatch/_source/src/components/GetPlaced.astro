@@ -1,0 +1,49 @@
+---
+import { AREAS, LINK, ROLES } from '../data';
+interface Props { headingLevel?: 1 | 2 }
+const { headingLevel = 2 } = Astro.props;
+const H = headingLevel === 1 ? 'h1' : 'h2';
+---
+<div class="panel glass placed" data-placed>
+  <p class="mono label" data-scramble>Get placed</p>
+  <H class="placed-title">Find apartment work near you.</H>
+  <form novalidate aria-label="Find a role (design concept, sends nothing)">
+    <fieldset class="bare">
+      <legend class="sub-legend">What do you want to do?</legend>
+      <div class="chips">
+        {ROLES.map((r, i) => <label class="chip"><input type="radio" name="want" value={r.name} checked={i === 1} /><span>{r.name}</span></label>)}
+      </div>
+    </fieldset>
+    <div class="row">
+      <label class="field"><span>Where do you want to work?</span>
+        <select name="where">{AREAS.map((a) => <option>{a.name}</option>)}</select>
+      </label>
+    </div>
+    <div class="keys">
+      <button type="button" class="key key--signal" data-placed-go>Show me how to apply</button>
+    </div>
+    <div class="handoff" data-handoff hidden>
+      <p><strong data-placed-line>Leasing Agent near Dallas.</strong> Openings live on ASAP’s job board. Apply there, or in the ASAP Personnel app, and a recruiter from your nearest branch will set up an in-person interview.</p>
+      <div class="keys">
+        <a class="key key--signal" href={LINK.apply}>Open the job board</a>
+        <a class="key key--ghost" href={LINK.appIos}>iPhone app</a>
+        <a class="key key--ghost" href={LINK.appAndroid}>Android app</a>
+      </div>
+    </div>
+  </form>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-placed]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const go = root.querySelector<HTMLButtonElement>('[data-placed-go]')!;
+    const out = root.querySelector<HTMLElement>('[data-handoff]')!;
+    const line = root.querySelector<HTMLElement>('[data-placed-line]')!;
+    const update = () => {
+      const want = (form.querySelector('input[name="want"]:checked') as HTMLInputElement | null)?.value ?? 'Apartment work';
+      const where = (form.querySelector('select[name="where"]') as HTMLSelectElement).value;
+      line.textContent = `${want} near ${where}.`;
+    };
+    go.addEventListener('click', () => { update(); out.hidden = false; out.querySelector<HTMLElement>('a')?.focus(); });
+    form.addEventListener('change', () => { if (!out.hidden) update(); });
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+import Console from '../layouts/Console.astro';
+import BranchBoard from '../components/BranchBoard.astro';
+import SignalMap from '../components/SignalMap.astro';
+---
+<Console title="Branches" description="ASAP Personnel branch offices and hours." path="/locations/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Branches</p>
+    <h1>Find the branch that covers your property.</h1>
+    <p class="lede">Every branch is open Monday to Friday, 8 AM to 5 PM local time.</p>
+  </div>
+  <section class="wrap" aria-label="Branch list"><BranchBoard /></section>
+  <section class="section wrap" aria-label="Branch map">
+    <div class="bento">
+      <div class="span-8"><SignalMap /></div>
+      <div class="panel span-4">
+        <p class="mono label">Coverage</p>
+        <label class="field"><span>Your area</span>
+          <select data-coverage><option>Dallas</option><option>Addison</option><option>Fort Worth</option><option>Arlington</option><option>Houston</option><option>The Woodlands</option><option>Atlanta</option></select>
+        </label>
+        <p class="dim" style="margin-top:14px">The map shows which branch covers that area.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    const s = document.querySelector<HTMLSelectElement>('[data-coverage]')!;
+    const fire = () => document.dispatchEvent(new CustomEvent('asap:route', { detail: s.value }));
+    s.addEventListener('change', fire);
+    requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('asap:area', { detail: s.value })));
+  </script>
+</Console>

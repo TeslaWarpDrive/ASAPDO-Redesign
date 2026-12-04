@@ -1,0 +1,36 @@
+---
+import Console from '../layouts/Console.astro';
+import RequestConsole from '../components/RequestConsole.astro';
+---
+<Console title="Request staff" description="Request leasing, maintenance, make-ready and grounds staff from ASAP Personnel." path="/employers/">
+  <RequestConsole />
+  <section class="section wrap" aria-labelledby="how-h">
+    <div class="bento">
+      <div class="panel span-7">
+        <p class="mono label" data-scramble>How we screen</p>
+        <h2 id="how-h">We meet every candidate before they meet you.</h2>
+        <p>Every candidate is personally interviewed and evaluated before placement. We learn their strengths, address any gaps, and train them for the apartment industry so they arrive ready to contribute from day one.</p>
+        <p class="dim">Our leasing and management classes are built on real-time feedback from clients.</p>
+      </div>
+      <div class="panel span-5">
+        <p class="mono label">Terms</p>
+        <dl class="terms">
+          <dt>Assignments</dt><dd>Temporary, temp-to-hire or buy out</dd>
+          <dt>Minimum</dt><dd>4 hours billed per assignment</dd>
+          <dt>Cancel by</dt><dd>6 PM the day before</dd>
+          <dt>Office hours</dt><dd>Monday to Friday, 8 AM to 5 PM</dd>
+        </dl>
+      </div>
+      <div class="panel span-12">
+        <p class="mono label">Covered on every placement</p>
+        <ul class="checks cols">
+          <li>RealPage Credentialed Vendor</li>
+          <li>General liability insurance</li>
+          <li>Workers’ compensation insurance</li>
+          <li>Payroll services</li>
+          <li>Member of TAA, HAA, AATC, AAGD, NAA and the American Staffing Association</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Console>

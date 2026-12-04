@@ -1,0 +1,38 @@
+---
+import Console from '../layouts/Console.astro';
+import GetPlaced from '../components/GetPlaced.astro';
+import Reviews from '../components/Reviews.astro';
+---
+<Console title="Get placed" description="Start a career in the apartment industry with ASAP Personnel." path="/job-seekers/">
+  <section class="section wrap first" aria-label="Get placed">
+    <div class="bento">
+      <div class="span-7"><GetPlaced headingLevel={1} /></div>
+      <div class="panel span-5">
+        <p class="mono label">The route</p>
+        <ol class="route-list">
+          <li><strong>Apply</strong><span>On the job board or in the ASAP app.</span></li>
+          <li><strong>Interview</strong><span>Every candidate meets a recruiter in person.</span></li>
+          <li><strong>Train</strong><span>Leasing and management classes for the apartment industry.</span></li>
+          <li><strong>Work</strong><span>Temporary, temp-to-hire or direct placement.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" aria-labelledby="why-h">
+    <div class="bento">
+      <div class="panel span-6">
+        <h2 id="why-h">More careers than most people realize.</h2>
+        <p>The multifamily industry offers opportunities in leasing, maintenance, property management and operations. It gives you stability, room to advance and work that matters: helping someone find a new home, or making sure residents get great service every day.</p>
+      </div>
+      <div class="panel span-6">
+        <h2>Growing beyond DFW and Houston.</h2>
+        <p>ASAP is expanding to serve communities across the rest of Texas and into Georgia.</p>
+        <p class="dim">Already working with us? <a href="/current-employees/">Go to employee links</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" aria-labelledby="rev-h">
+    <h2 id="rev-h">In their words.</h2>
+    <Reviews />
+  </section>
+</Console>

@@ -1,0 +1,60 @@
+---
+import Console from '../layouts/Console.astro';
+import RequestConsole from '../components/RequestConsole.astro';
+import GetPlaced from '../components/GetPlaced.astro';
+import Reviews from '../components/Reviews.astro';
+import BranchBoard from '../components/BranchBoard.astro';
+import { CREW, LEAD, LINK } from '../data';
+const faces = [LEAD, ...CREW].filter((c) => c.photo).slice(0, 8);
+---
+<Console description="Request apartment industry staff from ASAP Personnel. Right People, Right Now." path="/">
+  <RequestConsole />
+
+  <section class="section wrap" aria-labelledby="seek-h">
+    <div class="bento">
+      <div class="span-7"><GetPlaced /></div>
+      <div class="panel span-5 why">
+        <p class="mono label">Why apartments</p>
+        <h2 id="seek-h">Stable work that matters to people at home.</h2>
+        <p class="dim">Apartment teams make a positive difference in residents’ quality of life. ASAP trains you in leasing and management first, then places you in temporary, temp-to-hire or direct roles.</p>
+        <a href="/job-seekers/">How placement works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="rev-h">
+    <p class="mono label" data-scramble>Signal from the field</p>
+    <h2 id="rev-h">What job seekers say.</h2>
+    <Reviews count={3} />
+  </section>
+
+  <section class="section wrap" aria-labelledby="br-h">
+    <p class="mono label" data-scramble>Branch status</p>
+    <h2 id="br-h">Four branches. Open Monday to Friday, 8 to 5.</h2>
+    <BranchBoard />
+  </section>
+
+  <section class="section wrap" aria-labelledby="crew-h">
+    <div class="bento">
+      <div class="panel span-5">
+        <p class="mono label" data-scramble>Crew</p>
+        <h2 id="crew-h">The crew behind every placement.</h2>
+        <p class="dim">Led by CEO and President Evelyn Touchette, who brings more than 30 years of recruiting experience. A woman and minority owned company.</p>
+        <a href="/about/">See the crew roster</a>
+      </div>
+      <div class="panel span-7 faces">
+        {faces.map((f) => <img src={`/crew/${f.photo}`} alt={f.name} width="360" height="360" loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="app-h">
+    <div class="panel app-strip">
+      <div>
+        <p class="mono label">ASAP Personnel app</p>
+        <h2 id="app-h">Track your applications from your phone.</h2>
+      </div>
+      <div class="keys"><a class="key" href={LINK.appIos}>App Store</a><a class="key key--ghost" href={LINK.appAndroid}>Google Play</a></div>
+    </div>
+  </section>
+</Console>

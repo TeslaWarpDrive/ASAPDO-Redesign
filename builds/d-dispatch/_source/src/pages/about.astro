@@ -1,0 +1,46 @@
+---
+import Console from '../layouts/Console.astro';
+import { CREW, LEAD } from '../data';
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('');
+---
+<Console title="Crew" description="The ASAP Personnel crew roster." path="/about/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Crew roster</p>
+    <h1>The people behind every placement.</h1>
+  </div>
+  <section class="wrap" aria-labelledby="lead-h">
+    <div class="panel glass lead">
+      <img src={`/crew/${LEAD.photo}`} alt="Evelyn Touchette" width="341" height="376" />
+      <div>
+        <p class="mono label">Command · {LEAD.role}</p>
+        <h2 id="lead-h">Evelyn Touchette</h2>
+        <p>With more than 30 years of recruiting experience, Evelyn has consistently gone above and beyond to meet the changing needs of employers and job seekers. She has built a strong reputation for integrity, innovation and results.</p>
+        <p class="dim">A proud woman and minority business owner, she is a respected leader in the staffing industry, known for strong client partnerships.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" aria-label="Team">
+    <div class="panel">
+      <table class="roster">
+        <thead><tr><th scope="col"><span class="sr">Photo</span></th><th scope="col">Name and role</th><th scope="col">Base</th><th scope="col" class="hide-sm">With ASAP</th><th scope="col" class="hide-sm">Off the clock</th></tr></thead>
+        <tbody>
+          {CREW.map((c) => (
+            <tr>
+              <td class="face">{c.photo ? <img src={`/crew/${c.photo}`} alt="" width="360" height="360" loading="lazy" /> : <span class="no-photo" title="Photo to come">{initials(c.name)}</span>}</td>
+              <td class="who"><strong>{c.name}</strong><span>{c.role}</span>{!c.photo && <span class="placeholder">Photo to come</span>}</td>
+              <td class="mono">{c.base}</td>
+              <td class="mono hide-sm">{c.tenure}</td>
+              <td class="dim hide-sm">{c.note ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="wrap" aria-label="Memberships">
+    <div class="panel">
+      <p class="mono label">Member of</p>
+      <p>Texas Apartment Association · Houston Apartment Association · Apartment Association of Tarrant County · Apartment Association of Greater Dallas · National Apartment Association · American Staffing Association</p>
+    </div>
+  </section>
+</Console>

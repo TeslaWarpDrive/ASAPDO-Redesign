@@ -1,0 +1,22 @@
+---
+import Console from '../layouts/Console.astro';
+import { LINK } from '../data';
+const pad = [
+  { href: LINK.login, t: 'Employee login', s: 'Avionte portal' },
+  { href: LINK.timesheet, t: 'Time sheet', s: 'Submit your hours' },
+  { href: LINK.paystubs, t: 'Paystubs', s: 'Paystub portal' },
+  { href: LINK.refer, t: 'Refer a friend', s: 'asapreferrals.com' },
+  { href: LINK.appIos, t: 'iPhone app', s: 'App Store' },
+  { href: LINK.appAndroid, t: 'Android app', s: 'Google Play' },
+];
+---
+<Console title="Employees" description="Links for current ASAP Personnel employees." path="/current-employees/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Launch pad</p>
+    <h1>Already on assignment? Start here.</h1>
+    <p class="lede">Each link opens the service ASAP uses for it. Questions? Call your branch.</p>
+  </div>
+  <section class="wrap" aria-label="Employee links">
+    <ul class="launch">{pad.map((p) => <li><a href={p.href}><strong>{p.t}</strong><span>{p.s}</span></a></li>)}</ul>
+  </section>
+</Console>

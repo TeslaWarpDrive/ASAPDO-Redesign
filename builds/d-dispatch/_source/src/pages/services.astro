@@ -1,0 +1,34 @@
+---
+import Console from '../layouts/Console.astro';
+import { LINK, ROLES, SKILLS } from '../data';
+---
+<Console title="Roles" description="The apartment community roles ASAP Personnel staffs." path="/services/">
+  <div class="wrap page-head">
+    <p class="mono label" data-scramble>Role index</p>
+    <h1>Eight roles. One call.</h1>
+    <p class="lede">From the front desk to the pool deck. Pick a role to start a request with it already selected.</p>
+  </div>
+  <section class="wrap" aria-label="Roles">
+    <div class="panel">
+      <table class="roles">
+        <thead><tr><th scope="col">Role</th><th scope="col" class="desk-col">Desk</th><th scope="col" class="desk-col">What they do</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+          {ROLES.map((r) => (
+            <tr>
+              <td>{r.name}</td>
+              <td class="desk desk-col">{r.desk}</td>
+              <td class="dim desk-col">{r.note}</td>
+              <td class="act"><a href={`/employers/?role=${encodeURIComponent(r.name)}#request`}>Request</a><a href={LINK.apply}>Apply</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section wrap" aria-label="Skills and training">
+    <div class="bento">
+      <div class="panel span-6"><p class="mono label">Extra skills on request</p><div class="chips static">{SKILLS.map((s) => <span class="tag">{s}</span>)}</div></div>
+      <div class="panel span-6"><p class="mono label">Training</p><p>Leasing and management classes, built on real-time feedback from the properties we staff.</p></div>
+    </div>
+  </section>
+</Console>

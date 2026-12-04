@@ -1,0 +1,16 @@
+---
+import { BRANCHES } from '../data';
+---
+<div class="bento">
+  {BRANCHES.map((b) => (
+    <article class="panel branch span-3" data-branch-tz={b.tz}>
+      <p class="status"><span class="led" aria-hidden="true"></span><span data-state>Mon–Fri 8–5</span><span class="dim" data-time></span></p>
+      <h2 class="h-branch">{b.name}</h2>
+      <p class="mono dim">{b.code} · {b.city}</p>
+      <address>{b.address}{b.building && <><br /><span class="dim">{b.building}</span></>}</address>
+      <a class="big-tel" href={`tel:${b.phone.replaceAll('-', '')}`}>{b.phone}</a>
+      {b.fax && <p class="mono dim">Fax {b.fax}</p>}
+      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`}>Directions</a>
+    </article>
+  ))}
+</div>

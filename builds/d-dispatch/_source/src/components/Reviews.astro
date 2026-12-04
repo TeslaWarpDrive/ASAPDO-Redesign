@@ -1,0 +1,13 @@
+---
+import { REVIEWS } from '../data';
+interface Props { count?: number }
+const { count = REVIEWS.length } = Astro.props;
+---
+<div class="bento">
+  {REVIEWS.slice(0, count).map((r, i) => (
+    <figure class={`panel quote ${count === 3 ? 'span-4' : i < 2 ? 'span-6' : 'span-4'}`}>
+      <blockquote>{r.text}</blockquote>
+      <figcaption>{r.name}, job seeker</figcaption>
+    </figure>
+  ))}
+</div>

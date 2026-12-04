@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { BRANCHES, LINK, NAV } from '../data';
+
+interface Props { title?: string; description: string; path: string }
+const { title, description, path } = Astro.props;
+const full = title ? `${title} · ASAP Personnel` : 'ASAP Personnel · Right People, Right Now';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07090F" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/img/favicon.png" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="concept" role="note"><span class="mono">CONCEPT D / DISPATCH</span> Design concept, not the live ASAP Personnel website. Forms here never send anything.</div>
+
+  <div class="rail" aria-label="Branch status">
+    <div class="rail-track">
+      {BRANCHES.map((b) => (
+        <p class="rail-item" data-tz={b.tz}>
+          <span class="led" aria-hidden="true"></span>
+          <span class="mono rail-code">{b.code}</span>
+          <span>{b.name === 'Corporate Office' ? 'Addison' : b.name}</span>
+          <span class="mono rail-state" data-state>Mon–Fri 8–5</span>
+          <span class="mono rail-time" data-time></span>
+        </p>
+      ))}
+    </div>
+  </div>
+
+  <header class="top">
+    <a class="logo-plate" href="/" aria-label="ASAP Personnel home">
+      <img src="/img/asap-logo.png" alt="ASAP Personnel" width="1420" height="513" />
+    </a>
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        <li class="nav-emp"><a href="/current-employees/" aria-current={path === '/current-employees/' ? 'page' : undefined}>Employees</a></li>
+      </ul>
+    </nav>
+    <a class="key key--ghost top-emp" href="/current-employees/">Employees</a>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <section class="panel foot-hq">
+        <p class="mono label">ASAP PERSONNEL</p>
+        <p class="foot-line">Right People, Right Now.</p>
+        <p>Staffing for apartment communities since 2010. RealPage Credentialed Vendor. Woman and minority owned.</p>
+        <p class="mono dim">MON–FRI 08:00–17:00</p>
+      </section>
+      <section class="panel">
+        <h2 class="mono label">Branches</h2>
+        <ul class="plain">
+          {BRANCHES.map((b) => <li><span class="mono dim">{b.code}</span> {b.name} · <a href={`tel:${b.phone.replaceAll('-', '')}`}>{b.phone}</a></li>)}
+        </ul>
+      </section>
+      <section class="panel">
+        <h2 class="mono label">Quick links</h2>
+        <ul class="plain">
+          <li><a href={LINK.apply}>Apply for a job</a></li>
+          <li><a href="/employers/">Request staff</a></li>
+          <li><a href={LINK.refer}>Refer a friend</a></li>
+          <li><a href="/privacy/">Privacy and SMS terms</a></li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2 class="mono label">Elsewhere</h2>
+        <ul class="plain">
+          <li><a href={LINK.appIos}>App for iPhone</a></li>
+          <li><a href={LINK.appAndroid}>App for Android</a></li>
+          <li><a href={LINK.facebook}>Facebook</a> · <a href={LINK.instagram}>Instagram</a></li>
+          <li><a href={LINK.linkedin}>LinkedIn</a> · <a href={LINK.x}>X</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="fine mono">© 2026 ASAP PERSONNEL · ASAP PERSONNEL® IS A REGISTERED TRADEMARK · DESIGN CONCEPT</p>
+  </footer>
+
+  <script>
+    import '../scripts/chrome';
+  </script>
+</body>
+</html>
