@@ -18,9 +18,6 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
   return (
     <>
       <a className="skip" href="#main"><T en="Skip to content" es="Ir al contenido" /></a>
-      <div className="concept" role="note">
-        <T en="Design concept C, “Front Porch.” Not the live ASAP Personnel website. Forms here send nothing." es="Concepto de diseño C, “Front Porch.” No es el sitio real de ASAP Personnel. Los formularios no envían nada." />
-      </div>
       <header className="site-head">
         <a className="logo" href={r} aria-label="ASAP Personnel"><img src={`${r}img/asap-logo.png`} alt="ASAP Personnel" width={1420} height={513} /></a>
         <button type="button" className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}><T en="Menu" es="Menú" /></button>
