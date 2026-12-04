@@ -53,7 +53,8 @@ function head({ title, desc, depth, current }) {
 <meta property="og:image" content="${P}assets/img/og.jpg">
 <meta name="theme-color" content="#092954">
 <link rel="icon" href="${P}assets/img/favicon.png">
-<link rel="preload" href="${P}assets/fonts/gambetta-600.woff2" as="font" type="font/woff2" crossorigin>
+${current === '' ? `<link rel="preload" as="image" href="${P}assets/img/photo/aerial.webp" imagesrcset="${P}assets/img/photo/aerial-480.webp 480w, ${P}assets/img/photo/aerial-640.webp 640w, ${P}assets/img/photo/aerial.webp 803w" imagesizes="(max-width: 760px) calc(100vw - 24px), min(56vw, 860px)" fetchpriority="high">` : ''}
+<link rel="preload" href="${P}assets/fonts/gambetta-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${P}assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${P}assets/css/tokens.css">
 <link rel="stylesheet" href="${P}assets/css/site.css">
@@ -67,7 +68,7 @@ function head({ title, desc, depth, current }) {
 ${NAV.map(([slug, en, es]) => `<a href="${P}${slug}/index.html"${current === slug ? ' aria-current="page"' : ''} data-es="${es}">${en}</a>`).join('\n')}
 </nav>
 <div class="head-tools">
-<button class="lang" type="button" aria-pressed="false" aria-label="Español / English"><span class="l-en on">EN</span><span class="l-es">ES</span></button>
+<button class="lang" type="button" aria-pressed="false" aria-label="EN ES, English / Español"><span class="l-en on">EN</span> <span class="l-es">ES</span></button>
 <a class="btn btn-navy call-head" href="tel:9724326667" aria-label="Call 972-432-6667" data-es-label="Llamar al 972-432-6667">${ICON.phone}<span class="lbl">972-432-6667</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">${ICON.menu}<span data-es="Menú">Menu</span></button>
 </div>
@@ -126,10 +127,10 @@ ${assocRow(P, 'foot')}</div>
 </div>
 </div>
 </footer>
-<script src="${P}assets/js/gsap.min.js"></script>
-<script src="${P}assets/js/ScrollTrigger.min.js"></script>
+<script defer src="${P}assets/js/gsap.min.js"></script>
+<script defer src="${P}assets/js/ScrollTrigger.min.js"></script>
 ${extraScripts}
-<script src="${P}assets/js/site.js"></script>
+<script defer src="${P}assets/js/site.js"></script>
 </body>
 </html>
 `;
@@ -216,9 +217,9 @@ const CREDS = [
 function credPlate(P, c) {
   const note = (id, extra) => `<!-- MARK ${id}: ${extra}. Confirm usage with ASAP and the organization's brand rules before launch. -->`;
   if (c.id === 'bbb') return `${note('bbb', 'official BBB Dynamic Seal for ASAP, linked to her BBB profile')}<a class="cp cp-bbb" href="${BBB_URL}" ${ext} data-cred="bbb" data-at="${c.at}">${BBB_SEAL(P, 'blue-seal-187-130', 187, 130, false)}${T('span', ' (BBB profile, opens in a new tab)', ' (perfil en el BBB, se abre en una pestaña nueva)', 'class="vh"')}</a>`;
-  if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
-  if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
-  if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
+  if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33" loading="lazy">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
+  if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87" loading="lazy">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
+  if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56" loading="lazy">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
   const ic = ICON.capitol;
   const lines = [['Registered on SAM.gov', 'Registrada en SAM.gov'], ['Government contracts', 'Contratos gubernamentales']];
   return `${note(c.id, 'no seal exists')}<div class="cp cp-own" data-cred="${c.id}" data-at="${c.at}"><span class="seal" aria-hidden="true">${ic}</span><span class="cp-t">${T('b', lines[0][0], lines[0][1])}${T('span', lines[1][0], lines[1][1])}</span></div>`;
@@ -334,7 +335,7 @@ ${T('p', 'Reviews from people who found work through ASAP, quoted as they wrote 
 
 function founderBlock(P, long) {
   return `<div class="founder">
-<div class="portrait"><img src="${P}assets/img/team/evelyn-touchette.jpg" alt="Evelyn Touchette, CEO and President of ASAP Personnel" width="341" height="376" data-zoom="${long ? 1.12 : 1.08}"></div>
+<div class="portrait"><img src="${P}assets/img/team/evelyn-touchette.jpg" alt="Evelyn Touchette, CEO and President of ASAP Personnel" width="341" height="376" loading="lazy" decoding="async" data-zoom="${long ? 1.12 : 1.08}"></div>
 <div class="plate">
 ${T('h2', 'Evelyn Touchette built ASAP for one industry, and grew it.', 'Evelyn Touchette fundó ASAP para una sola industria, y la hizo crecer.')}
 ${T('p', 'CEO &amp; President. Evelyn founded ASAP Personnel in 2010 to staff apartment communities. She brings over 30 years of recruiting experience, and ASAP is a woman minority business owned company.', 'Directora general y presidenta. Evelyn fundó ASAP Personnel en 2010 para dar personal a comunidades de apartamentos. Aporta más de 30 años de experiencia en reclutamiento, y ASAP es una empresa propiedad de una mujer de una minoría.', 'class="lead"')}
@@ -354,18 +355,22 @@ ${long ? '' : `<p style="margin-top:20px"><a class="btn btn-navy" href="${P}abou
 // ---------- the day (homepage signature) ----------
 function theDay(P) {
   const PH = { aerial: [803, 450], groundskeeper: [803, 450], 'leasing-office': [956, 537], 'hvac-tech': [956, 537], 'make-ready': [803, 450], 'pool-community': [956, 537] };
-  const img = (name, cls = '', lazy = true) => `<img${cls ? ` class="${cls}"` : ''} src="${P}assets/img/photo/${name}.jpg" alt="" width="${PH[name][0]}" height="${PH[name][1]}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  const img = (name, cls = '', lazy = true, defer = false) => `<img${cls ? ` class="${cls}"` : ''} ${defer || /beat-photo/.test(cls) ? 'data-src' : 'src'}="${P}assets/img/photo/${name}.jpg" alt="" width="${PH[name][0]}" height="${PH[name][1]}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
   const beats = [
-    { at: 0.16, photo: 'groundskeeper', role: 'porter', hour: '7:00 AM', hEn: 'Porter on the grounds', hEs: 'Porter en la propiedad', h2: ['The grounds are ready before residents wake.', 'Las áreas comunes, listas antes de que despierten los residentes.'], p: ['First light, first walk of the property: trash run, breezeways swept, the pool area checked. ASAP places porters and groundskeepers who were interviewed and evaluated before they ever arrive.', 'Primera luz, primer recorrido: basura, pasillos barridos, el área de la piscina revisada. ASAP coloca porters y jardineros entrevistados y evaluados antes de llegar.'], chips: ['porter'] },
-    { at: 0.32, photo: 'leasing-office', role: 'leasing', hour: '9:00 AM', hEn: 'The leasing office opens', hEs: 'Abre la oficina de arrendamiento', h2: ['The doors open at nine, and someone is ready.', 'Las puertas abren a las nueve, y alguien está listo.'], p: ['A receptionist takes the first call. A leasing agent preps the model for the first tour. ASAP covers the front office for a day, a season or for good.', 'Una recepcionista toma la primera llamada. Un agente de arrendamiento prepara el modelo para el primer recorrido. ASAP cubre la oficina por un día, una temporada o de forma permanente.'], chips: ['receptionist', 'leasing', 'manager', 'assistant'] },
-    { at: 0.48, photo: 'hvac-tech', role: 'maint', hour: '11:00 AM', hEn: 'A maintenance call', hEs: 'Una llamada de mantenimiento', h2: ['An AC unit quits before lunch.', 'Un aire acondicionado falla antes del almuerzo.'], p: ['The work order comes in and a maintenance tech is already on the stairs. Need HVAC, EPA or CPO certification? Ask for it by name when you request staff.', 'Llega la orden de trabajo y un técnico ya va por las escaleras. ¿Necesita certificación HVAC, EPA o CPO? Pídala por nombre al solicitar personal.'], chips: ['lead', 'general'] },
-    { at: 0.64, photo: 'make-ready', role: 'makeready', hour: '2:00 PM', hEn: 'Make-ready finished', hEs: 'Unidad lista', h2: ['By two, the vacant unit is ready to show.', 'A las dos, la unidad vacía está lista para mostrar.'], p: ['Paint touched up, floors clean, fixtures checked. Make-ready crews turn units between residents so the leasing team has a home to show.', 'Pintura retocada, pisos limpios, accesorios revisados. Los equipos de make-ready preparan las unidades entre residentes para que el equipo de arrendamiento tenga un hogar que mostrar.'], chips: ['makeready'] },
-    { at: 0.80, photo: 'pool-community', role: 'keys', hour: '4:00 PM', hEn: 'A new resident gets keys', hEs: 'Un nuevo residente recibe sus llaves', h2: ['At four, a family gets their keys.', 'A las cuatro, una familia recibe sus llaves.'], p: ['The lease is signed, the unit is ready and a new resident walks in. Behind every hour of that day: people placed by ASAP.', 'El contrato está firmado, la unidad está lista y un nuevo residente entra. Detrás de cada hora de ese día: personas colocadas por ASAP.'], chips: ['leasing'] },
+    { at: 0.16, photo: 'groundskeeper', clip: 'grounds', n: 31, cap: 'porter', role: 'porter', hour: '7:00 AM', hEn: 'Porter on the grounds', hEs: 'Porter en la propiedad', h2: ['The grounds are ready before residents wake.', 'Las áreas comunes, listas antes de que despierten los residentes.'], p: ['First light, first walk of the property: trash run, breezeways swept, the pool area checked. ASAP places porters and groundskeepers who were interviewed and evaluated before they ever arrive.', 'Primera luz, primer recorrido: basura, pasillos barridos, el área de la piscina revisada. ASAP coloca porters y jardineros entrevistados y evaluados antes de llegar.'], chips: ['porter'] },
+    { at: 0.32, photo: 'leasing-office', cap: 'receptionist', role: 'leasing', hour: '9:00 AM', hEn: 'The leasing office opens', hEs: 'Abre la oficina de arrendamiento', h2: ['The doors open at nine, and someone is ready.', 'Las puertas abren a las nueve, y alguien está listo.'], p: ['A receptionist takes the first call. A leasing agent preps the model for the first tour. ASAP covers the front office for a day, a season or for good.', 'Una recepcionista toma la primera llamada. Un agente de arrendamiento prepara el modelo para el primer recorrido. ASAP cubre la oficina por un día, una temporada o de forma permanente.'], chips: ['receptionist', 'leasing', 'manager', 'assistant'] },
+    { at: 0.48, photo: 'hvac-tech', clip: 'hvac', n: 16, cap: 'general', role: 'maint', hour: '11:00 AM', hEn: 'A maintenance call', hEs: 'Una llamada de mantenimiento', h2: ['An AC unit quits before lunch.', 'Un aire acondicionado falla antes del almuerzo.'], p: ['The work order comes in and a maintenance tech is already on the stairs. Need HVAC, EPA or CPO certification? Ask for it by name when you request staff.', 'Llega la orden de trabajo y un técnico ya va por las escaleras. ¿Necesita certificación HVAC, EPA o CPO? Pídala por nombre al solicitar personal.'], chips: ['lead', 'general'] },
+    { at: 0.64, photo: 'make-ready', clip: 'makeready', n: 31, cap: 'makeready', role: 'makeready', hour: '2:00 PM', hEn: 'Make-ready finished', hEs: 'Unidad lista', h2: ['By two, the vacant unit is ready to show.', 'A las dos, la unidad vacía está lista para mostrar.'], p: ['Paint touched up, floors clean, fixtures checked. Make-ready crews turn units between residents so the leasing team has a home to show.', 'Pintura retocada, pisos limpios, accesorios revisados. Los equipos de make-ready preparan las unidades entre residentes para que el equipo de arrendamiento tenga un hogar que mostrar.'], chips: ['makeready'] },
+    { at: 0.80, photo: 'pool-community', clip: 'leasing', n: 31, cap: 'leasing', role: 'keys', hour: '4:00 PM', hEn: 'The leasing tour', hEs: 'El recorrido de arrendamiento', h2: ['At four, the unit from this morning is shown.', 'A las cuatro, se muestra la unidad de esta mañana.'], p: ['A leasing agent walks prospective residents through a home that was made ready a few hours ago. Behind every hour of that day: people placed by ASAP.', 'Un agente de arrendamiento muestra a futuros residentes un hogar que se preparó hace unas horas. Detrás de cada hora de ese día: personas colocadas por ASAP.'], chips: ['leasing'] },
   ];
   const roleName = Object.fromEntries(ROLES.map((r) => [r.id, r]));
+  const roleCap = (b) => `${S(b.clip ? 'Illustrative footage' : 'Illustrative scene', b.clip ? 'Video ilustrativo' : 'Escena ilustrativa')}<b data-es="${esc(ROLES.find((r) => r.id === b.cap).es)}">${ROLES.find((r) => r.id === b.cap).en}</b>`;
+  const still = (b) => b.clip
+    ? `<figure class="beat-photo"><img data-src="${P}assets/film/${b.clip}/d/${String(Math.floor(b.n / 2)).padStart(2, '0')}.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption>${roleCap(b)}</figcaption></figure>`
+    : `<figure class="beat-photo">${img(b.photo, '', true, true)}<figcaption>${roleCap(b)}</figcaption></figure>`;
   const beatHtml = beats.map((b) => {
     return `<li class="beat" data-at="${b.at}" data-role="${b.role}"><div class="plate">
-${img(b.photo, 'beat-photo')}
+${still(b)}
 <p class="hour"><b>${b.hour}</b> ${S(b.hEn, b.hEs)}</p>
 ${T('h2', b.h2[0], b.h2[1])}
 ${T('p', b.p[0], b.p[1])}
@@ -381,11 +386,14 @@ ${T('p', b.p[0], b.p[1])}
 <div class="sunglow"></div>
 <div class="frame">
 <div class="photos">
-<div class="shot" data-at="0">${img('aerial', '', false)}</div>
-${beats.map((b) => `<div class="shot" data-at="${b.at}">${img(b.photo)}</div>`).join('\n')}
-<div class="shot shot-dusk" data-at="1">${img('aerial')}</div>
+<div class="shot base" data-at="0"><img src="${P}assets/img/photo/aerial.webp" srcset="${P}assets/img/photo/aerial-480.webp 480w, ${P}assets/img/photo/aerial-640.webp 640w, ${P}assets/img/photo/aerial.webp 803w" sizes="(max-width: 760px) calc(100vw - 24px), min(56vw, 860px)" alt="" width="803" height="450" fetchpriority="high" decoding="async"></div>
+<div class="sweep"></div>
+${beats.map((b) => b.clip
+    ? `<div class="film" data-at="${b.at}" data-clip="${b.clip}" data-n="${b.n}"><canvas></canvas></div>`
+    : `<div class="film film-still" data-at="${b.at}">${img(b.photo, '', false, true)}</div>`).join('\n')}
 </div>
 <div class="grade grade-warm"></div><div class="grade grade-dark"></div>
+${beats.map((b) => `<p class="film-cap" data-at="${b.at}">${roleCap(b)}</p>`).join('\n')}
 <p class="frame-cap">${S('Illustrative scene', 'Escena ilustrativa')}</p>
 </div>
 </div>
@@ -487,7 +495,7 @@ ${teamGroup(P)}
 </section>
 ${credSection(P)}
 ${reviewsSection()}
-` + foot(0, `<script src="${P}assets/js/day.js"></script><script src="${P}assets/js/cred.js"></script>`);
+` + foot(0, `<script defer src="${P}assets/js/day.js"></script><script defer src="${P}assets/js/cred.js"></script>`);
 
 pages['job-seekers/index.html'] = (P = '../') => head({ title: 'Apartment jobs | ASAP Personnel', desc: 'Leasing, office, maintenance, make-ready and grounds jobs at apartment communities. Apply on ASAP Personnel’s job board.', depth: 1, current: 'job-seekers' }) + `
 ${pageHead({ tone: 'dawn', strip: P + 'assets/img/photo/groundskeeper.jpg', h1en: 'Find work at apartment communities near home.', h1es: 'Encuentre trabajo en comunidades de apartamentos cerca de casa.', leaden: 'ASAP Personnel staffs apartment communities only. Pick a role, apply on our job board, and a recruiter interviews you before placement.', leades: 'ASAP Personnel da personal solo a comunidades de apartamentos. Elija un puesto, aplique en nuestra bolsa de trabajo y un reclutador le entrevista antes de colocarle.', buttons: `<div class="btn-row">${btnFind()}${btnCall()}</div>` })}

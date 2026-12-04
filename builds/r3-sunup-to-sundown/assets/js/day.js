@@ -21,6 +21,10 @@
   var clockT = stage.querySelector('.clock-t');
   var clockM = stage.querySelector('.clock-m');
   var bar = stage.querySelector('.day-progress');
+  var sweep = stage.querySelector('.sweep');
+  var films = [].slice.call(stage.querySelectorAll('.film'));
+  var caps = [].slice.call(stage.querySelectorAll('.film-cap'));
+  var base = stage.querySelector('.shot.base img');
 
   // scroll progress -> clock hour
   var A = [[0, 6.3], [.16, 7.0], [.32, 9.0], [.48, 11.0], [.64, 14.0], [.80, 16.0], [1, 19.6]];
@@ -78,15 +82,16 @@
       dialSun.setAttribute('cy', (48 - Math.sin(a) * 52).toFixed(2));
       dialSun.classList.toggle('moon', h > 19);
     }
+    if (sweep) { sweep.style.setProperty('--ang', (90 + t * 180).toFixed(1) + 'deg'); sweep.style.opacity = (h > 19 ? .3 : 1).toString(); }
     if (glow) { glow.style.setProperty('--gx', (t * 100).toFixed(2) + '%'); glow.style.setProperty('--gy', (70 - Math.sin(Math.PI * t) * 58).toFixed(2) + '%'); glow.style.opacity = (h > 19 ? .25 : .85).toString(); }
     stage.classList.toggle('night', h > 18.6);
   }
 
   // finished state for reduced motion / no GSAP: midday light, every plate visible as a readable stack
   function finished() {
+    [].forEach.call(day.querySelectorAll('.beat-photo[data-src], .beat-photo img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); });
     day.classList.add('static');
     applyLight(12);
-    shots.forEach(function (sh, i) { sh.style.opacity = i === 0 ? '1' : '0'; });
     beats.forEach(function (b) { b.style.transform = ''; b.style.removeProperty('--tx'); var pl = b.querySelector('.plate'); if (pl) pl.style.clipPath = ''; b.classList.add('is-on'); });
   }
 
@@ -94,6 +99,56 @@
   gsap.registerPlugin(ScrollTrigger);
 
   var W = 0, H = 0, mobile = false;
+
+  // footage windows: webp frame sequences, fetched only as their hour approaches (small set on phones)
+  films.forEach(function (f) {
+    f._at = parseFloat(f.getAttribute('data-at'));
+    f._clip = f.getAttribute('data-clip');
+    f._n = parseInt(f.getAttribute('data-n') || '0', 10);
+    f._c = f.querySelector('canvas');
+    f._frames = [];
+  });
+  var filmBase = (document.querySelector('link[href*="assets/css/site.css"]') || {}).getAttribute ? document.querySelector('link[href*="assets/css/site.css"]').getAttribute('href').replace('assets/css/site.css', '') : '';
+  // nothing of the film is fetched until the visitor starts the day, so it never competes with the first screen
+  function loadFilm(f) {
+    if (f._loading) return;
+    f._loading = true;
+    if (!f._clip) { var si = f.querySelector('img[data-src]'); if (si) si.src = si.getAttribute('data-src'); return; }
+    var set = mobile ? 'm' : 'd';
+    // first, middle and last frames first, then the rest, so a scrub never shows an empty window
+    var order = [0, Math.floor(f._n / 2), f._n - 1];
+    for (var i = 0; i < f._n; i++) if (order.indexOf(i) < 0) order.push(i);
+    order.forEach(function (i) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { f._frames[i] = im; f._dirty = true; render(proxy.p); };
+      im.src = filmBase + 'assets/film/' + f._clip + '/' + set + '/' + (i < 10 ? '0' : '') + i + '.webp';
+    });
+  }
+  function nearest(f, i) {
+    for (var d = 0; d < f._n; d++) {
+      if (f._frames[i - d]) return f._frames[i - d];
+      if (f._frames[i + d]) return f._frames[i + d];
+    }
+    return null;
+  }
+  function drawFilm(f, x) {
+    var c = f._c; if (!c) return;
+    var w = Math.round(c.clientWidth * Math.min(1.5, window.devicePixelRatio || 1)), h = Math.round(c.clientHeight * Math.min(1.5, window.devicePixelRatio || 1));
+    if (!w || !h) return;
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    var fi = Math.max(0, Math.min(f._n - 1, x * (f._n - 1))), i0 = Math.floor(fi), k = fi - i0;
+    var a = nearest(f, i0), b = f._frames[Math.min(f._n - 1, i0 + 1)];
+    if (!a) return;
+    var g = c.getContext('2d');
+    function cover(im) {
+      var r = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+      g.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    g.globalAlpha = 1; cover(a);
+    if (b && b !== a && k > 0.02) { g.globalAlpha = k; cover(b); g.globalAlpha = 1; }
+  }
+  var proxy = { p: 0 };
   function measure() { W = stage.clientWidth; H = stage.clientHeight; mobile = W < 760; }
   measure();
 
@@ -105,15 +160,22 @@
     if (bar) bar.style.setProperty('--p', p.toFixed(4));
     stage.classList.toggle('at-hero', p < 0.05);
 
-    // photos: each later shot fades in on top of the one before, so the frame is never see-through.
-    // The shot on stage drifts slowly (scale 1.06 -> 1.0) as its hour passes: one quiet movement.
-    shots.forEach(function (sh) {
-      var at = parseFloat(sh.getAttribute('data-at'));
-      var o = at === 0 ? 1 : sm(at - 0.075, at - 0.03, p);
-      sh.style.opacity = o.toFixed(3);
-      var k = sm(at - 0.08, at + 0.12, p);
-      var im = sh._i || (sh._i = sh.querySelector('img'));
-      if (im) im.style.transform = 'scale(' + (1.06 - 0.06 * k).toFixed(4) + ') translateX(' + ((0.5 - k) * 1.6).toFixed(2) + '%)';
+    // the property: one aerial, graded by hour, with a slow timelapse drift across the whole day
+    if (base) base.style.transform = 'scale(' + (1.12 - 0.1 * p).toFixed(4) + ') translate(' + ((0.5 - p) * 2.4).toFixed(2) + '%,' + ((p - 0.5) * 1.2).toFixed(2) + '%)';
+
+    // footage windows open softly at their hour and scrub through their frames while it passes
+    films.forEach(function (f, i) {
+      var d = Math.abs(p - f._at), o = 1 - sm(0.045, 0.075, d);
+      if (d < 0.2 && p > 0.004) loadFilm(f);
+      f.style.setProperty('--o', o.toFixed(3));
+      f.classList.toggle('on', o > 0.005);
+      if (o > 0.005 && f._clip) drawFilm(f, sm(f._at - 0.075, f._at + 0.075, p));
+      var cp = caps[i];
+      if (cp) {
+        var co = sm(0.82, 1, o);
+        cp.classList.toggle('on', co > 0.01);
+        cp.style.clipPath = co >= 0.999 ? 'none' : 'inset(0 ' + ((1 - co) * 100).toFixed(1) + '% 0 0 round 12px)';
+      }
     });
 
     // phones: the frame rests under the hero plate, then rises to the top as the day begins
@@ -142,7 +204,6 @@
   // first screen is readable at once, even if animation frames are delayed.
   gsap.from('.day .photos', { scale: 1.05, duration: 1.6, ease: 'power2.out' });
 
-  var proxy = { p: 0 };
   render(0);
   gsap.to(proxy, {
     p: 1, ease: 'none',

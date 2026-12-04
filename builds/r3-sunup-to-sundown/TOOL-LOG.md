@@ -19,11 +19,11 @@ An honest record of every tool the brief asked for, what it made, and where its 
 | canvas-design skill | Philosophy "Quiet Meridian", then the link-preview image: golden-hour graded aerial photo, a dotted sun arc, the unaltered logo on a white plate, one Gambetta line | `_source/canvas-design/quiet-meridian-philosophy.md`, `assets/img/og.jpg` (1200x630) | Composed locally with Python/PIL. The logo is pasted as supplied, never recoloured. |
 | Canva | Not used this round | None | MCP tools still load with a bare schema in this session (object/array params arrive as strings, so export and get-assets fail), and generate-image returns thumbnails only. Per the round 3 brief, no time spent on it. |
 | AI image generation | No new generations | `assets/img/photo/*.jpg` (aerial, groundskeeper, hvac-tech, leasing-office, make-ready, pool-community, vacant-unit) | No ElevenLabs generations (credits low, per brief). Reused the shared AI scene photos from `r2-assets/photos/` (option a), converted to compressed jpg. Captioned "Illustrative scene" everywhere; never presented as ASAP staff or clients. Option (b), pulling full-res ElevenLabs images through Chrome, was not needed and not used. |
-| Video generation | Not used | None | Optional for concept C; the scroll day is the motion piece. ElevenLabs video blocked by the same schema bug and the credit rule. |
+| Video generation | No new generations | `assets/film/*` (webp frame sequences) | The day film uses the shared AI B-roll from `r2-assets/footage/` (made earlier by another builder); see update 5. ElevenLabs video was not called (schema bug and the credit rule). |
 | design-arsenal resources | GSAP 3.12.5 + ScrollTrigger (vendored); Fontshare (Gambetta); Google Fonts (Figtree); Motion Primitives text-effect idea for the word-by-word review reveal (now faster and quieter); 60fps.design for motion pacing | `assets/js/gsap.min.js`, `assets/js/ScrollTrigger.min.js`, `assets/fonts/*` | Fonts self-hosted woff2. |
 | Claude Design System artifact (round 3) | Quiet Daylight tokens, type, badges, plates, buttons, usage rules | https://claude.ai/artifact/RJsHVTSkhA8gax6JNirUKR | Design canvas type. |
 | Claude Design canvas artifact (round 3) | Homepage mock, desktop 1440 and phone 390 artboards | https://claude.ai/artifact/Vncn9zdVsoVpPf8PJmzW5u | Uses the round 3 design system. |
-| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (41 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
+| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (45 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
 
 ## Update 4: official marks and "Credentials, earned one day at a time"
 
@@ -40,6 +40,26 @@ An honest record of every tool the brief asked for, what it made, and where its 
 - QA added: `_qa/home-1440-credentials-rising.jpg`, `home-1440-credentials-golden-hour.jpg`, `home-1440-member-associations.jpg`, `home-390-credentials-rising.jpg`, `home-390-credentials-reduced-motion.jpg`, `home-390-member-associations.jpg`, `home-1440-trust-row.jpg`, `footer-1440-marks.jpg`, `footer-390-marks.jpg`.
 
 **Before launch:** these are official marks used in a concept mockup. Usage of each seal and logo must be confirmed with ASAP and with each organization's brand rules before going live. The Women Owned (WBENC) logo is used per Bradley; the certifier must be verified before launch. The members-only "ASA Member" lockup can replace the plain ASA logo if Evelyn supplies it.
+
+## Update 5: the day film (centerpiece)
+
+The pinned day story is now a photoreal "day film", scrubbed by scroll in both directions:
+
+- **Timelapse base:** one property, the illustrative aerial, carries the whole day. It is colour-graded by hour (dawn rose, clear midday, golden afternoon, violet dusk), lit by a sun-angle light sweep, and drifts slowly like a timelapse camera. The beat photos no longer swap in, so it reads as one place from sunup to sundown.
+- **Footage windows:** at each hour a soft-edged (feathered iris) window opens over the property and scrubs through real footage frames: 7:00 grounds (Porter / Groundskeeper), 11:00 HVAC (General Maintenance), 2:00 make-ready (Make Ready), 4:00 the leasing tour (Leasing Agent). 9:00 opens the leasing-office still (Receptionist). Each window carries an opaque caption chip, "Illustrative footage" plus the ASAP role, wiped in like the text plates. The windows sit under the same hour grade as the property.
+- **Footage source:** shared AI B-roll in `r2-assets/footage/` (illustrative, never ASAP staff or clients). Each clip was checked frame by frame for lettering:
+  - `hvac.mp4` shows garbled lettering on the drill, so only frames 105 to 120 are used (the panel swinging open after the drill has left the shot). No drill frames and no blur anywhere.
+  - Grounds, make-ready and leasing have no readable lettering. The kitchen appliances in the leasing clip carry no visible brand marks.
+- **Frames:** ffmpeg extracted the frames, and Python/PIL encoded them as webp sequences in `assets/film/<clip>/d/` (640x360) and `assets/film/<clip>/m/` (384x216, used on phones). That is 31 frames each for grounds, make-ready and leasing, and 16 for HVAC: about 1.0 MB on desktop and 0.47 MB on phones in total. The canvas cross-blends neighbouring frames so the scrub stays smooth.
+- **Loading:** nothing of the film loads until the visitor starts scrolling the day, and each clip loads only as its hour approaches. The hero aerial is a responsive webp (480/640/803) preloaded at high priority, all scripts are deferred, and below-the-fold marks and the founder portrait lazy-load.
+- **Reduced motion:** the day becomes a readable stack. Each hour shows a still from its footage, captioned "Illustrative footage" and the role, and the stills only load in that mode.
+- **Lighthouse (homepage):** run locally through a gzip static server like raw.githack.
+  - Mobile: performance 92 (FCP 1.4 s, LCP 3.3 s, TBT 0 ms, CLS 0), accessibility 100 after the fixes below, best practices 100.
+  - Desktop: performance 100.
+  - SEO scores low only because every page is noindex, which the brief requires.
+  - Fixed along the way: the team section lead was navy on dusk, the language button's accessible name now includes its visible text, and the unrevealed words in the reviews stay at 3:1 or better.
+- **QA added:** `_qa/home-1440-0700-porter.jpg`, `home-1440-1100-maintenance.jpg`, `home-1440-1400-make-ready.jpg`, `home-1440-1600-leasing-tour.jpg`, `home-390-0700-film.jpg`, `home-390-1100-film.jpg`, `home-390-1600-film.jpg`, `home-1440-reduced-motion-film-stills.jpg`.
+- **Video generation:** still none. The footage is the shared B-roll; no new generations were started.
 
 ## Badges and official seal files
 

@@ -11,7 +11,8 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <meta name="theme-color" content="#092954">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="preload" href="assets/fonts/gambetta-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/photo/aerial.webp" imagesrcset="assets/img/photo/aerial-480.webp 480w, assets/img/photo/aerial-640.webp 640w, assets/img/photo/aerial.webp 803w" imagesizes="(max-width: 760px) calc(100vw - 24px), min(56vw, 860px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/gambetta-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -31,7 +32,7 @@
 <a href="contact/index.html" data-es="Contacto">Contact</a>
 </nav>
 <div class="head-tools">
-<button class="lang" type="button" aria-pressed="false" aria-label="Español / English"><span class="l-en on">EN</span><span class="l-es">ES</span></button>
+<button class="lang" type="button" aria-pressed="false" aria-label="EN ES, English / Español"><span class="l-en on">EN</span> <span class="l-es">ES</span></button>
 <a class="btn btn-navy call-head" href="tel:9724326667" aria-label="Call 972-432-6667" data-es-label="Llamar al 972-432-6667"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="lbl">972-432-6667</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-es="Menú">Menu</span></button>
 </div>
@@ -47,15 +48,20 @@
 <div class="sunglow"></div>
 <div class="frame">
 <div class="photos">
-<div class="shot" data-at="0"><img src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" decoding="async"></div>
-<div class="shot" data-at="0.16"><img src="assets/img/photo/groundskeeper.jpg" alt="" width="803" height="450" loading="lazy" decoding="async"></div>
-<div class="shot" data-at="0.32"><img src="assets/img/photo/leasing-office.jpg" alt="" width="956" height="537" loading="lazy" decoding="async"></div>
-<div class="shot" data-at="0.48"><img src="assets/img/photo/hvac-tech.jpg" alt="" width="956" height="537" loading="lazy" decoding="async"></div>
-<div class="shot" data-at="0.64"><img src="assets/img/photo/make-ready.jpg" alt="" width="803" height="450" loading="lazy" decoding="async"></div>
-<div class="shot" data-at="0.8"><img src="assets/img/photo/pool-community.jpg" alt="" width="956" height="537" loading="lazy" decoding="async"></div>
-<div class="shot shot-dusk" data-at="1"><img src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" loading="lazy" decoding="async"></div>
+<div class="shot base" data-at="0"><img src="assets/img/photo/aerial.webp" srcset="assets/img/photo/aerial-480.webp 480w, assets/img/photo/aerial-640.webp 640w, assets/img/photo/aerial.webp 803w" sizes="(max-width: 760px) calc(100vw - 24px), min(56vw, 860px)" alt="" width="803" height="450" fetchpriority="high" decoding="async"></div>
+<div class="sweep"></div>
+<div class="film" data-at="0.16" data-clip="grounds" data-n="31"><canvas></canvas></div>
+<div class="film film-still" data-at="0.32"><img data-src="assets/img/photo/leasing-office.jpg" alt="" width="956" height="537" decoding="async"></div>
+<div class="film" data-at="0.48" data-clip="hvac" data-n="16"><canvas></canvas></div>
+<div class="film" data-at="0.64" data-clip="makeready" data-n="31"><canvas></canvas></div>
+<div class="film" data-at="0.8" data-clip="leasing" data-n="31"><canvas></canvas></div>
 </div>
 <div class="grade grade-warm"></div><div class="grade grade-dark"></div>
+<p class="film-cap" data-at="0.16"><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Porter / Jardinero">Porter / Groundskeeper</b></p>
+<p class="film-cap" data-at="0.32"><span data-es="Escena ilustrativa">Illustrative scene</span><b data-es="Recepcionista">Receptionist</b></p>
+<p class="film-cap" data-at="0.48"><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Mantenimiento general">General Maintenance</b></p>
+<p class="film-cap" data-at="0.64"><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Make Ready">Make Ready</b></p>
+<p class="film-cap" data-at="0.8"><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Agente de arrendamiento">Leasing Agent</b></p>
 <p class="frame-cap"><span data-es="Escena ilustrativa">Illustrative scene</span></p>
 </div>
 </div>
@@ -65,7 +71,7 @@
 </div>
 <ol class="beats">
 <li class="beat beat-hero" data-at="0"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
+<img class="beat-photo" data-src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
 <h1 data-es="Personal para comunidades de apartamentos, de sol a sol.">Staffing for apartment communities, sunup to sundown.</h1>
 <p class="lead" data-es="ASAP Personnel coloca personal de arrendamiento, oficina y mantenimiento en comunidades de apartamentos de Dallas, Fort Worth, Houston y The Woodlands. Nuestra especialidad desde 2010.">ASAP Personnel places leasing, office and maintenance people at apartment communities in Dallas, Fort Worth, Houston and The Woodlands. Our specialty since 2010.</p>
 <div class="btn-row"><a class="btn btn-navy" href="https://hire.myavionte.com/sonar/v2/careers/integrations/standalone/general?bId=KAUX5Mf_j8U&jbId=LD4ZPoy5IdU&rpid=general" target="_blank" rel="noopener"><span data-es="Buscar trabajo">Find work</span></a><a class="btn btn-amber" href="employers/index.html#request"><span data-es="Solicitar personal">Request staff</span></a><a class="btn btn-line" href="tel:9724326667"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span data-es="Llamar al 972-432-6667">Call 972-432-6667</span></a></div>
@@ -76,42 +82,42 @@
 </ul>
 </div></li>
 <li class="beat" data-at="0.16" data-role="porter"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/groundskeeper.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
+<figure class="beat-photo"><img data-src="assets/film/grounds/d/15.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Porter / Jardinero">Porter / Groundskeeper</b></figcaption></figure>
 <p class="hour"><b>7:00 AM</b> <span data-es="Porter en la propiedad">Porter on the grounds</span></p>
 <h2 data-es="Las áreas comunes, listas antes de que despierten los residentes.">The grounds are ready before residents wake.</h2>
 <p data-es="Primera luz, primer recorrido: basura, pasillos barridos, el área de la piscina revisada. ASAP coloca porters y jardineros entrevistados y evaluados antes de llegar.">First light, first walk of the property: trash run, breezeways swept, the pool area checked. ASAP places porters and groundskeepers who were interviewed and evaluated before they ever arrive.</p>
 <div class="roles-line"><span class="chip" data-es="Porter / Jardinero">Porter / Groundskeeper</span></div>
 </div></li>
 <li class="beat" data-at="0.32" data-role="leasing"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/leasing-office.jpg" alt="" width="956" height="537" loading="lazy" decoding="async">
+<figure class="beat-photo"><img data-src="assets/img/photo/leasing-office.jpg" alt="" width="956" height="537" loading="lazy" decoding="async"><figcaption><span data-es="Escena ilustrativa">Illustrative scene</span><b data-es="Recepcionista">Receptionist</b></figcaption></figure>
 <p class="hour"><b>9:00 AM</b> <span data-es="Abre la oficina de arrendamiento">The leasing office opens</span></p>
 <h2 data-es="Las puertas abren a las nueve, y alguien está listo.">The doors open at nine, and someone is ready.</h2>
 <p data-es="Una recepcionista toma la primera llamada. Un agente de arrendamiento prepara el modelo para el primer recorrido. ASAP cubre la oficina por un día, una temporada o de forma permanente.">A receptionist takes the first call. A leasing agent preps the model for the first tour. ASAP covers the front office for a day, a season or for good.</p>
 <div class="roles-line"><span class="chip" data-es="Recepcionista">Receptionist</span><span class="chip" data-es="Agente de arrendamiento">Leasing Agent</span><span class="chip" data-es="Gerente">Manager</span><span class="chip" data-es="Asistente de gerente">Assistant Manager</span></div>
 </div></li>
 <li class="beat" data-at="0.48" data-role="maint"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/hvac-tech.jpg" alt="" width="956" height="537" loading="lazy" decoding="async">
+<figure class="beat-photo"><img data-src="assets/film/hvac/d/08.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Mantenimiento general">General Maintenance</b></figcaption></figure>
 <p class="hour"><b>11:00 AM</b> <span data-es="Una llamada de mantenimiento">A maintenance call</span></p>
 <h2 data-es="Un aire acondicionado falla antes del almuerzo.">An AC unit quits before lunch.</h2>
 <p data-es="Llega la orden de trabajo y un técnico ya va por las escaleras. ¿Necesita certificación HVAC, EPA o CPO? Pídala por nombre al solicitar personal.">The work order comes in and a maintenance tech is already on the stairs. Need HVAC, EPA or CPO certification? Ask for it by name when you request staff.</p>
 <div class="roles-line"><span class="chip" data-es="Líder de mantenimiento">Lead Maintenance</span><span class="chip" data-es="Mantenimiento general">General Maintenance</span></div>
 </div></li>
 <li class="beat" data-at="0.64" data-role="makeready"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/make-ready.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
+<figure class="beat-photo"><img data-src="assets/film/makeready/d/15.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Make Ready">Make Ready</b></figcaption></figure>
 <p class="hour"><b>2:00 PM</b> <span data-es="Unidad lista">Make-ready finished</span></p>
 <h2 data-es="A las dos, la unidad vacía está lista para mostrar.">By two, the vacant unit is ready to show.</h2>
 <p data-es="Pintura retocada, pisos limpios, accesorios revisados. Los equipos de make-ready preparan las unidades entre residentes para que el equipo de arrendamiento tenga un hogar que mostrar.">Paint touched up, floors clean, fixtures checked. Make-ready crews turn units between residents so the leasing team has a home to show.</p>
 <div class="roles-line"><span class="chip" data-es="Make Ready">Make Ready</span></div>
 </div></li>
 <li class="beat" data-at="0.8" data-role="keys"><div class="plate">
-<img class="beat-photo" src="assets/img/photo/pool-community.jpg" alt="" width="956" height="537" loading="lazy" decoding="async">
-<p class="hour"><b>4:00 PM</b> <span data-es="Un nuevo residente recibe sus llaves">A new resident gets keys</span></p>
-<h2 data-es="A las cuatro, una familia recibe sus llaves.">At four, a family gets their keys.</h2>
-<p data-es="El contrato está firmado, la unidad está lista y un nuevo residente entra. Detrás de cada hora de ese día: personas colocadas por ASAP.">The lease is signed, the unit is ready and a new resident walks in. Behind every hour of that day: people placed by ASAP.</p>
+<figure class="beat-photo"><img data-src="assets/film/leasing/d/15.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption><span data-es="Video ilustrativo">Illustrative footage</span><b data-es="Agente de arrendamiento">Leasing Agent</b></figcaption></figure>
+<p class="hour"><b>4:00 PM</b> <span data-es="El recorrido de arrendamiento">The leasing tour</span></p>
+<h2 data-es="A las cuatro, se muestra la unidad de esta mañana.">At four, the unit from this morning is shown.</h2>
+<p data-es="Un agente de arrendamiento muestra a futuros residentes un hogar que se preparó hace unas horas. Detrás de cada hora de ese día: personas colocadas por ASAP.">A leasing agent walks prospective residents through a home that was made ready a few hours ago. Behind every hour of that day: people placed by ASAP.</p>
 <div class="roles-line"><span class="chip" data-es="Agente de arrendamiento">Leasing Agent</span></div>
 </div></li>
 <li class="beat" data-at="1"><div class="plate">
-<img class="beat-photo beat-photo-dusk" src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
+<img class="beat-photo beat-photo-dusk" data-src="assets/img/photo/aerial.jpg" alt="" width="803" height="450" loading="lazy" decoding="async">
 <p class="hour"><b>7:30 PM</b> <span data-es="Atardecer">Sundown</span></p>
 <h2 data-es="Mañana empieza con una llamada.">Tomorrow starts with one call.</h2>
 <p data-es="Si necesita cubrir un turno o busca su próximo empleo, los reclutadores de ASAP contestan de lunes a viernes, de 8:00 AM a 5:00 PM.">Whether you need a shift covered or you are looking for your next job, ASAP’s recruiters pick up Monday to Friday, 8:00 AM to 5:00 PM.</p>
@@ -295,7 +301,7 @@
 </section>
 <section class="section section-sand">
 <div class="wrap"><div class="founder">
-<div class="portrait"><img src="assets/img/team/evelyn-touchette.jpg" alt="Evelyn Touchette, CEO and President of ASAP Personnel" width="341" height="376" data-zoom="1.08"></div>
+<div class="portrait"><img src="assets/img/team/evelyn-touchette.jpg" alt="Evelyn Touchette, CEO and President of ASAP Personnel" width="341" height="376" loading="lazy" decoding="async" data-zoom="1.08"></div>
 <div class="plate">
 <h2 data-es="Evelyn Touchette fundó ASAP para una sola industria, y la hizo crecer.">Evelyn Touchette built ASAP for one industry, and grew it.</h2>
 <p class="lead" data-es="Directora general y presidenta. Evelyn fundó ASAP Personnel en 2010 para dar personal a comunidades de apartamentos. Aporta más de 30 años de experiencia en reclutamiento, y ASAP es una empresa propiedad de una mujer de una minoría.">CEO &amp; President. Evelyn founded ASAP Personnel in 2010 to staff apartment communities. She brings over 30 years of recruiting experience, and ASAP is a woman minority business owned company.</p>
@@ -378,10 +384,10 @@
 <svg class="cred-arc" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1"/></svg>
 <div class="cred-sun"><span class="cred-sun-t"><b data-es="Desde 2010">Since 2010</b><span data-es="Personal para apartamentos">Apartment staffing</span></span></div>
 <!-- MARK bbb: official BBB Dynamic Seal for ASAP, linked to her BBB profile. Confirm usage with ASAP and the organization's brand rules before launch. --><a class="cp cp-bbb" href="https://www.bbb.org/us/tx/addison/profile/employment-agencies/asap-personnel-0875-90251690" target="_blank" rel="noopener" data-cred="bbb" data-at="90"><img src="https://seal-dallas.bbb.org/seals/blue-seal-187-130-bbb-90251690.png" onerror="this.onerror=null;this.src='assets/img/marks/blue-seal-187-130-bbb-90251690.png'" alt="ASAP Personnel BBB Business Review" width="187" height="130" decoding="async"><span class="vh" data-es=" (perfil en el BBB, se abre en una pestaña nueva)"> (BBB profile, opens in a new tab)</span></a>
-<!-- MARK wob: official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-wob" data-cred="wob" data-at="140"><img src="assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56"><span class="cp-l" data-es="Empresa certificada propiedad de una mujer">Certified Woman-Owned Business</span></div>
+<!-- MARK wob: official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-wob" data-cred="wob" data-at="140"><img src="assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56" loading="lazy"><span class="cp-l" data-es="Empresa certificada propiedad de una mujer">Certified Woman-Owned Business</span></div>
 <!-- MARK sam: no seal exists. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-own" data-cred="sam" data-at="40"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-8M9.5 20v-8M14.5 20v-8M19 20v-8M3 10l9-5 9 5z"/></svg></span><span class="cp-t"><b data-es="Registrada en SAM.gov">Registered on SAM.gov</b><span data-es="Contratos gubernamentales">Government contracts</span></span></div>
-<!-- MARK realpage: official RealPage logo, light plate. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-realpage" data-cred="realpage" data-at="165"><img src="assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33"><span class="cp-l" data-es="Proveedor acreditado">Credentialed Vendor</span></div>
-<!-- MARK asa: official ASA full-colour lockup (as shown on asapdo.com), on white. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-asa" data-cred="asa" data-at="15"><img src="assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87"><span class="cp-l" data-es="Miembro">Member</span></div>
+<!-- MARK realpage: official RealPage logo, light plate. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-realpage" data-cred="realpage" data-at="165"><img src="assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33" loading="lazy"><span class="cp-l" data-es="Proveedor acreditado">Credentialed Vendor</span></div>
+<!-- MARK asa: official ASA full-colour lockup (as shown on asapdo.com), on white. Confirm usage with ASAP and the organization's brand rules before launch. --><div class="cp cp-asa" data-cred="asa" data-at="15"><img src="assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87" loading="lazy"><span class="cp-l" data-es="Miembro">Member</span></div>
 <span class="cred-horizon" aria-hidden="true"></span>
 </div>
 <ul class="cred-legend">
@@ -473,9 +479,9 @@
 </div>
 </div>
 </footer>
-<script src="assets/js/gsap.min.js"></script>
-<script src="assets/js/ScrollTrigger.min.js"></script>
-<script src="assets/js/day.js"></script><script src="assets/js/cred.js"></script>
-<script src="assets/js/site.js"></script>
+<script defer src="assets/js/gsap.min.js"></script>
+<script defer src="assets/js/ScrollTrigger.min.js"></script>
+<script defer src="assets/js/day.js"></script><script defer src="assets/js/cred.js"></script>
+<script defer src="assets/js/site.js"></script>
 </body>
 </html>
