@@ -604,3 +604,5 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
   .sc.live .sc-stage { --size: min(560px, 44vw, 64svh); --ps: .82; }
 }
 @media (min-width: 961px) and (max-height: 680px) { .sc.live .sc-legend .sc-l { display: none; } }
+/* between phone and full desktop, wrap 4 + 3 (centred) rather than 6 + 1 */
+@media (min-width: 641px) and (max-width: 1180px) { .mem-list { max-width: 622px; } .mem-foot .mem-list { max-width: 558px; } }
