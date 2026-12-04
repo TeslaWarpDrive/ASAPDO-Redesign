@@ -131,7 +131,7 @@ def assoc_row(P, cls=""):
     lis = []
     for f, w, h, alt in ASSOC:
         ic = ' class="naa"' if f.startswith("naa-") else ""
-        lis.append(f'<li><img{ic} src="{P}assets/marks/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></li>')
+        lis.append(f'<li{' class="naa-tile"' if ic else ''}><img{ic} src="{P}assets/marks/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></li>')
     return (f'<!-- Member associations: official logo files as used on asapdo.com, unaltered. NAA official member logo in colour on a light plate, never under 100px wide. FWAA unaltered. Confirm usage with ASAP before launch. -->'
             f'<div class="assoc {cls}"><h3>{t("Member associations", "Asociaciones de las que somos miembros")}</h3><ul>{"".join(lis)}</ul></div>')
 
