@@ -14,7 +14,7 @@ IOS = "https://apps.apple.com/us/app/asap-personnel/id6736992156"
 ANDROID = "https://play.google.com/store/apps/details?id=com.serveture.asappersonnel"
 
 def t(en, es):
-    return f'<span class="en">{en}</span><span class="es" lang="es">{es}</span>'
+    return f'<span class="en">{en}</span><span class="es" lang="es" hidden>{es}</span>'
 
 ICON = {
  'phone': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
@@ -34,26 +34,57 @@ def mark(glyph):
     }[glyph]
     return f'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#80601F" stroke-width="1.3"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#80601F" stroke-width=".7"/>{g}</svg>'
 
-def badges(pre):
-    B = [
-     ('BBB', BBB, 'star', ('BBB Accredited Business', 'Negocio acreditado por BBB'), ('Rated A+', 'Calificación A+'), 'BBB Dynamic Seal (from ASAP\'s BBB business login)'),
-     ('WOB', None, 'seam', ('Certified Woman-Owned', 'Empresa certificada'), ('Business, for over 10 years', 'propiedad de una mujer, por más de 10 años'), 'certifying body\'s mark, once ASAP confirms which body'),
-     ('SAM', f'{pre}government/index.html', 'col', ('SAM.gov Registered', 'Registrada en SAM.gov'), ('Government contracts', 'Contratos de gobierno'), 'none needed (SAM.gov has no seal); keep the text badge'),
-     ('RP', None, 'key', ('RealPage', 'RealPage'), ('Credentialed Vendor', 'Proveedor acreditado'), 'RealPage publishes no vendor badge; keep the text badge unless ASAP supplies one'),
-     ('ASA', None, 'people', ('American Staffing Association', 'American Staffing Association'), ('Member', 'Miembro'), 'ASA member logo (members-only download)'),
-     ('TM', None, 'r', ('ASAP Personnel®', 'ASAP Personnel®'), ('Registered trademark', 'Marca registrada'), 'none; the ® badge stays as designed'),
+BBB_SEAL = "https://seal-dallas.bbb.org/seals/blue-seal-{v}-bbb-90251690.png"
+def bbb_img(pre, v, w, h):
+    # Official BBB Dynamic Seal for ASAP (business 90251690), hotlinked per BBB's sanctioned method; local unmodified copy as fallback.
+    return (f'<img src="{BBB_SEAL.format(v=v)}" alt="ASAP Personnel BBB Business Review" width="{w}" height="{h}" loading="lazy" '
+            f'onerror="this.onerror=null;this.src=\'{pre}assets/marks/blue-seal-{v}-bbb-90251690.png\'">')
+def rp_img(pre, w=150):
+    return f'<img src="{pre}assets/marks/realpage-logo.svg" alt="RealPage" width="{w}" height="{round(w*295.81/1347.58)}" loading="lazy">'
+def asa_img(pre, w=170):
+    return f'<img src="{pre}assets/marks/asa-logo.svg" alt="American Staffing Association" width="{w}" height="{round(w*80.86/332.91)}" loading="lazy">'
+
+def wob_img(pre, w=150):
+    return f'<img src="{pre}assets/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="{w}" height="{round(w*450/1013)}" loading="lazy">'
+
+ASSOC = [  # exact files ASAP already shows on asapdo.com; shown at or below native size
+ ('assoc-TAA-logo.png','Texas Apartment Association',142,56),
+ ('assoc-aagd-logo.png','Apartment Association of Greater Dallas',123,60),
+ ('assoc-aatc-logo.png','Apartment Association of Tarrant County',162,60),
+ ('assoc-houston-apartment-association-logo.png','Houston Apartment Association',107,60),
+ ('assoc-asa-logo.png','American Staffing Association',464,348),
+]
+def assoc_row(pre, cls=''):
+    """Member associations: official logos on a light surface, NAA as text (no file exists)."""
+    lis = ''
+    for f,name,w,h in ASSOC:
+        H = 72 if 'asa' in f else 48; W = round(w*H/h)
+        lis += f'<li><img class="{'is-asa' if 'asa' in f else ''}" src="{pre}assets/marks/{f}" alt="{name}" width="{W}" height="{H}" loading="lazy"></li>'
+    lis += '<li class="assoc-text">National Apartment Association</li>'
+    return (f'<!-- assoc: official association logos, unmodified, as used on asapdo.com; confirm usage before launch -->'
+            f'<div class="assoc-panel {cls}"><p class="assoc-h">{t("Member associations","Asociaciones de las que somos miembro")}</p>'
+            f'<ul class="assoc-logos" aria-label="{"Member associations"}" data-es-aria-label="Asociaciones de las que somos miembro">{lis}</ul></div>')
+
+def badges(pre, dark=False):
+    """Trust row. Official marks used exactly as supplied (BBB Dynamic Seal, RealPage logo, ASA logo on a dark plate);
+    WBENC "Women Owned" logo on a light plate (per Bradley, Dec 3); our own clean badges for SAM.gov and the trademark."""
+    seal = bbb_img(pre, '160-82-whitetxt', 160, 82) if dark else bbb_img(pre, '200-42', 200, 42)
+    items = [
+     f'<!-- badge:BBB official BBB Dynamic Seal (ASAP business 90251690); confirm seal usage with ASAP before launch -->'
+     f'<a class="badge badge--mark" href="{BBB}" rel="noopener" target="_blank"><span class="mark-slot">{seal}</span><span><b>{t("Rated A+","Calificación A+")}</b><span class="sr-only">{t("(opens BBB profile)","(abre el perfil de BBB)")}</span></span></a>',
+     f'<!-- badge:WOB official WBENC "Women Owned" logo (wbenc.org), black artwork unmodified, on a light plate; used per Bradley, certifier to be verified before launch -->'
+     f'<div class="badge badge--mark"><span class="mark-slot plate-light">{wob_img(pre, 120)}</span><span><b>{t("Certified Woman-Owned Business","Empresa certificada propiedad de una mujer")}</b></span></div>',
+     f'<!-- badge:SAM no seal exists for SAM.gov; clean text badge stays -->'
+     f'<a class="badge" href="{pre}government/index.html">{mark("col")}<span><b>{t("SAM.gov Registered","Registrada en SAM.gov")}</b><span>{t("Government contracts","Contratos de gobierno")}</span></span></a>',
+     f'<!-- badge:RP official RealPage logo (realpage.com), unmodified, on a light plate -->'
+     f'<div class="badge badge--mark"><span class="mark-slot plate-light">{rp_img(pre, 120)}</span><span><b>{t("Credentialed Vendor","Proveedor acreditado")}</b></span></div>',
+     f'<!-- badge:ASA official ASA logo (americanstaffing.net), white svg on a dark plate (footer) or the full-colour lockup from asapdo.com on light surfaces; unmodified -->'
+     + (f'<div class="badge badge--mark"><span class="mark-slot plate-dark">{asa_img(pre, 140)}</span><span><b>{t("Member","Miembro")}</b></span></div>' if dark else
+      f'<div class="badge badge--mark"><span class="mark-slot plate-light"><img src="{pre}assets/marks/assoc-asa-logo.png" alt="American Staffing Association" width="56" height="42" loading="lazy"></span><span><b>{t("Member","Miembro")}</b></span></div>'),
+     f'<!-- badge:TM registered trademark line -->'
+     f'<div class="badge">{mark("r")}<span><b>ASAP Personnel®</b><span>{t("Registered trademark","Marca registrada")}</span></span></div>',
     ]
-    out = []
-    for key, href, g, name, sub, swap in B:
-        inner = f'{mark(g)}<span><b>{t(*name)}</b><span>{t(*sub)}</span></span>'
-        com = f'<!-- badge:{key} official seal swap-in: {swap}. Replace the svg mark with the supplied file; keep the text. -->'
-        if href:
-            ext = ' rel="noopener" target="_blank"' if href.startswith('http') else ''
-            el = f'<a class="badge" href="{href}"{ext}>{inner}<span class="sr-only">{t("(opens BBB profile)","(abre el perfil de BBB)") if key=="BBB" else ""}</span></a>'
-        else:
-            el = f'<div class="badge">{inner}</div>'
-        out.append(f'<li>{com}{el}</li>')
-    return f'<ul class="trust-row" aria-label="Credentials">{"".join(out)}</ul>'
+    return f'<ul class="trust-row" aria-label="Credentials">{"".join("<li>"+i+"</li>" for i in items)}</ul>'
 
 def trust_section(pre):
     return f'<section class="trust" data-settle aria-label="Credentials"><div class="wrap">{badges(pre)}</div></section>'
@@ -142,7 +173,7 @@ def footer(pre, scripts=''):
         b = BRANCHES[k]
         br += f'<div class="foot-branch"><b>{t(*b["name"])}</b>{b["addr"]}<br><a href="tel:{b["tel"]}">{b["phone"]}</a></div>'
     return f'''<footer class="site-footer"><div class="wrap">
-<section aria-label="Credentials" class="band--ink" style="background:none">{badges(pre)}</section>
+<section aria-label="Credentials" class="band--ink" style="background:none">{badges(pre, True)}{assoc_row(pre, "assoc-panel--foot")}</section>
 <div class="foot-top">
 <div><a class="foot-logo" href="{pre}index.html"><img src="{pre}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel home"></a>
 <p>{t("Staffing for apartment communities only, since 2010. A Certified Woman-Owned Business.","Personal para comunidades de apartamentos, desde 2010. Empresa certificada propiedad de una mujer.")}</p>
@@ -201,7 +232,7 @@ def jobs_board(pre, heading=True):
         tags = ''.join(f'<span class="chip">{t(s, SKILL_ES[s])}</span>' for s in r[6])
         kind = t('Office','Oficina') if r[3]=='office' else t('Maintenance','Mantenimiento')
         items += f'''<li class="job" data-job-role="{r[0]}"><h3>{t(r[1],r[2])}</h3>
-<p>{t(r[4],r[5])}</p><p><span class="en">{'Office' if r[3]=='office' else 'Maintenance'} role. Openings <span data-area-text class="en">across all our areas</span>.</span><span class="es" lang="es">Puesto de {'oficina' if r[3]=='office' else 'mantenimiento'}. Vacantes <span data-area-text class="es">en todas nuestras áreas</span>.</span></p>
+<p>{t(r[4],r[5])}</p><p><span class="en">{'Office' if r[3]=='office' else 'Maintenance'} role. Openings <span data-area-text class="en">across all our areas</span>.</span><span class="es" lang="es" hidden>Puesto de {'oficina' if r[3]=='office' else 'mantenimiento'}. Vacantes <span data-area-text class="es">en todas nuestras áreas</span>.</span></p>
 {'<div class="tags">'+tags+'</div>' if tags else ''}
 <a class="btn btn--line" href="{A_HREF}" rel="noopener">{t("See openings","Ver vacantes")}<span class="sr-only"> {t(r[1],r[2])}</span></a></li>'''
     h = f'''<div class="sec-head"><h2>{t("Jobs by role and area","Empleos por puesto y área")}</h2>
@@ -249,8 +280,8 @@ def doors_html(pre, live):
     staff = f'{pre}employers/index.html?role={quote(last["role"])}&amp;skills={quote(",".join(last["skills"]))}#request'
     work = f'{pre}job-seekers/index.html?role={quote(last["role"])}#jobs'
     return f'''<div class="doors">
-<a class="door door--staff" href="{staff}"><span><span class="door-t">{t("Request staff","Solicitar personal")}</span><br><span class="door-s">{t("The form opens with","El formulario se abre con")} <span class="en" data-door-role>{pair_label(last,'en')}</span><span class="es" lang="es" data-door-role>{pair_label(last,'es')}</span> {t("selected.","seleccionado.")}</span></span><span class="go">{t("Open the request form","Abrir el formulario")}{ICON['arrow']}</span></a>
-<a class="door door--work" href="{work}"><span><span class="door-t">{t("Find work","Buscar empleo")}</span><br><span class="door-s">{t("Jobs filtered to","Empleos filtrados por")} <span class="en" data-door-role>{pair_label(last,'en')}</span><span class="es" lang="es" data-door-role>{pair_label(last,'es')}</span>.</span></span><span class="go">{t("See matching jobs","Ver empleos")}{ICON['arrow']}</span></a>
+<a class="door door--staff" href="{staff}"><span><span class="door-t">{t("Request staff","Solicitar personal")}</span><br><span class="door-s">{t("The form opens with","El formulario se abre con")} <span class="en" data-door-role>{pair_label(last,'en')}</span><span class="es" lang="es" hidden data-door-role>{pair_label(last,'es')}</span> {t("selected.","seleccionado.")}</span></span><span class="go">{t("Open the request form","Abrir el formulario")}{ICON['arrow']}</span></a>
+<a class="door door--work" href="{work}"><span><span class="door-t">{t("Find work","Buscar empleo")}</span><br><span class="door-s">{t("Jobs filtered to","Empleos filtrados por")} <span class="en" data-door-role>{pair_label(last,'en')}</span><span class="es" lang="es" hidden data-door-role>{pair_label(last,'es')}</span>.</span></span><span class="go">{t("See matching jobs","Ver empleos")}{ICON['arrow']}</span></a>
 </div>
 <div class="door-roles" role="group" aria-label="Choose a role for the doors"><span class="lbl">{t("Pair the doors with another role:","Emparejar con otro puesto:")}</span>{picks}</div>'''
 
@@ -279,7 +310,7 @@ def branch_panel(k, pre):
     bl = f'<br><span class="small">{b["bldg"]}</span>' if b.get('bldg') else ''
     fax = f'<p class="small">Fax {b["fax"]}</p>' if b.get('fax') else ''
     return f'''<div data-branch-panel="{k}"><p class="k">{t("Nearest branch","Sucursal más cercana")}</p><h3>{t(*b['name'])}</h3>
-<p class="status" data-tz="{b['tz']}"><i></i><span class="en">Mon–Fri, 8:00 AM–5:00 PM</span><span class="es" lang="es">Lun–vie, 8:00 AM–5:00 PM</span></p>
+<p class="status" data-tz="{b['tz']}"><i></i><span class="en">Mon–Fri, 8:00 AM–5:00 PM</span><span class="es" lang="es" hidden>Lun–vie, 8:00 AM–5:00 PM</span></p>
 <address>{b['addr']}{bl}</address>{fax}
 <div class="btn-row"><a class="btn btn--solid" href="tel:{b['tel']}">{ICON['phone']}{t("Call","Llamar al")} {b['phone']}</a>
 <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query={quote(b['q'])}" rel="noopener">{t("Directions","Cómo llegar")}</a></div></div>'''
@@ -288,7 +319,7 @@ def areas_block(pre):
     btns = ''.join(f'<li><button type="button" class="area-btn" data-branch="{a[3]}" aria-pressed="{"true" if i==0 else "false"}">{t(a[1],a[2])}<span class="dot" aria-hidden="true"></span></button></li>' for i,a in enumerate(AREAS))
     panels = ''.join(branch_panel(k, pre) for k in ['dallas','midcities','houston','atlanta'])
     return f'''<div class="areas" data-areas><ul class="area-list" aria-label="Areas">{btns}</ul>
-<div class="branch-pair" aria-live="polite"><div class="bp-area"><p class="k">{t("Your area","Tu área")}</p><b><span class="en" data-area-name>Dallas</span><span class="es" lang="es" data-area-name>Dallas</span></b>
+<div class="branch-pair" aria-live="polite"><div class="bp-area"><p class="k">{t("Your area","Tu área")}</p><b><span class="en" data-area-name>Dallas</span><span class="es" lang="es" hidden data-area-name>Dallas</span></b>
 <p class="small" style="color:var(--on-dark-2);margin:0">{t("Paired with the branch that serves it.","Emparejada con la sucursal que la atiende.")}</p></div>
 <div class="bp-branch">{panels}</div></div></div>'''
 
@@ -319,7 +350,41 @@ def proof():
 <div><b>{t("Insured","Asegurada")}</b><p>{t("General liability and workers' compensation insurance, plus payroll services.","Seguro de responsabilidad general y de compensación laboral, además de servicios de nómina.")}</p></div>
 <div><b>{t("Interviewed","Entrevistados")}</b><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
 </div>
-<ul class="assoc" aria-label="Associations">{''.join(f'<li class="chip chip--plain">{a}</li>' for a in ["Texas Apartment Association","Houston Apartment Association","Apartment Association of Tarrant County","Apartment Association of Greater Dallas","National Apartment Association","American Staffing Association"])}</ul>'''
+''' ''
+
+
+CREDS = [
+ dict(key='bbb', legend=('BBB A+','BBB A+'), name=('BBB Accredited Business, rated A+','Negocio acreditado por BBB, calificación A+'),
+      means=('Accredited since August 11, 2014.','Acreditada desde el 11 de agosto de 2014.'), plate='light'),
+ dict(key='wob', legend=('Woman-owned','Propiedad de una mujer'), name=('Certified Woman-Owned Business','Empresa certificada propiedad de una mujer'),
+      means=('For over 10 years. Founded and led by Evelyn Touchette.','Por más de 10 años. Fundada y dirigida por Evelyn Touchette.'), plate='light'),
+ dict(key='rp', legend=('RealPage','RealPage'), name=('RealPage Credentialed Vendor','Proveedor acreditado de RealPage'),
+      means=('Credentialed as a vendor through RealPage.','Acreditada como proveedor a través de RealPage.'), plate='light'),
+ dict(key='asa', legend=('American Staffing Association','American Staffing Association'), name=('American Staffing Association member','Miembro de la American Staffing Association'),
+      means=('A member of the national staffing industry association.','Miembro de la asociación nacional de la industria del personal.'), plate='dark'),
+]
+def credentials(pre):
+    def plate(c):
+        if c['key']=='bbb':
+            return f'<!-- cred:BBB official Dynamic Seal, hotlinked; confirm usage before launch --><a href="{BBB}" rel="noopener" target="_blank" class="cred-link">{bbb_img(pre, "280-80", 280, 80)}<span class="sr-only">{t("Opens the BBB profile","Abre el perfil de BBB")}</span></a>'
+        if c['key']=='rp':
+            return f'<!-- cred:RealPage official logo, unmodified -->{rp_img(pre, 190)}'
+        if c['key']=='asa':
+            return f'<!-- cred:ASA official logo (white artwork) on a dark plate; members-only lockup from Evelyn -->{asa_img(pre, 220)}'
+        return f'<!-- cred:WBENC "Women Owned" logo, unmodified, on a light plate; used per Bradley, certifier to be verified before launch -->{wob_img(pre, 170)}'
+    rows = ''.join(f'''<li class="cred" data-cred="{i}"><div class="cred-plate plate-{c['plate']}">{plate(c)}</div>
+<div class="cred-text"><b>{t(*c['name'])}</b><span>{t(*c['means'])}</span></div><span class="cred-lock" aria-hidden="true">{ICON['check']}</span></li>''' for i,c in enumerate(CREDS))
+    legend = ''.join(f'<li data-leg="{i}"><i aria-hidden="true"></i>{t(*c["legend"])}</li>' for i,c in enumerate(CREDS))
+    return f'''<section class="creds band--ink" data-creds aria-labelledby="creds-h">
+<div class="wrap creds-intro"><div class="sec-head"><h2 id="creds-h">{t("The credentials behind the name","Las credenciales detrás del nombre")}</h2>
+<p class="lede">{t("Four credentials, each one earned, locked onto the same line ASAP has held since 2010: apartments only.","Cuatro credenciales, cada una ganada, fijadas en la misma línea que ASAP sostiene desde 2010: solo apartamentos.")}</p></div></div>
+<div class="creds-track"><div class="creds-stage wrap">
+<ol class="creds-legend" aria-label="Credentials">{legend}</ol>
+<div class="creds-spine"><div class="creds-medal"><span>{t("Since 2010","Desde 2010")}</span><span>{t("Apartments only","Solo apartamentos")}</span></div>
+<span class="creds-seam" aria-hidden="true"></span>
+<ul class="creds-rows">{rows}</ul>
+<p class="creds-foot">{t("Also registered on SAM.gov for","También registrada en SAM.gov para")} <a href="{pre}government/index.html">{t("government contracts","contratos de gobierno")}</a>. {t("ASAP Personnel® is a registered trademark.","ASAP Personnel® es una marca registrada.")}</p></div>
+</div></div><div class="wrap">{assoc_row(pre, "assoc-panel--creds")}</div></section>'''
 
 # ================= PAGES =================
 def home(pre):
@@ -339,8 +404,9 @@ def home(pre):
 {signature(pre)}
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why property teams call ASAP","Por qué los equipos de propiedades llaman a ASAP")}</h2><p class="lede">{t("One specialty, done carefully. These are the facts behind every match.","Una sola especialidad, hecha con cuidado. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
-<section class="band band--ink"><div class="wrap">{founder(pre)}</div></section>
+{credentials(pre)}
 <section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Your area, paired with its branch","Tu área, emparejada con su sucursal")}</h2><p class="lede">{t("Pick where your property is. The branch that serves it slides into place with its hours, address and phone.","Elige dónde está tu propiedad. La sucursal que la atiende aparece con su horario, dirección y teléfono.")}</p></div>{areas_block(pre)}</div></section>
+<section class="band band--ink"><div class="wrap">{founder(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("In their words","En sus palabras")}</h2><p class="lede">{t("Two of the people we have placed.","Dos de las personas que hemos colocado.")} <a href="{pre}job-seekers/index.html#reviews">{t("More reviews","Más reseñas")}</a></p></div>{reviews(2)}</div></section>
 <section class="band"><div class="wrap grid-2">
 <div class="card"><h3>{t("Government contracts","Contratos de gobierno")}</h3><p>{t("Registered on SAM.gov for government contracts, covering call center, manufacturing, engineering, quality control and automotive roles.","Registrada en SAM.gov para contratos de gobierno, con puestos de centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.")}</p><a class="btn btn--line" href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></div>
@@ -552,13 +618,13 @@ def privacy(pre):
     return f'''<section class="page-hero"><div class="wrap article"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Privacy and SMS terms","Privacidad y términos de SMS")}</p>
 <h1>{t("Privacy and SMS terms","Privacidad y términos de SMS")}</h1></div></section>
 <section class="band band--white"><div class="wrap article">
-<h2>{t("SMS terms","Términos de SMS")}</h2><p>{SMS}</p><p lang="es" class="es">{SMS_ES}</p>
+<h2>{t("SMS terms","Términos de SMS")}</h2><p>{SMS}</p><p lang="es" class="es" hidden>{SMS_ES}</p>
 <h2>{t("Privacy policy","Política de privacidad")}</h2>
 <div class="card" style="border-style:dashed"><p><b>{t("Placeholder:","Marcador:")}</b> {t("the full privacy policy text will be supplied by ASAP Personnel before launch.","el texto completo de la política de privacidad lo proporcionará ASAP Personnel antes del lanzamiento.")}</p></div>
 <p style="margin-top:24px">{t("Questions? Call 972-432-6667, Mon–Fri, 8:00 AM–5:00 PM.","¿Preguntas? Llama al 972-432-6667, lun–vie, 8:00 AM–5:00 PM.")}</p></div></section>'''
 
 D = "ASAP Personnel staffs apartment communities only: leasing, office and maintenance staff across Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Since 2010."
-page('', 'ASAP Personnel | Apartment staffing, matched person to property', D, 'home', home, '\n<script src="assets/js/match.js" defer></script>')
+page('', 'ASAP Personnel | Apartment staffing, matched person to property', D, 'home', home, '\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
 page('job-seekers', 'Find apartment jobs | ASAP Personnel', 'Leasing, office and maintenance jobs at apartment communities. Apply on the ASAP job board.', 'job-seekers', job_seekers)
 page('employers', 'Hire apartment staff | ASAP Personnel', 'Request leasing, office and maintenance staff for your apartment community.', 'employers', employers)
 page('government', 'Government contracts | ASAP Personnel', 'ASAP Personnel is registered on SAM.gov for government contracts.', 'government', government)

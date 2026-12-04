@@ -5,8 +5,17 @@
   var params=new URLSearchParams(location.search);
 
   /* ---------- EN / ES ---------- */
+  var LNODES=[].map.call(document.querySelectorAll('.en,.es'),function(el){var ph=document.createComment(el.classList.contains('es')?'es':'en');el.parentNode.insertBefore(ph,el);return{el:el,ph:ph}});
+  function langAll(scope,sel){return LNODES.filter(function(n){return n.el.matches(sel)&&scope.contains(n.ph)}).map(function(n){return n.el})}
+  window.ASAPLang={all:langAll};
+  function langEl(scope,cls){for(var i=0;i<LNODES.length;i++){var n=LNODES[i];if(n.el.classList.contains(cls)&&scope.contains(n.ph))return n.el}return null}
   function applyLang(lang){
     root.setAttribute('data-lang',lang);root.lang=lang==='es'?'es':'en';
+    /* expose only the active language: the inactive copy is taken out of the DOM (a comment keeps its place),
+       so headings, links and buttons carry a single-language accessible name in every tool */
+    LNODES.forEach(function(n){var on=n.el.classList.contains(lang);n.el.hidden=!on;
+      if(on&&!n.el.isConnected)n.ph.parentNode.insertBefore(n.el,n.ph.nextSibling);
+      else if(!on&&n.el.isConnected)n.el.remove()});
     document.querySelectorAll('[data-es]').forEach(function(el){
       if(!el.hasAttribute('data-en'))el.setAttribute('data-en',el.textContent);
       el.textContent=lang==='es'?el.getAttribute('data-es'):el.getAttribute('data-en');
@@ -93,15 +102,15 @@
   /* ---------- area pairs with its branch ---------- */
   function openNow(tz){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',hour12:false});var parts=f.formatToParts(new Date());var wd=parts.find(function(p){return p.type==='weekday'}).value;var h=parseInt(parts.find(function(p){return p.type==='hour'}).value,10)%24;return ['Sat','Sun'].indexOf(wd)<0&&h>=8&&h<17}catch(e){return null}}
   document.querySelectorAll('.status[data-tz]').forEach(function(s){var o=openNow(s.dataset.tz);if(o===null){s.remove();return}s.classList.toggle('open',o);
-    s.querySelector('.en').textContent=o?'Open now, until 5:00 PM':'Closed now. Open Mon–Fri, 8:00 AM–5:00 PM';
-    s.querySelector('.es').textContent=o?'Abierto ahora, hasta las 5:00 PM':'Cerrado ahora. Abierto lun–vie, 8:00 AM–5:00 PM'});
+    langEl(s,'en').textContent=o?'Open now, until 5:00 PM':'Closed now. Open Mon–Fri, 8:00 AM–5:00 PM';
+    langEl(s,'es').textContent=o?'Abierto ahora, hasta las 5:00 PM':'Cerrado ahora. Abierto lun–vie, 8:00 AM–5:00 PM'});
   document.querySelectorAll('[data-areas]').forEach(function(box){
-    var btns=box.querySelectorAll('.area-btn'),panels=box.querySelectorAll('[data-branch-panel]'),areaName=box.querySelectorAll('[data-area-name]');
+    var btns=box.querySelectorAll('.area-btn'),panels=box.querySelectorAll('[data-branch-panel]'),areaName=langAll(box,'[data-area-name]');
     function show(btn,animate){
       btns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
       var key=btn.dataset.branch;var card=box.querySelector('.bp-branch');
       function swap(){panels.forEach(function(p){p.hidden=p.dataset.branchPanel!==key});
-        areaName.forEach(function(n){var l=n.classList.contains('es')?'es':'en';var s=btn.querySelector('.'+l);n.textContent=(s||btn).textContent.trim()})}
+        areaName.forEach(function(n){var l=n.classList.contains('es')?'es':'en';var s=langEl(btn,l);n.textContent=(s||btn).textContent.trim()})}
       if(animate&&!RM.matches&&card){card.classList.add('is-swapping');setTimeout(function(){swap();card.classList.remove('is-swapping')},300)}else swap();
     }
     btns.forEach(function(b){b.addEventListener('click',function(){show(b,true)})});

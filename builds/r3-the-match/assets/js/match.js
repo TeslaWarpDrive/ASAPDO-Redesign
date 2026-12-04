@@ -81,7 +81,7 @@
     picks.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.key===btn.dataset.key?'true':'false')});
     sec.querySelectorAll('.door--staff').forEach(function(a){a.href=btn.dataset.staff});
     sec.querySelectorAll('.door--work').forEach(function(a){a.href=btn.dataset.work});
-    sec.querySelectorAll('[data-door-role]').forEach(function(s){var l=s.classList.contains('es')?'es':'en';s.textContent=btn.getAttribute('data-label-'+l)});
+    (window.ASAPLang?window.ASAPLang.all(sec,'[data-door-role]'):[].slice.call(sec.querySelectorAll('[data-door-role]'))).forEach(function(s){var l=s.classList.contains('es')?'es':'en';s.textContent=btn.getAttribute('data-label-'+l)});
   }
   picks.forEach(function(b){b.addEventListener('click',function(){choose(b)})});
   enable();
