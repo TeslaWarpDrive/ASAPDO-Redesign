@@ -68,6 +68,36 @@ NAV = [("job-seekers", "Job seekers", "Buscar empleo"), ("employers", "Employers
        ("locations", "Locations", "Oficinas"), ("current-employees", "Current employees", "Empleados actuales"),
        ("blog", "Blog", "Blog"), ("contact", "Contact", "Contacto")]
 
+SAM_ENTITY = "https://sam.gov/entity-information"
+UEI = "JMNYVB2WKJH7"
+
+def fed_seal(uid, cls="fed"):
+    """Original seal for 'Registered Federal Contractor': brass rings, the words set around the ring,
+    a plain eight-point rosette at the centre. No government seal, eagle or flag artwork."""
+    import math as _m
+    pts = " ".join(f"{50+_m.cos(_m.radians(a*22.5-90))*(15 if a%2==0 else 6.5):.2f},{50+_m.sin(_m.radians(a*22.5-90))*(15 if a%2==0 else 6.5):.2f}" for a in range(16))
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 100 100">'
+            f'<defs><path id="fr-{uid}" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>'
+            '<circle class="o" cx="50" cy="50" r="48"/><circle class="i" cx="50" cy="50" r="27"/>'
+            f'<text><textPath href="#fr-{uid}" textLength="222" lengthAdjust="spacing">REGISTERED · FEDERAL · CONTRACTOR ·</textPath></text>'
+            f'<polygon class="r" points="{pts}"/></svg></span>')
+
+TM_URL = "https://tsdr.uspto.gov/#caseNumber=99065897&caseType=SERIAL_NO&searchType=statusSearch"
+
+def tm_seal(uid, cls="seal tm"):
+    """Original trademark stamp: brass rings, 'Registered Trademark' set around the ring, ® at the centre."""
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 100 100">'
+            f'<defs><path id="tr-{uid}" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>'
+            '<circle class="o" cx="50" cy="50" r="48"/><circle class="i" cx="50" cy="50" r="27"/>'
+            f'<text><textPath href="#tr-{uid}" textLength="222" lengthAdjust="spacing">REGISTERED · TRADEMARK · ASAP ·</textPath></text>'
+            '<text class="c" x="50" y="51" text-anchor="middle" dominant-baseline="central">®</text></svg></span>')
+
+def fed_lines(cls=""):
+    """Designation and muted data under the Registered Federal Contractor mark (UPDATE 7 / 7b)."""
+    return (f'<span class="fed-des">{t("Certified Woman-Owned Business", "Empresa certificada propiedad de mujeres")} · <span class="nw">SAM.gov UEI {UEI}</span></span>'
+            f'<span class="fed-ids">CAGE 6LMN3 · NAICS 561320 · <span class="fed-cert">{t("Cert. No.", "N.º de cert.")} WBENC #——</span>'
+            '<!-- Evelyn\'s actual WBENC certificate number goes here (replace the em dashes). Never invent a number. --></span>')
+
 def seal(mark, size=17):
     return (f'<span class="seal" aria-hidden="true" style="font-size:{size}px">'
             '<svg viewBox="0 0 58 58"><circle class="outer" cx="29" cy="29" r="27.5"/><circle class="inner" cx="29" cy="29" r="22.5"/></svg>'
@@ -98,22 +128,23 @@ def trust_row(P, cls=""):
          f'<span class="mk">{bbb}</span><span><span class="sub">{t("Accredited since 8/11/2014, rated A+", "Acreditada desde el 8/11/2014, calificación A+")}</span></span>', BBB),
         ("<!-- Official WBENC 'Women Owned' logo (from wbenc.org), black on a light plate, used per Bradley. Certifier to be verified before launch. -->",
          f'<span class="mk plate-light">{wbenc_img(P, 32)}</span><span><b>{t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer")}</b><span class="sub">{t("For over 10 years", "Por más de 10 años")}</span></span>', None),
-        ("<!-- SAM.gov has no seal; clean badge in this build's style. -->",
-         f'{seal("SAM", 15)}<span><b>{t("SAM.gov Registered", "Registrada en SAM.gov")}</b><span class="sub">{t("Government contracts", "Contratos de gobierno")}</span></span>', P + "government-contracts/index.html"),
+        ("<!-- Registered Federal Contractor: this build's own seal (no official mark exists), linked to SAM.gov entity information. -->",
+         f'{fed_seal("t" + (cls or "x"), "seal fed")}<span><b>{t("Registered Federal Contractor", "Contratista federal registrado")}</b>{fed_lines()}</span>', SAM_ENTITY),
         ("<!-- Official RealPage logo (from realpage.com), dark ink on a light plate. -->",
          f'<span class="mk plate-light">{realpage_img(P, 22)}</span><span><span class="sub">{t("Credentialed Vendor", "Proveedor acreditado")}</span></span>', None),
         ("<!-- Official ASA logo (white artwork) on a dark plate. ASAP can supply the members-only ASA Member lockup. -->",
          f'<span class="mk plate-dark">{asa_img(P, 24)}</span><span><span class="sub">{t("Member", "Miembro")}</span></span>', None),
-        ("<!-- Trademark line, text only. -->",
-         f'{seal("®", 22)}<span><b>ASAP Personnel®</b><span class="sub">{t("Registered trademark", "Marca registrada")}</span></span>', None),
+        ("<!-- Registered trademark stamp (this build's own design). USPTO serial 99065897, U.S. Reg. No. 8,164,721, registered Mar 10, 2026; links to TSDR status. -->",
+         f'{tm_seal("t" + (cls or "x"), "seal fed tm")}<span><b><span class="vh">{t("Registered Trademark: ", "Marca registrada: ")}</span>ASAP PERSONNEL®</b><span class="sub">{t("U.S. Reg. No. 8,164,721", "Reg. EE. UU. N.º 8,164,721")}</span></span>', TM_URL),
     ]
     lis = []
     for comment, inner, href in items:
+        li = '<li class="fed-li">' if "Federal Contractor" in comment else "<li>"
         if href:
             ext = ' rel="noopener" target="_blank"' if href.startswith("http") else ""
-            lis.append(f'<li>{comment}<a class="badge" href="{href}"{ext}>{inner}</a></li>')
+            lis.append(f'{li}{comment}<a class="badge" href="{href}"{ext}>{inner}</a></li>')
         else:
-            lis.append(f'<li>{comment}<div class="badge">{inner}</div></li>')
+            lis.append(f'{li}{comment}<div class="badge">{inner}</div></li>')
     label = t("Credentials", "Credenciales")
     return (f'<section class="trust {cls}" aria-labelledby="trust-{cls or "x"}"><div class="wrap">'
             f'<h2 class="vh" id="trust-{cls or "x"}">{label}</h2><ul>{"".join(lis)}</ul></div></section>')
@@ -188,8 +219,8 @@ def credentials(P):
          t("RealPage Credentialed Vendor", "Proveedor acreditado de RealPage"), t("Credentialed through RealPage’s vendor program", "Acreditada en el programa de proveedores de RealPage")),
         ("asa", f'<div class="med med--dark">{asa_img(P, 24)}<span class="med-cap">{t("Member", "Miembro")}</span></div>',
          t("American Staffing Association member", "Miembro de la American Staffing Association"), t("The national staffing industry association", "La asociación nacional de la industria de personal")),
-        ("sam", f'<a class="med med--brass" href="{P}government-contracts/index.html"><span class="med-ring"></span><span class="med-txt">{t("SAM.gov<br>Registered", "Registrada<br>en SAM.gov")}</span></a>',
-         t("Registered on SAM.gov", "Registrada en SAM.gov"), t("Government contracts", "Contratos de gobierno")),
+        ("sam", f'<a class="med med--fed" href="{SAM_ENTITY}" rel="noopener" target="_blank" aria-label="Registered Federal Contractor, SAM.gov entity information" data-es-aria-label="Contratista federal registrado, información de entidad en SAM.gov">{fed_seal("m", "fed med-fed")}</a>',
+         t("Registered Federal Contractor", "Contratista federal registrado"), fed_lines()),
     ]
     medhtml = "".join(f'<!-- {k}: {"official mark, unaltered" if k in ("bbb","rp","asa") else "clean badge, no official mark"} --><div class="slot" data-i="{i}">{m}</div>' for i, (k, m, a, b) in enumerate(meds))
     legend = "".join(f'<li data-i="{i}"><span class="tick" aria-hidden="true"></span><span><b>{a}</b><span class="sub">{b}</span></span></li>' for i, (k, m, a, b) in enumerate(meds))
@@ -244,7 +275,7 @@ def footer(P):
 <li><a href="https://x.com/ASAPersonnelinc" rel="noopener">X</a></li>
 <li><a href="{P}privacy/index.html">{t("Privacy and SMS terms", "Privacidad y términos de SMS")}</a></li></ul></div>
 </div>
-<p class="legal"><span>© ASAP Personnel</span><span>{t("ASAP Personnel® is a registered trademark.", "ASAP Personnel® es una marca registrada.")}</span></p>
+<p class="legal"><span>© ASAP Personnel</span></p>
 </div></footer>
 <div class="actionbar" aria-label="Quick actions"><a class="btn btn--solid" href="{tel(MAIN_TEL)}">{t("Call", "Llamar")}&nbsp;{MAIN_TEL}</a><a class="btn btn--line" href="{P}employers/index.html#request">{t("Request staff", "Solicitar personal")}</a></div>'''
 

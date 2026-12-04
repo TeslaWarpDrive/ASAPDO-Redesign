@@ -472,3 +472,36 @@ html.rm .reel-stage{position:static!important;height:auto!important}
 .reel.is-live .reel-head,.reel.is-live .reel-note{align-self:stretch;width:100%}
 .reel:not(.is-live) .fr-edge--top{min-height:76px;box-sizing:border-box}
 @media (max-width:620px){.reel:not(.is-live) .fr-edge--top{min-height:118px}.reel.is-live .reel-stage{padding-bottom:96px}}
+/* Registered Federal Contractor: this build's own seal (UPDATE 7/7b) */
+.fed svg text{font:600 9px var(--f-body);letter-spacing:.06em;fill:currentColor}
+.fed circle{fill:none;stroke:var(--brass);stroke-width:1.6}
+.fed circle.i{stroke-width:.9;stroke-dasharray:2 3}
+.fed polygon.r{fill:var(--brass);stroke:none}
+.seal.fed{color:var(--ink)}
+.site-footer .seal.fed{color:var(--paper)}
+.site-footer .fed circle{stroke:var(--brass-light)}
+.site-footer .fed polygon.r{fill:var(--brass-light)}
+.badge .fed-des{display:block;color:var(--ink)}
+.site-footer .badge .fed-des{color:var(--paper)}
+.badge .fed-ids,.creds-legend .fed-ids{display:block;color:var(--slate);font-size:15px;font-variant-numeric:tabular-nums}
+.site-footer .badge .fed-ids{color:var(--mist)}
+.creds-legend .fed-des{display:block}
+.creds-legend .fed-ids{color:inherit}
+.med--fed{background:var(--aubergine);border:2px solid var(--brass-light);color:var(--brass-light);padding:0}
+.med--fed .med-fed{position:absolute;inset:5%;display:block}
+.med--fed svg{width:100%;height:100%;overflow:visible}
+.med--fed circle{stroke:var(--brass-light)}
+.med--fed polygon.r{fill:var(--brass-light)}
+.nw{white-space:nowrap}
+/* trust row with the federal contractor block: wider third column, no added height */
+.trust{padding:22px 0}.trust ul{row-gap:16px}
+.trust ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.75fr)}
+@media (max-width:1000px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li.fed-li{grid-column:1/-1}}
+@media (max-width:620px){
+  .trust ul{grid-template-columns:1fr}.trust li.fed-li{grid-column:auto}
+  .trust{padding:18px 0}.trust ul{gap:10px}
+  .seal{width:42px;height:42px}.badge{min-height:42px;gap:10px}
+  .badge .fed-ids{font-size:15px}
+}
+.tm svg text.c{font:500 34px var(--f-display);fill:currentColor}
+.fed-cert{white-space:nowrap}
