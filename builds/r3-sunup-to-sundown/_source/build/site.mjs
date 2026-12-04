@@ -150,23 +150,75 @@ const btnReq = (P, cls = 'btn-amber') => `<a class="btn ${cls}" href="${P}employ
 
 // ---------- shared blocks ----------
 const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/asap-personnel-0875-90251690';
-// Six credential badges, drawn in this build's own system with each organization's name as text.
-// Official seal art is NOT used: each badge carries a comment marking where ASAP's official file goes before launch.
+// Six credential badges. Official marks, used exactly as supplied (no recolour, crop or redraw):
+// BBB's own Dynamic Seal for ASAP (hotlinked from BBB so the rating stays current, local copy as fallback),
+// the RealPage logo (dark ink, light plate) and the ASA logo (white artwork, navy plate).
+// Woman-owned and SAM.gov have no mark ASAP can use yet, so they stay as this build's own clean badges.
+const BBB_SEAL = (P, name, w, h, lazy = true) => `<img src="https://seal-dallas.bbb.org/seals/${name}-bbb-90251690.png" onerror="this.onerror=null;this.src='${P}assets/img/marks/${name}-bbb-90251690.png'" alt="ASAP Personnel BBB Business Review" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+const MARK = {
+  bbb: (P, dark) => dark ? BBB_SEAL(P, 'blue-seal-160-82-whitetxt', 160, 82) : BBB_SEAL(P, 'blue-seal-120-61', 137, 70),
+  realpage: (P) => `<img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="132" height="29" loading="lazy">`,
+  asa: (P) => `<img src="${P}assets/img/marks/asa-logo.svg" alt="American Staffing Association" width="150" height="36" loading="lazy">`,
+};
 const BADGES = [
-  { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'BBB Dynamic Seal (from ASAP’s BBB business login)' },
-  { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'certifying body’s mark, once ASAP confirms the certifier' },
-  { id: 'sam', icon: 'capitol', en: ['Registered on SAM.gov', 'Government contracts'], es: ['Registrada en SAM.gov', 'Contratos gubernamentales'], seal: 'none issued; text badge stays' },
-  { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'RealPage publishes no badge; text badge stays' },
-  { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'ASA member logo (members-only download)' },
+  { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'official BBB Dynamic Seal for ASAP (BBB ID 90251690), hotlinked from seal-dallas.bbb.org' },
+  { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'certifier’s mark pending: Evelyn to confirm the certifying body' },
+  { id: 'sam', icon: 'capitol', en: ['Registered on SAM.gov', 'Government contracts'], es: ['Registrada en SAM.gov', 'Contratos gubernamentales'], seal: 'no seal exists; clean badge stays' },
+  { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'official RealPage logo (realpage.com), on a light plate' },
+  { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'official ASA logo (americanstaffing.net), white artwork on a navy plate; the members-only "ASA Member" lockup can replace it' },
   { id: 'tm', icon: null, en: ['ASAP Personnel®', 'Registered trademark'], es: ['ASAP Personnel®', 'Marca registrada'], seal: 'none needed' },
 ];
 function badges(P, mode = '') {
+  const dark = mode === 'compact';
   return `<ul class="badges${mode ? ' badges-' + mode : ''}">${BADGES.map((b) => {
-    const seal = `<span class="seal seal-${b.id}" aria-hidden="true">${b.icon ? ICON[b.icon] : '<span class="reg">®</span>'}</span>`;
-    const txt = `<span class="b-txt"><b data-es="${esc(b.es[0])}">${b.en[0]}</b><span data-es="${esc(b.es[1])}">${b.en[1]}</span></span>`;
+    const m = MARK[b.id];
+    const seal = m ? `<span class="mark mark-${b.id}">${m(P, dark)}</span>`
+      : `<span class="seal seal-${b.id}" aria-hidden="true">${b.icon ? ICON[b.icon] : '<span class="reg">®</span>'}</span>`;
+    // with a logo the organization's name is in the mark, so the text keeps only the status line
+    const txt = m && b.id !== 'bbb'
+      ? `<span class="b-txt"><b data-es="${esc(b.es[1])}">${b.en[1]}</b></span>`
+      : `<span class="b-txt"><b data-es="${esc(b.es[0])}">${b.en[0]}</b><span data-es="${esc(b.es[1])}">${b.en[1]}</span></span>`;
     const inner = b.href ? `<a class="badge" href="${b.href}" ${ext}>${seal}${txt}${T('span',' (BBB profile, opens in a new tab)',' (perfil en el BBB, se abre en una pestaña nueva)','class="vh"')}</a>` : `<span class="badge">${seal}${txt}</span>`;
-    return `<li><!-- SEAL SLOT ${b.id}: swap .seal-${b.id} for the official file before go-live: ${b.seal} -->${inner}</li>`;
+    return `<li><!-- MARK ${b.id}: ${b.seal}. Confirm usage with ASAP and the organization's brand rules before launch. -->${inner}</li>`;
   }).join('')}</ul>`;
+}
+// Credentials at golden hour (home): five credentials rise from the horizon onto the sun's arc
+// around "Since 2010", and the legend lights in step. Scrubbed both ways; finished state under reduced motion.
+const CREDS = [
+  { id: 'bbb', at: 90, en: ['BBB Accredited Business, A+', 'Accredited by the Better Business Bureau since 2014 and rated A+.'], es: ['Negocio acreditado por el BBB, A+', 'Acreditado por el Better Business Bureau desde 2014, con calificación A+.'] },
+  { id: 'wob', at: 140, en: ['Certified Woman-Owned Business', 'Woman-owned and certified for over 10 years.'], es: ['Empresa certificada propiedad de una mujer', 'Propiedad de una mujer y certificada por más de 10 años.'] },
+  { id: 'sam', at: 40, en: ['Registered on SAM.gov', 'Open to government contracts: call center, manufacturing, engineering, quality control and automotive.'], es: ['Registrada en SAM.gov', 'Disponible para contratos gubernamentales: centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.'] },
+  { id: 'realpage', at: 165, en: ['RealPage Credentialed Vendor', 'A credentialed vendor with RealPage.'], es: ['Proveedor acreditado de RealPage', 'Proveedor acreditado con RealPage.'] },
+  { id: 'asa', at: 15, en: ['American Staffing Association', 'A member of the national staffing industry association.'], es: ['American Staffing Association', 'Miembro de la asociación nacional de la industria de personal.'] },
+];
+function credPlate(P, c) {
+  const note = (id, extra) => `<!-- MARK ${id}: ${extra}. Confirm usage with ASAP and the organization's brand rules before launch. -->`;
+  if (c.id === 'bbb') return `${note('bbb', 'official BBB Dynamic Seal for ASAP, linked to her BBB profile')}<a class="cp cp-bbb" href="${BBB_URL}" ${ext} data-cred="bbb" data-at="${c.at}">${BBB_SEAL(P, 'blue-seal-187-130', 187, 130, false)}${T('span', ' (BBB profile, opens in a new tab)', ' (perfil en el BBB, se abre en una pestaña nueva)', 'class="vh"')}</a>`;
+  if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
+  if (c.id === 'asa') return `${note('asa', 'official ASA logo, white artwork on a navy plate')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/asa-logo.svg" alt="American Staffing Association" width="170" height="41">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
+  const ic = c.id === 'wob' ? ICON.ribbon : ICON.capitol;
+  const lines = c.id === 'wob' ? [['Certified', 'Empresa certificada'], ['Woman-Owned Business', 'propiedad de una mujer']] : [['Registered on SAM.gov', 'Registrada en SAM.gov'], ['Government contracts', 'Contratos gubernamentales']];
+  return `${note(c.id, c.id === 'wob' ? 'no official mark yet; certifier pending Evelyn' : 'no seal exists')}<div class="cp cp-own" data-cred="${c.id}" data-at="${c.at}"><span class="seal" aria-hidden="true">${ic}</span><span class="cp-t">${T('b', lines[0][0], lines[0][1])}${T('span', lines[1][0], lines[1][1])}</span></div>`;
+}
+function credSection(P) {
+  return `<section class="cred" id="credentials" aria-labelledby="cred-h">
+<div class="wrap">
+<div class="cred-head">
+${T('h2', 'Credentials, earned one day at a time.', 'Credenciales, ganadas día a día.', 'id="cred-h"')}
+${T('p', 'The marks behind ASAP Personnel, and what each one means.', 'Las credenciales detrás de ASAP Personnel y lo que significa cada una.', 'class="lead"')}
+</div>
+<div class="cred-sky">
+<div class="cred-glow" aria-hidden="true"></div>
+<svg class="cred-arc" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1"/></svg>
+<div class="cred-sun"><span class="cred-sun-t">${T('b', 'Since 2010', 'Desde 2010')}${T('span', 'Apartment staffing', 'Personal para apartamentos')}</span></div>
+${CREDS.map((c) => credPlate(P, c)).join('\n')}
+<span class="cred-horizon" aria-hidden="true"></span>
+</div>
+<ul class="cred-legend">
+${CREDS.map((c) => `<li data-cred="${c.id}"><span class="cl-dot" aria-hidden="true"></span><span>${T('b', c.en[0], c.es[0])}${T('span', c.en[1], c.es[1])}</span></li>`).join('\n')}
+</ul>
+</div>
+</section>`;
 }
 // trust row: just under the hero, on Employers and on About
 function proofBand(P = '', { id = '', lead = true } = {}) {
@@ -409,8 +461,9 @@ ${teamGroup(P)}
 <p style="text-align:center;margin:40px auto 0"><a class="btn btn-light" href="${P}about/index.html#team">${S('Meet the whole team', 'Conozca a todo el equipo')}</a></p>
 </div>
 </section>
+${credSection(P)}
 ${reviewsSection()}
-` + foot(0, `<script src="${P}assets/js/day.js"></script>`);
+` + foot(0, `<script src="${P}assets/js/day.js"></script><script src="${P}assets/js/cred.js"></script>`);
 
 pages['job-seekers/index.html'] = (P = '../') => head({ title: 'Apartment jobs | ASAP Personnel', desc: 'Leasing, office, maintenance, make-ready and grounds jobs at apartment communities. Apply on ASAP Personnel’s job board.', depth: 1, current: 'job-seekers' }) + `
 ${pageHead({ tone: 'dawn', strip: P + 'assets/img/photo/groundskeeper.jpg', h1en: 'Find work at apartment communities near home.', h1es: 'Encuentre trabajo en comunidades de apartamentos cerca de casa.', leaden: 'ASAP Personnel staffs apartment communities only. Pick a role, apply on our job board, and a recruiter interviews you before placement.', leades: 'ASAP Personnel da personal solo a comunidades de apartamentos. Elija un puesto, aplique en nuestra bolsa de trabajo y un reclutador le entrevista antes de colocarle.', buttons: `<div class="btn-row">${btnFind()}${btnCall()}</div>` })}

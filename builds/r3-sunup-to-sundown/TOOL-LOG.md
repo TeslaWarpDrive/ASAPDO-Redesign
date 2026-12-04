@@ -23,11 +23,25 @@ An honest record of every tool the brief asked for, what it made, and where its 
 | design-arsenal resources | GSAP 3.12.5 + ScrollTrigger (vendored); Fontshare (Gambetta); Google Fonts (Figtree); Motion Primitives text-effect idea for the word-by-word review reveal (now faster and quieter); 60fps.design for motion pacing | `assets/js/gsap.min.js`, `assets/js/ScrollTrigger.min.js`, `assets/fonts/*` | Fonts self-hosted woff2. |
 | Claude Design System artifact (round 3) | Quiet Daylight tokens, type, badges, plates, buttons, usage rules | https://claude.ai/artifact/RJsHVTSkhA8gax6JNirUKR | Design canvas type. |
 | Claude Design canvas artifact (round 3) | Homepage mock, desktop 1440 and phone 390 artboards | https://claude.ai/artifact/Vncn9zdVsoVpPf8PJmzW5u | Uses the round 3 design system. |
-| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (33 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
+| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (38 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
+
+## Update 4: official marks and "Credentials, earned one day at a time"
+
+- New homepage section between the team and the reviews: a navy-to-dusk section where five credentials rise from the horizon at golden hour and settle on the sun's arc around a rising "Since 2010 · Apartment staffing" sun, while a legend lights in step. One scrubbed ScrollTrigger (`assets/js/cred.js`, no pin) plays it forward and backward; on phones the marks settle into a stack above the sun; under reduced motion the finished state shows at once. Our own composition, not Every Seat Filled's code.
+- Official marks, used exactly as supplied from `r2-assets/badges/` (no recolour, crop, redraw or distortion), copied to `assets/img/marks/`:
+  - BBB: ASAP's own BBB Dynamic Seal (BBB ID 90251690), hotlinked from seal-dallas.bbb.org so the rating and date stay current, with the local copy as an automatic fallback, always linked to her BBB profile. Stacked 187x130 seal in the credentials section, 120-61 seal in the trust row, the white-text 160-82 seal in the dark footer.
+  - RealPage: official logo on a light plate, labelled "Credentialed Vendor" (white plate in the dark footer).
+  - American Staffing Association: official white logo on a navy plate, labelled "Member".
+  - Certified Woman-Owned Business and Registered on SAM.gov: no official mark available, so they stay as this build's own clean badges. No WBENC artwork.
+  - Trademark: the ® badge and footer line stay.
+- The trust row and footer now use the same marks.
+- QA added: `_qa/home-1440-credentials-rising.jpg`, `home-1440-credentials-golden-hour.jpg`, `home-390-credentials-rising.jpg`, `home-390-credentials-reduced-motion.jpg`, `home-1440-trust-row.jpg`, `footer-1440-marks.jpg`.
+
+**Before launch:** these are official marks used in a concept mockup. Usage of each seal and logo must be confirmed with ASAP and with each organization's brand rules before going live. The woman-owned certifier's mark is pending Evelyn (which body certified ASAP is not yet known). The members-only "ASA Member" lockup can replace the plain ASA logo if Evelyn supplies it.
 
 ## Badges and official seal files
 
-The six badges (BBB Accredited Business A+, Certified Woman-Owned Business, Registered on SAM.gov, RealPage Credentialed Vendor, American Staffing Association member, ASAP Personnel® registered trademark) are drawn in this build's own system with each organization's name in text. No official seal artwork was copied or pulled from the web. Each badge has an HTML comment (`SEAL SLOT ...`) marking where the official file is swapped in.
+Superseded in part by update 4 above: BBB, RealPage and ASA now use their official marks (supplied in `r2-assets/badges/`, nothing pulled from the web by this build). Woman-owned, SAM.gov and the trademark stay as this build's own badges. Each badge and credential plate has an HTML comment (`MARK ...`) naming its source and the launch check.
 
 Before going live, the official seal files must come from ASAP's own member logins: the BBB Dynamic Seal (from ASAP's BBB business login; BBB treats copied seals as fraudulent), the American Staffing Association member logo (members-only download), and the woman-owned certifier's mark once the certifying body is confirmed. RealPage publishes no credentialed-vendor badge, so that one stays as text.
 
