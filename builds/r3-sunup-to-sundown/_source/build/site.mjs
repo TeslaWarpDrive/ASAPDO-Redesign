@@ -117,7 +117,8 @@ ${T('h2', 'ASAP Personnel', 'ASAP Personnel')}
 </ul>
 </div>
 </div>
-<div class="foot-badges">${badges(P, 'compact')}</div>
+<div class="foot-badges">${badges(P, 'compact')}
+${assocRow(P, 'foot')}</div>
 <div class="legal">
 <span>© 2026 ASAP Personnel. ${S('ASAP Personnel® is a registered trademark.', 'ASAP Personnel® es una marca registrada.')}</span>
 <span><a href="${P}privacy/index.html" data-es="Privacidad y términos de SMS">Privacy and SMS terms</a></span>
@@ -153,16 +154,18 @@ const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/a
 // Six credential badges. Official marks, used exactly as supplied (no recolour, crop or redraw):
 // BBB's own Dynamic Seal for ASAP (hotlinked from BBB so the rating stays current, local copy as fallback),
 // the RealPage logo (dark ink, light plate) and the ASA logo (white artwork, navy plate).
-// Woman-owned and SAM.gov have no mark ASAP can use yet, so they stay as this build's own clean badges.
+// Woman-owned uses the WBENC "Women Owned" logo (black artwork, light plate), per Bradley's decision; certifier to be verified before launch.
+// SAM.gov has no seal, so it stays as this build's own clean badge.
 const BBB_SEAL = (P, name, w, h, lazy = true) => `<img src="https://seal-dallas.bbb.org/seals/${name}-bbb-90251690.png" onerror="this.onerror=null;this.src='${P}assets/img/marks/${name}-bbb-90251690.png'" alt="ASAP Personnel BBB Business Review" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 const MARK = {
   bbb: (P, dark) => dark ? BBB_SEAL(P, 'blue-seal-160-82-whitetxt', 160, 82) : BBB_SEAL(P, 'blue-seal-120-61', 137, 70),
   realpage: (P) => `<img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="132" height="29" loading="lazy">`,
-  asa: (P) => `<img src="${P}assets/img/marks/asa-logo.svg" alt="American Staffing Association" width="150" height="36" loading="lazy">`,
+  wob: (P) => `<img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="104" height="46" loading="lazy">`,
+  asa: (P, dark) => dark ? `<img src="${P}assets/img/marks/asa-logo.svg" alt="American Staffing Association" width="150" height="36" loading="lazy">` : `<img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="84" height="63" loading="lazy">`,
 };
 const BADGES = [
   { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'official BBB Dynamic Seal for ASAP (BBB ID 90251690), hotlinked from seal-dallas.bbb.org' },
-  { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'certifier’s mark pending: Evelyn to confirm the certifying body' },
+  { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'official WBENC "Women Owned" logo (wbenc.org), black artwork on a light plate, used per Bradley; certifier to be verified before launch' },
   { id: 'sam', icon: 'capitol', en: ['Registered on SAM.gov', 'Government contracts'], es: ['Registrada en SAM.gov', 'Contratos gubernamentales'], seal: 'no seal exists; clean badge stays' },
   { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'official RealPage logo (realpage.com), on a light plate' },
   { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'official ASA logo (americanstaffing.net), white artwork on a navy plate; the members-only "ASA Member" lockup can replace it' },
@@ -175,12 +178,31 @@ function badges(P, mode = '') {
     const seal = m ? `<span class="mark mark-${b.id}">${m(P, dark)}</span>`
       : `<span class="seal seal-${b.id}" aria-hidden="true">${b.icon ? ICON[b.icon] : '<span class="reg">®</span>'}</span>`;
     // with a logo the organization's name is in the mark, so the text keeps only the status line
-    const txt = m && b.id !== 'bbb'
+    const txt = m && (b.id === 'realpage' || b.id === 'asa')
       ? `<span class="b-txt"><b data-es="${esc(b.es[1])}">${b.en[1]}</b></span>`
       : `<span class="b-txt"><b data-es="${esc(b.es[0])}">${b.en[0]}</b><span data-es="${esc(b.es[1])}">${b.en[1]}</span></span>`;
     const inner = b.href ? `<a class="badge" href="${b.href}" ${ext}>${seal}${txt}${T('span',' (BBB profile, opens in a new tab)',' (perfil en el BBB, se abre en una pestaña nueva)','class="vh"')}</a>` : `<span class="badge">${seal}${txt}</span>`;
     return `<li><!-- MARK ${b.id}: ${b.seal}. Confirm usage with ASAP and the organization's brand rules before launch. -->${inner}</li>`;
   }).join('')}</ul>`;
+}
+// Member associations: the exact logo files ASAP already shows on asapdo.com, at or below native size,
+// each on a white plate (dark artwork). NAA has no file, so it is text.
+const ASSOC = [
+  { f: 'assoc-TAA-logo.png', w: 142, h: 56, alt: 'Texas Apartment Association' },
+  { f: 'assoc-aagd-logo.png', w: 123, h: 60, alt: 'Apartment Association of Greater Dallas' },
+  { f: 'assoc-aatc-logo.png', w: 162, h: 60, alt: 'Apartment Association of Tarrant County' },
+  { f: 'assoc-houston-apartment-association-logo.png', w: 107, h: 60, alt: 'Houston Apartment Association' },
+  { f: 'assoc-asa-logo.png', w: 80, h: 60, alt: 'American Staffing Association' },
+];
+function assocRow(P, mode = '') {
+  return `<div class="assoc-row${mode ? ' assoc-' + mode : ''}">
+${T('p', 'Member associations', 'Asociaciones de las que somos miembros', 'class="assoc-h"')}
+<!-- MARKS assoc: exact association logos from asapdo.com (r2-assets/badges/assoc-*). Confirm usage with ASAP and each association before launch. -->
+<ul class="assoc-logos">
+${ASSOC.map((a) => `<li${a.f.includes('asa') ? ' class="assoc-asa"' : ''}><img src="${P}assets/img/marks/${a.f}" alt="${a.alt}" width="${a.w}" height="${a.h}" loading="lazy"></li>`).join('\n')}
+<li class="assoc-text">National Apartment Association</li>
+</ul>
+</div>`;
 }
 // Credentials at golden hour (home): five credentials rise from the horizon onto the sun's arc
 // around "Since 2010", and the legend lights in step. Scrubbed both ways; finished state under reduced motion.
@@ -195,10 +217,11 @@ function credPlate(P, c) {
   const note = (id, extra) => `<!-- MARK ${id}: ${extra}. Confirm usage with ASAP and the organization's brand rules before launch. -->`;
   if (c.id === 'bbb') return `${note('bbb', 'official BBB Dynamic Seal for ASAP, linked to her BBB profile')}<a class="cp cp-bbb" href="${BBB_URL}" ${ext} data-cred="bbb" data-at="${c.at}">${BBB_SEAL(P, 'blue-seal-187-130', 187, 130, false)}${T('span', ' (BBB profile, opens in a new tab)', ' (perfil en el BBB, se abre en una pestaña nueva)', 'class="vh"')}</a>`;
   if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
-  if (c.id === 'asa') return `${note('asa', 'official ASA logo, white artwork on a navy plate')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/asa-logo.svg" alt="American Staffing Association" width="170" height="41">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
-  const ic = c.id === 'wob' ? ICON.ribbon : ICON.capitol;
-  const lines = c.id === 'wob' ? [['Certified', 'Empresa certificada'], ['Woman-Owned Business', 'propiedad de una mujer']] : [['Registered on SAM.gov', 'Registrada en SAM.gov'], ['Government contracts', 'Contratos gubernamentales']];
-  return `${note(c.id, c.id === 'wob' ? 'no official mark yet; certifier pending Evelyn' : 'no seal exists')}<div class="cp cp-own" data-cred="${c.id}" data-at="${c.at}"><span class="seal" aria-hidden="true">${ic}</span><span class="cp-t">${T('b', lines[0][0], lines[0][1])}${T('span', lines[1][0], lines[1][1])}</span></div>`;
+  if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
+  if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
+  const ic = ICON.capitol;
+  const lines = [['Registered on SAM.gov', 'Registrada en SAM.gov'], ['Government contracts', 'Contratos gubernamentales']];
+  return `${note(c.id, 'no seal exists')}<div class="cp cp-own" data-cred="${c.id}" data-at="${c.at}"><span class="seal" aria-hidden="true">${ic}</span><span class="cp-t">${T('b', lines[0][0], lines[0][1])}${T('span', lines[1][0], lines[1][1])}</span></div>`;
 }
 function credSection(P) {
   return `<section class="cred" id="credentials" aria-labelledby="cred-h">
@@ -217,6 +240,7 @@ ${CREDS.map((c) => credPlate(P, c)).join('\n')}
 <ul class="cred-legend">
 ${CREDS.map((c) => `<li data-cred="${c.id}"><span class="cl-dot" aria-hidden="true"></span><span>${T('b', c.en[0], c.es[0])}${T('span', c.en[1], c.es[1])}</span></li>`).join('\n')}
 </ul>
+${assocRow(P)}
 </div>
 </section>`;
 }

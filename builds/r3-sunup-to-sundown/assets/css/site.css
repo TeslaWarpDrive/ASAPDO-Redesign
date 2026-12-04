@@ -395,8 +395,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--honey-deep);outl
 .mark-bbb img{width:137px}
 .mark-realpage{padding:10px 4px}
 .mark-realpage img{width:132px}
-.mark-asa{background:var(--navy);border-radius:10px;padding:12px 14px}
-.mark-asa img{width:176px}
+.mark-asa{padding:2px 6px}
+.foot .mark-asa{background:var(--navy);border-radius:10px;padding:12px 14px}
+.mark-asa img{width:84px}
+.foot .mark-asa img{width:176px}
 .foot .mark-bbb img{width:128px}
 .foot .mark-realpage{background:#fff;border-radius:10px;padding:12px 14px}
 .foot .mark-asa{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
@@ -421,9 +423,9 @@ a.cp:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .cp-bbb{padding:10px}
 .cp-realpage img{width:150px}
 .cp-l{font-size:15px;font-weight:600;color:var(--slate)}
-.cp-asa{background:var(--navy);box-shadow:0 22px 40px -22px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.2)}
-.cp-asa img{width:170px}
-.cp-asa .cp-l{color:var(--dusk-text)}
+.cp-asa{padding:10px 18px}
+.cp-asa img{width:116px}
+
 .cp-own{flex-direction:row;gap:12px;padding:14px 18px}
 .cp-t{display:grid;gap:2px;line-height:1.25}
 .cp-t b{font-weight:650;font-size:15px}
@@ -443,8 +445,32 @@ a.cp:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
   .cp-bbb{padding:8px}
   .cp-bbb img{width:153px}
   .cp-realpage img{width:118px}
-  .cp-asa img{width:130px}
+  .cp-asa img{width:96px}
   .cp-own{flex-direction:column;align-items:flex-start;gap:8px}
   .cp:not(.cp-bbb){width:calc(50% - 6px)}
 }
 @media (prefers-reduced-motion:reduce){.cred-legend li,.cl-dot{transition:none}}
+/* WBENC "Women Owned" logo: black artwork, always on a light surface */
+.mark-wob{padding:6px 4px}
+.mark-wob img{width:104px}
+.foot .mark-wob{background:#fff;border-radius:10px;padding:8px 12px}
+.cp-wob img{width:126px}
+@media (max-width:700px){.cp-wob img{width:112px}.cp-wob .cp-l{text-align:center}}
+/* member associations: exact logos from asapdo.com, at or below native size, on white plates */
+.assoc-row{margin-top:36px;padding-top:26px;border-top:1px solid rgba(232,217,190,.28)}
+.assoc-h{margin:0 0 14px;font-size:16px;font-weight:650;color:#fff}
+.assoc-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.assoc-logos li{display:flex;align-items:center;justify-content:center;min-height:76px;padding:8px 14px;background:#fff;border-radius:12px}
+.assoc-logos img{display:block;width:auto;height:auto;max-height:60px}
+.assoc-logos .assoc-text{color:var(--navy);font-weight:650;font-size:15px;padding:8px 18px}
+.assoc-foot{margin-top:22px;padding-top:0;border-top:0}
+.assoc-foot .assoc-h{color:#fff;font-size:15px}
+.assoc-foot .assoc-logos li{min-height:64px;padding:6px 12px}
+.assoc-foot .assoc-logos img{max-height:48px}
+@media (max-width:700px){.assoc-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.assoc-logos img{max-width:100%}}
+.assoc-logos li.assoc-asa{padding:2px 12px}
+.assoc-logos li.assoc-asa img{max-height:74px}
+.foot .assoc-logos{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+.foot .assoc-logos li{flex:none;width:auto;margin:0;border:0}
+.foot .assoc-logos li.assoc-asa img{max-height:58px}
+.mark-asa img{width:108px}
