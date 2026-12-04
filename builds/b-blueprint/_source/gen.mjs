@@ -92,7 +92,6 @@ function layout({ path, sheet, title, desc, body }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept" role="note">Design concept B, “Blueprint.” Not the live ASAP Personnel website. Forms here send nothing.</div>
 <div class="frame"><div class="sheet-border">
   <div class="zones" aria-hidden="true">${zones}</div>
   <header class="top">
