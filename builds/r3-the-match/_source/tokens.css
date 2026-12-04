@@ -1,0 +1,14 @@
+/* Locked tokens: theme "Spruce & Brass" (theme-factory, custom) */
+:root{
+  --porcelain:#F3F5F4; --white:#FFFFFF; --mist:#DFE7E3; --mist-2:#EAF0ED;
+  --ink:#14302B; --spruce:#1F4A42; --spruce-2:#2A5D53; --slate:#3D4E49;
+  --brass:#80601F; --brass-l:#D9B76E; --on-dark:#E9EFEC; --on-dark-2:#B7C7C0;
+  --line:#C9D5D0;
+  --f-display:"Spectral", Georgia, serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-15:15px; --t-17:17px; --t-19:19px; --t-22:22px; --t-28:28px; --t-36:clamp(30px,3.4vw,36px);
+  --t-46:clamp(34px,4.6vw,46px); --t-58:clamp(38px,5.6vw,58px);
+  --r-card:22px; --r-pill:999px; --gap:clamp(20px,3vw,40px);
+  --ease:cubic-bezier(.22,.7,.2,1); --shadow:0 1px 0 rgba(20,48,43,.06),0 18px 40px -24px rgba(20,48,43,.35);
+  --max:1200px;
+}
