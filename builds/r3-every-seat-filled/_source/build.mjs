@@ -135,6 +135,7 @@ function footer(P) {
       </ul></div>
     </div>
     ${footBadges(P)}
+    ${assoc(P, 'assoc--foot')}
     <div class="ftr__base">
       <span>© ${new Date().getFullYear()} ASAP Personnel®. <span${es('ASAP Personnel® es una marca registrada.')}>ASAP Personnel® is a registered trademark.</span></span>
       <span><a href="${P}privacy/index.html"${es('Privacidad y términos SMS')}>Privacy and SMS terms</a></span>
@@ -163,29 +164,55 @@ const doors = (P, cls = '') => `<div class="btn-row ${cls}">
 
 const BBB = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/asap-personnel-0875-90251690';
 const CREDS = [
-  { id: 'bbb', mono: 'A+', en: ['BBB Accredited Business', 'A+ rating'], es: ['Negocio acreditado por el BBB', 'Calificación A+'], href: BBB },
-  { id: 'woman-owned', mono: 'W', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'] },
+  { id: 'bbb', mono: 'A+', en: ['BBB Accredited Business', 'A+ rating'], es: ['Negocio acreditado por el BBB', 'Calificación A+'], href: BBB,
+    mark: { src: 'blue-seal-96-50-bbb-90251690.png', w: 96, h: 50, alt: 'ASAP Personnel BBB Business Review', plate: 'light', big: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70 } } },
+  { id: 'woman-owned', mono: 'W', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'],
+    mark: { src: 'wbenc-women-owned.png', w: 108, h: 48, alt: 'Women Owned (WBENC)', plate: 'light', big: { w: 144, h: 64 } } },
   { id: 'sam', mono: 'SAM', en: ['SAM.gov Registered', 'Government contracts'], es: ['Registrada en SAM.gov', 'Contratos de gobierno'], href: 'GOV' },
-  { id: 'realpage', mono: 'RP', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'] },
-  { id: 'asa', mono: 'ASA', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'] },
+  { id: 'realpage', mono: 'RP', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'],
+    mark: { src: 'realpage-logo.svg', w: 100, h: 22, alt: 'RealPage', plate: 'light', big: { w: 120, h: 26 } } },
+  { id: 'asa', mono: 'ASA', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'],
+    mark: { src: 'asa-logo.svg', w: 115, h: 28, alt: 'American Staffing Association', plate: 'dark', big: { w: 124, h: 30 } } },
   { id: 'trademark', mono: '®', en: ['ASAP Personnel®', 'Registered trademark'], es: ['ASAP Personnel®', 'Marca registrada'] },
 ];
-// Each badge is our own finished treatment with the organization's name in text. The official seal files
-// (BBB Dynamic Seal, ASA member logo, the woman-owned certifier's mark) come from ASAP's member logins before go-live.
+// Round 3, update 4: BBB, RealPage and ASA show their official marks (files in assets/badges, used exactly as
+// supplied: no recolor, crop or redraw; the ASA artwork is white, so it always sits on a dark plate). Woman-owned,
+// SAM.gov and the trademark keep our own clean badge: no official mark is available for them.
+// Before launch: confirm each mark's use with ASAP and the organization's brand rules; BBB's live Dynamic Seal is
+// https://seal-dallas.bbb.org/seals/<file> (the same files as assets/badges) if the rating date should stay current.
+const markImg = (m, P, big) => {
+  const src = big && m.big && m.big.src ? m.big.src : m.src;
+  const w = big && m.big ? m.big.w : m.w, h = big && m.big ? m.big.h : m.h;
+  return `<span class="mark mark--${m.plate}${big ? ' mark--big' : ''}"><img src="${P}assets/badges/${src}" width="${w}" height="${h}" alt="${m.alt}" loading="lazy" decoding="async"></span>`;
+};
 const badge = (c, P = '') => {
-  const inner = `<!-- Official seal swap-in (${c.id}): replace .badge__seal with the official file from ASAP before go-live -->
-      <span class="badge__seal" data-seal="${c.id}" aria-hidden="true">${c.mono}</span><span class="badge__t"><strong${es(c.es[0])}>${c.en[0]}</strong><span${es(c.es[1])}>${c.en[1]}</span></span>`;
+  const lead = c.mark ? `<!-- Official mark (${c.id}): exact file from the organization; confirm usage with ASAP before launch -->
+      ${markImg(c.mark, P)}` : `<!-- ${c.id}: our own badge; no official mark exists for it -->
+      <span class="badge__seal" data-seal="${c.id}" aria-hidden="true">${c.mono}</span>`;
+  const inner = `${lead}<span class="badge__t"><strong${es(c.es[0])}>${c.en[0]}</strong><span${es(c.es[1])}>${c.en[1]}</span></span>`;
   const href = c.href === 'GOV' ? `${P}government-contracts/index.html` : c.href;
-  return href ? `<li><a class="badge" href="${href}"${c.id === 'bbb' ? ' rel="noopener"' : ''}>${inner}</a></li>` : `<li><span class="badge">${inner}</span></li>`;
+  return href ? `<li><a class="badge${c.mark ? ' badge--mark' : ''}" href="${href}"${c.id === 'bbb' ? ' rel="noopener"' : ''}>${inner}</a></li>` : `<li><span class="badge${c.mark ? ' badge--mark' : ''}">${inner}</span></li>`;
 };
 const trust = (P = '', cls = '') => `<section class="trust ${cls}" aria-label="Credentials" data-es-aria-label="Credenciales">
   <canvas aria-hidden="true"></canvas><span class="trust__line trust__line--t" aria-hidden="true"></span><span class="trust__line trust__line--b" aria-hidden="true"></span>
   <div class="wrap">
     <ul class="badges">${CREDS.map((c) => badge(c, P)).join('')}</ul>
     <p class="trust__facts"><span${es('Desde 2010, solo apartamentos.')}>Since 2010, apartments only.</span> <span${es('Cada candidato es entrevistado en persona.')}>Every candidate personally interviewed.</span> <span${es('Seguro de responsabilidad general y de compensación laboral.')}>General liability and workers' comp insured.</span></p>
-    <p class="trust__assoc"><strong${es('Miembro de asociaciones de apartamentos:')}>Apartment association member:</strong> Texas Apartment Association (TAA), National Apartment Association (NAA), Apartment Association of Greater Dallas (AAGD), Fort Worth Apartment Association (FWAA), Apartment Association of Tarrant County (AATC), Houston Apartment Association (HAA)</p>
+    ${assoc(P)}
   </div>
 </section>`;
+// Member associations: the exact logo files ASAP already shows on asapdo.com, at or below native size. NAA and FWAA have no file there, so they are text.
+const ASSOC = [
+  { src: 'assoc-TAA-logo.png', w: 142, h: 56, alt: 'Texas Apartment Association (TAA)' },
+  { src: 'assoc-aagd-logo.png', w: 123, h: 60, alt: 'Apartment Association of Greater Dallas (AAGD)' },
+  { src: 'assoc-aatc-logo.png', w: 162, h: 60, alt: 'Apartment Association of Tarrant County (AATC)' },
+  { src: 'assoc-houston-apartment-association-logo.png', w: 107, h: 60, alt: 'Houston Apartment Association (HAA)' },
+  { src: 'assoc-asa-logo.png', w: 80, h: 60, alt: 'American Staffing Association (ASA)' },
+];
+const assoc = (P = '', cls = '') => `<div class="assoc ${cls}">
+    <p class="assoc__h"${es('Asociaciones de las que somos miembros')}>Member associations</p>
+    <ul class="assoc__list">${ASSOC.map((a) => `<li><!-- Official association logo, exact file from asapdo.com --><span class="assoc__logo"><img src="${P}assets/badges/${a.src}" width="${a.w}" height="${a.h}" alt="${a.alt}" loading="lazy" decoding="async"></span></li>`).join('')}<li class="assoc__txt"><span>National Apartment Association (NAA)</span><span>Fort Worth Apartment Association (FWAA)</span></li></ul>
+  </div>`;
 const footBadges = (P) => `<ul class="badges badges--foot" aria-label="Credentials" data-es-aria-label="Credenciales">${CREDS.map((c) => badge(c, P)).join('')}</ul>`;
 
 function chart() {
@@ -422,10 +449,16 @@ function seal(P) {
       </div>
       <div class="sealm__copy">
         <h2 id="seal-h"${es('Las credenciales detrás del nombre.')}>The credentials behind the name.</h2>
-        <ul class="sealm__list">${legend.map(([h, hes, p, pes, href, l, les], i) => `<li class="is-on" data-seal-item="${i}"><i aria-hidden="true"></i><div><h3${es(hes)}>${h}</h3><p${es(pes)}>${p}${href ? ` <a href="${href}"${es(les)}>${l}</a>` : ''}</p></div></li>`).join('')}</ul>
+        <ul class="sealm__list">${legend.map(([h, hes, p, pes, href, l, les], i) => {
+          const c = CREDS[[1, 3, 2, 0][i]];
+          const plate = c.mark ? (c.id === 'bbb' ? `<a class="sealm__mark" href="${BBB}" rel="noopener">${markImg(c.mark, P, true)}</a>` : `<span class="sealm__mark">${markImg(c.mark, P, true)}</span>`)
+            : `<span class="sealm__mark" aria-hidden="true"><span class="mark mark--clean mark--big"><span class="badge__seal">${c.mono}</span></span></span>`;
+          return `<li class="is-on" data-seal-item="${i}"><i aria-hidden="true"></i><div class="sealm__item">${plate}<div><h3${es(hes)}>${h}</h3><p${es(pes)}>${p}${href ? ` <a href="${href}"${es(les)}>${l}</a>` : ''}</p></div></div></li>`;
+        }).join('')}</ul>
       </div>
     </div>
   </div>
+  <div class="wrap sealm__assoc">${assoc(P, 'assoc--dark')}</div>
 </section>`;
 }
 

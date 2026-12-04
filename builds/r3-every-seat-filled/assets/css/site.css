@@ -535,3 +535,39 @@ form.is-done .form-done{display:block}
 .badges li:nth-child(4){border-left:0;padding-left:0}
 .badges--foot{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.badges,.badges--foot{grid-template-columns:1fr 1fr}}
+
+/* Round 3, update 4: official marks (BBB, RealPage, ASA), shown exactly as supplied on plates */
+.mark{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.mark img{display:block;max-width:none;height:auto}
+.mark--light{background:#fff;box-shadow:inset 0 0 0 1px var(--hairline)}
+.mark--dark{background:var(--navy)}
+.badge .mark{width:128px;height:62px}
+.ftr .mark--dark,.sealm .mark--dark{background:#051a36;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.ftr .mark--light{box-shadow:none}
+.mark--big{width:168px;height:86px}
+.mark--clean{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.mark--clean .badge__seal{width:56px;height:56px;font-size:17px}
+.sealm__item{display:grid;grid-template-columns:168px minmax(0,1fr);gap:20px;align-items:center}
+.sealm__mark{display:block;border-radius:8px;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+a.sealm__mark:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sealm__list li:not(.is-on) .sealm__mark{opacity:.22;transform:scale(.94)}
+.sealm__list{gap:clamp(10px,1.6vh,16px)}
+@media (max-width:760px){.sealm__item{grid-template-columns:1fr;gap:10px}}
+@media (max-width:640px){.badge--mark{flex-direction:column;align-items:flex-start}.badge .mark{width:120px;height:58px}}
+.sealm__list li{align-items:center}.sealm__list i{margin-top:0}
+@media (max-width:640px){.badges .badge{flex-direction:column;align-items:flex-start}}
+@media (max-width:760px){.sealm__list li{align-items:start}.sealm__list i{margin-top:36px}}
+.badges.badges--stack{grid-template-columns:1fr;row-gap:16px}.badges.badges--stack li{border-left:0;padding:0}
+/* Member associations: official logos at native size on white plates */
+.assoc{margin-top:14px}
+.assoc__h{margin:0 0 10px;font:600 16px/1.3 var(--body);color:var(--navy)}
+.assoc__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.assoc__logo{display:inline-flex;align-items:center;justify-content:center;height:76px;padding:8px 14px;background:#fff;border-radius:8px;box-shadow:inset 0 0 0 1px var(--hairline)}
+.assoc__logo img{display:block;max-width:none}
+.assoc__txt{display:flex;flex-direction:column;gap:2px;font:600 15px/1.35 var(--body);color:var(--navy);padding-left:4px}
+.assoc--dark .assoc__h,.assoc--foot .assoc__h,.assoc--dark .assoc__txt,.assoc--foot .assoc__txt{color:#fff}
+.assoc--dark .assoc__logo,.assoc--foot .assoc__logo{box-shadow:none}
+.sealm__assoc{padding-bottom:clamp(48px,8vh,88px)}
+.sealm__assoc .assoc{margin-top:0;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
+.assoc--foot{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+@media (max-width:640px){.assoc__logo{height:68px;padding:4px 10px}.assoc__list{gap:10px}}

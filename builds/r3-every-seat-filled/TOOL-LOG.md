@@ -17,10 +17,21 @@ Round 3 revises round 2's concept A (`builds/r2-every-seat-filled`, left untouch
 | Browser QA | Headless Chrome (puppeteer-core, the installed Chrome) at 390x844 and 1440x900, motion and reduced motion, all 11 pages, first screen and full page. Small-type audit, where every text node must be 15px or larger, found no failures and no page errors. Moment progress shots run forwards, then backwards. ES toggle checked on the new content, including the seal's SVG `textPath` labels | `_qa/*.jpg` (88 files: 11 pages x 2 widths x motion/reduced x first screen and full page); `_qa/moments/d1440-*.jpg` and `_qa/moments/m390-*.jpg` (m1 journey, m2 seal, m3 coverage at 10 to 99% and back) | I used headless QA because other builders kept navigating the shared built-in browser pane. The built-in browser is used for the raw.githack check. |
 | Lighthouse 12 (npx) | Home page, mobile profile | not committed | With gzip, as raw.githack and real hosting serve: Performance 0.94 to 0.95, LCP 2.9 s, CLS 0 to 0.003, TBT 0 to 110 ms. On the uncompressed local Python server: Performance 0.85. Accessibility 1.0 and Best practices 1.0. Fixes made along the way: lazy mounting the moments (CLS dropped from 0.44 to 0), removing `will-change` on the ticket, a responsive WebP hero with preload, and the language button's label now containing its visible text. |
 
-## Credential badges: required go-live note
-The badges are finished treatments in this build's own system: an organization name as text plus a simple monogram. None copies or imitates an official seal. The BBB badge links to ASAP's BBB profile. Each badge has an HTML comment (`<!-- Official seal swap-in (...) -->`) marking where the official file goes.
+## Credential marks (round 3, updates 4 and 5): required notes
+**Official marks are used in a concept mockup. Each seal and logo must be confirmed with ASAP, and against each organization's brand rules, before launch. The Women Owned (WBENC) logo is used per Bradley's decision; the certifier must be verified before launch.**
 
-**Official seal files (BBB Dynamic Seal, ASA member logo, certifier mark) must come from ASAP's member logins before going live.** No seal artwork was pulled from the web. RealPage publishes no credentialed-vendor badge. The woman-owned certifier is not yet known, so no WBENC or WBE mark is used.
+Bradley asked for "EVERY single badge". All marks are the exact files in `r2-assets/badges`, copied unchanged into `assets/badges/` (no recolor, redraw, crop or distortion). They are shown at or below native size, or scaled proportionally.
+
+| Mark | File | Where |
+|---|---|---|
+| BBB Accredited Business (ASAP's own seal, business ID 90251690) | `blue-seal-96-50-…png` (badges), `blue-seal-120-61-…png` (seal legend) | Trust row (Home, Employers), seal section legend, footer, About, Government page. Links to the BBB profile. Local copies of BBB's Dynamic Seal files are used so offline previews work; at launch the same file can be hotlinked from `seal-dallas.bbb.org/seals/` to keep the rating date current. |
+| WBENC "Women Owned" | `wbenc-women-owned.png` (black artwork, white plate) | Trust row, seal legend, footer, About, Government page. Label: "Certified Woman-Owned Business". |
+| RealPage | `realpage-logo.svg` (white plate) | Trust row, seal legend, footer, About. Label: "Credentialed Vendor". |
+| American Staffing Association | `asa-logo.svg` (white artwork, navy plate) in the badges; the full-colour `assoc-asa-logo.png` on a white plate in the member-association rows | Badges and association rows. Label: "Member". |
+| TAA, AAGD, AATC, HAA | `assoc-*.png` (the files ASAP shows on asapdo.com), at native size on white plates | "Member associations" row in the trust row (Home, Employers), under the seal section, and in the footer. NAA and FWAA have no file, so they are text. |
+| SAM.gov, ® trademark | none exists | Our own clean badges, unchanged. |
+
+The seal animation is unchanged: each legend mark brightens as its credential locks into the seal. The marks are fully shown in the finished state and with reduced motion.
 
 ## Placeholders still marked in the build
 - Atlanta recruiter
@@ -28,4 +39,4 @@ The badges are finished treatments in this build's own system: an organization n
 - Privacy policy text body
 - Blog article full text
 - Team photos for Isabel Rivera and Clarissa Espinoza (initials tiles)
-- Official seal files (see above)
+- Credential marks: in place, but each needs confirming with ASAP before launch (see above)
