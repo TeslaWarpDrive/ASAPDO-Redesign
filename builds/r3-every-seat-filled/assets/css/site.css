@@ -461,7 +461,7 @@ form.is-done .form-done{display:block}
 .seal__core circle{fill:#fff}
 .seal__since{fill:var(--slate);font:600 22px var(--body)}
 .seal__year{fill:var(--navy);font:800 68px var(--display);letter-spacing:-.03em}
-.seal__only{fill:var(--green-ink);font:600 19px var(--body)}
+.seal__tag{fill:var(--green-ink);font:600 19px var(--body)}
 .sealm__copy h2{margin-bottom:clamp(18px,3vh,32px);max-width:16ch}
 .sealm__list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,2vh,20px)}
 .sealm__list li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:14px;align-items:start}
@@ -616,3 +616,119 @@ a.sealm__mark:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .assoc .assoc__h{max-width:none}
 .ftr .assoc__list,.assoc__list{display:flex}
 @media (max-width:640px){.assoc__list{gap:7px}.assoc__logo{height:56px;padding:0 7px}.assoc__logo img{height:42px}.assoc__logo--naa img{height:auto;width:100px}}
+/* SAM.gov identifiers (update 6): quiet secondary line and a compact facts list */
+.badge__t .badge__id{font:400 15px/1.3 var(--body);color:var(--slate);font-variant-numeric:tabular-nums}
+.ftr .badge__t .badge__id{color:#dbe3f0}
+.samfacts{margin:0;display:grid;gap:0;border-top:1px solid var(--hairline);max-width:560px}
+.samfacts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.samfacts dt{font:600 16px/1.4 var(--body);color:var(--slate)}
+.samfacts dd{margin:0;font:600 18px/1.35 var(--body);color:var(--navy);font-variant-numeric:tabular-nums}
+.samfacts__link{margin:4px 0 0}
+@media (max-width:640px){.samfacts div{grid-template-columns:112px minmax(0,1fr);padding:7px 0}}
+/* Registered Federal Contractor line (update 7) */
+.badge__slot{white-space:nowrap}
+.sealm__data{margin:4px 0 0;font-size:15px}
+.sealm__data .badge__id{color:#dbe3f0;font:400 15px/1.35 var(--body)}
+.sealm__data a{font-size:16px}
+/* keep the credentials row compact with the longer federal-contractor text */
+@media (min-width:641px){
+  .badges:not(.badges--stack){grid-template-columns:1fr 1fr 1.4fr}
+}
+.badges{padding:20px 0 14px}
+.assoc{margin-top:14px}.assoc__h{margin-bottom:10px}
+.assoc__logo{height:64px}.assoc__logo img{height:48px}.assoc__logo--naa img{height:auto;width:100px}
+@media (max-width:640px){
+  .badges:not(.badges--stack){grid-template-columns:1fr;gap:10px}
+  .badges:not(.badges--stack) .badge{flex-direction:row;align-items:center;gap:12px}
+  .badges:not(.badges--stack) .badge .mark{width:104px;height:52px;flex:none}
+  .badges:not(.badges--stack) .badge .mark img{max-width:96px;max-height:46px;width:auto;height:auto}
+  .badges:not(.badges--stack) .badge__seal{margin:0 32px}
+}
+
+/* Our own platinum marks (federal contractor seal, trademark shield): exact SVG files as <img>, never resized below 72px / 120px tall */
+.ownmark{flex:none;display:block;line-height:0}
+.ownmark img{display:block;max-width:none}
+.ownmark[data-own="trademark"] img{width:auto;height:120px}
+.ownmark[data-own="sam"] img{width:72px;height:72px}
+.sealm .ownmark[data-own="sam"] img,.badges--stack .ownmark[data-own="sam"] img{width:140px;height:140px}
+.badge--own{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;width:100%}
+.badge--own .badge__t{align-items:center}
+.badges .badges__own{justify-content:center}
+.badges--stack .badge--own{flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;gap:20px}
+.badges--stack .badge--own .badge__t{align-items:flex-start}
+@media (min-width:1000px){
+  .badges:not(.badges--stack){grid-template-columns:1.12fr 1.12fr 1.3fr 1fr;row-gap:12px;align-items:center}
+  .badges:not(.badges--stack) .badge .mark{width:108px;height:54px}
+  .badges:not(.badges--stack) .badge .mark img{max-width:100px;max-height:48px;width:auto;height:auto}
+  .badges:not(.badges--stack) li{padding-right:12px}
+  .badges:not(.badges--stack) .badge--own{flex-direction:row;text-align:left;justify-content:flex-start;gap:14px}
+  .badges:not(.badges--stack) .badge--own .badge__t{align-items:flex-start}
+  .badges:not(.badges--stack) li:nth-child(4){border-left:1px solid var(--hairline);padding-left:16px}
+  .badges:not(.badges--stack) li:nth-child(1),.badges:not(.badges--stack) li:nth-child(4){border-left:0;padding-left:0}
+  .badges--foot:not(.badges--stack) li:nth-child(2){border-left-color:rgba(255,255,255,.2)}
+  .badges:not(.badges--stack) .badges__own--sam{grid-column:3;grid-row:1/3;align-self:stretch}
+  .badges:not(.badges--stack) .badges__own--trademark{grid-column:4;grid-row:1/3;align-self:stretch}
+}
+@media (min-width:641px) and (max-width:999px){
+  .badges:not(.badges--stack){grid-template-columns:1fr 1fr;gap:14px 0}
+  .badges:not(.badges--stack) li:nth-child(odd){border-left:0;padding-left:0}
+  .badges:not(.badges--stack) li:nth-child(even){border-left:1px solid var(--hairline);padding-left:16px}
+  .badges:not(.badges--stack) .badges__own--sam{order:8;border-left:0;padding-left:0}
+  .badges:not(.badges--stack) .badges__own--trademark{order:9;border-left:1px solid var(--hairline);padding-left:16px}
+  .badges--foot:not(.badges--stack) li{border-left-color:rgba(255,255,255,.2)}
+}
+@media (max-width:640px){
+  .badges:not(.badges--stack){grid-template-columns:1fr 1fr;gap:10px 12px}
+  .badges:not(.badges--stack) li{grid-column:1/-1}
+  .badges:not(.badges--stack) .badges__own{order:9}
+  .badges:not(.badges--stack) .badge--own{flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;gap:12px}
+  .badges:not(.badges--stack) .badge--own .badge__t{align-items:flex-start}
+  .badges:not(.badges--stack) .ownmark[data-own="sam"]{width:104px;display:flex;justify-content:center}
+  .badges:not(.badges--stack) .ownmark[data-own="trademark"]{width:104px;display:flex;justify-content:center}
+  .sealm__item--own{grid-template-columns:140px minmax(0,1fr)}
+}
+.sealm__item--own{grid-template-columns:168px minmax(0,1fr)}
+.sealm__mark--own{display:flex;justify-content:center}
+.ftr .ownmark img{filter:none}
+@media (prefers-reduced-motion:no-preference){
+  a.badge--own .ownmark,a.sealm__mark--own .ownmark{transition:transform .35s var(--ease)}
+  a.badge--own:hover .ownmark,a.sealm__mark--own:hover .ownmark{transform:scale(1.03)}
+}
+
+/* Industries we staff (update 9): type and line icons only, calm and compact */
+.ind-sec{padding:clamp(48px,6vw,84px) 0}
+.ind-sec__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px;margin-bottom:24px}
+.ind-sec__head h2{margin:0}
+.ind-sec__head p{margin:0;max-width:52ch}
+.inds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ind{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-m);padding:18px 18px 20px}
+.ind__ico{flex:none;color:var(--blue);margin-top:2px}
+.ind__t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ind__h{margin:0;font:700 20px/1.25 var(--display);color:var(--navy)}
+.ind__p{font:400 17px/1.45 var(--body);color:var(--slate)}
+.ind--lead{grid-column:span 2;background:var(--navy);border-color:var(--navy)}
+.ind--lead .ind__ico{color:#bcd0f5}
+.ind--lead .ind__h{color:#fff}
+.ind--lead .ind__p{color:#dbe3f0}
+.ind__more{margin-top:6px;font:600 17px/1.4 var(--body);color:#dbe3f0}
+.ind__more a{color:#fff;display:inline-flex;align-items:center;min-height:48px}
+.ind-sec__all{margin:18px 0 0;font:600 18px/1.4 var(--body)}
+.ind-sec__all a{display:inline-flex;align-items:center;min-height:48px}
+.inds--page .ind__h{font-size:22px}
+.ind-sec--page .gov-line{margin-top:24px}
+@media (max-width:1000px){.inds{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .inds{grid-template-columns:1fr;gap:8px}
+  .ind--lead{grid-column:auto}
+  .ind{padding:14px 16px}
+  .ind__h{font-size:19px}
+  .ind__p{font-size:16px}
+}
+.creds .badge--own{flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;gap:16px}
+.creds .badge--own .badge__t{align-items:flex-start}
+/* keep the phone footer from growing: the two link lists sit side by side */
+@media (max-width:560px){
+  .ftr__grid{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .ftr__grid > div:first-child,.ftr__grid > div:last-child{grid-column:1/-1}
+  .ftr ul a{line-height:1.25;padding:4px 0}
+}

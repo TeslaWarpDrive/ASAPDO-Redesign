@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 236" role="img"><defs>
+ <filter id="Ctme" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"></feGaussianBlur>
+  <feSpecularLighting in="b" surfaceScale="2.6" specularConstant="1" specularExponent="26" lighting-color="#ffffff" result="s"><fePointLight x="-40" y="-60" z="160"></fePointLight></feSpecularLighting>
+  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"></feComposite>
+  <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".7" k4="0" result="lit"></feComposite>
+  <feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#000" flood-opacity=".28"></feDropShadow>
+ </filter>
+ <linearGradient id="Ctmpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8fa"></stop><stop offset=".35" stop-color="#c9cdd4"></stop><stop offset=".55" stop-color="#eef0f3"></stop><stop offset=".8" stop-color="#aeb3bc"></stop><stop offset="1" stop-color="#e4e6ea"></stop></linearGradient>
+ <linearGradient id="Ctmpt2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9ea4ae"></stop><stop offset=".5" stop-color="#f3f4f6"></stop><stop offset="1" stop-color="#9ea4ae"></stop></linearGradient>
+   <linearGradient id="Ctmrb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#dfe2e7"></stop></linearGradient></defs>
+  <g filter="url(#Ctme)">
+   <path d="M100 6 L188 30 C188 120 160 186 100 230 C40 186 12 120 12 30 Z" fill="url(#Ctmpt)"></path>
+   <path d="M100 18 L176 39 C176 118 151 176 100 215 C49 176 24 118 24 39 Z" fill="url(#Ctmpt2)"></path>
+   <path d="M100 27 L168 46 C168 117 145 169 100 204 C55 169 32 117 32 46 Z" fill="url(#Ctmpt)"></path>
+   <text x="100" y="61" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Georgia,serif" font-size="12" font-weight="700" letter-spacing=".6" fill="#2f343c">ASAP PERSONNEL</text>
+   <circle cx="100" cy="109" r="37" fill="url(#Ctmpt2)"></circle>
+   <circle cx="100" cy="109" r="30.5" fill="url(#Ctmpt)"></circle>
+   <text x="101" y="130" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Georgia,serif" font-size="62" font-weight="700" fill="#3a4049">R</text>
+   <path d="M22 160 L178 160 L170 180 L178 200 L22 200 L30 180 Z" fill="url(#Ctmrb)" stroke="#8d939d" stroke-width=".8"></path>
+   <text x="100" y="176" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Georgia,serif" font-size="9.6" font-weight="700" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#1f242b">REGISTERED TRADEMARK</text>
+   <text x="100" y="193" text-anchor="middle" font-family="Menlo,ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f242b">U.S. REG. 8,164,721</text>
+  </g></svg>

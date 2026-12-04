@@ -30,7 +30,8 @@ Bradley asked for "EVERY single badge". All marks are the exact files in `r2-ass
 | RealPage | `realpage-logo.svg` (white plate) | Trust row, seal legend, footer, About. Label: "Credentialed Vendor". |
 | American Staffing Association | `asa-logo.svg` (white artwork, navy plate) in the badges; the full-colour `assoc-asa-logo.png` on a white plate in the member-association rows | Badges and association rows. Label: "Member". |
 | Member associations (update 5): TAA, NAA, AAGD, FWAA, AATC, HAA, ASA | `assoc-*.png` (asapdo.com), `naa-NAA-Logo-MEMBER-LoRes.png` (official NAA member logo, in colour, never under 100px wide, on a white plate), `fwaa-logo.png` (livefw.org, unaltered) | One compact, centred row of even-height white tiles (72px; 56px on phones) that wraps neatly at 390px: 7 across at 1440, 3 + 3 + 1 at 390. It appears in the trust row (Home, Employers), under the seal section and in the footer. No association is text-only any more. |
-| SAM.gov, ® trademark | none exists | Our own clean badges, unchanged. |
+| Registered Federal Contractor (SAM.gov) | `federal-contractor-seal-platinum.svg` (ASAP's own platinum seal from r2-assets/marks, no government insignia) | Trust row and footer (72px), seal legend and Government page (140px). Links to sam.gov/entity-information in a new tab. |
+| Registered trademark | `registered-trademark-shield-platinum.svg` (ASAP's own platinum shield) | Trust row, footer and About, always 120px tall. Links to the USPTO TSDR record (serial 99065897) in a new tab. |
 
 The seal animation is unchanged: each legend mark brightens as its credential locks into the seal. The marks are fully shown in the finished state and with reduced motion.
 
@@ -40,4 +41,12 @@ The seal animation is unchanged: each legend mark brightens as its credential lo
 - Privacy policy text body
 - Blog article full text
 - Team photos for Isabel Rivera and Clarissa Espinoza (initials tiles)
+- WBENC certificate number: the "Cert. No. WBENC #——" slot stays empty until Evelyn supplies the real number (never invented)
 - Credential marks: in place, but each needs confirming with ASAP before launch (see above)
+
+## Updates 7 to 9b (Dec 4)
+- 7 to 7d: Registered Federal Contractor badge ("Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7", muted "CAGE 6LMN3 · NAICS 561320 · Cert. No. WBENC #——") and Registered Trademark badge ("ASAP PERSONNEL® · U.S. Reg. No. 8,164,721"), EN and ES. Marks are the final platinum SVGs, used as `<img>`, never recoloured or edited. Platinum was picked over gold for the cool navy palette.
+- Credentials rows rebalanced (4 columns on desktop, compact rows on phones; phone footer link lists side by side) so pages do not grow with the larger marks.
+- 8: removed every "apartments only" claim in EN and ES (seal centre now "Apartment specialists", hero lede, trust line, About, Job seekers, Employers, meta, OG and footer).
+- 9: "Industries we staff" section on Home (after the team chart) and a new Industries page (nav, mobile menu, footer). Seven industries in Evelyn's order, one plain sentence each, line icons only, no new imagery. Meta and OG rewritten.
+- 9b: government-contract roles are now manufacturing, call center, administrative, sales, warehouse and payrolling everywhere (engineering, quality control and automotive removed).
