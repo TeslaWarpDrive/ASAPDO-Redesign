@@ -8,6 +8,10 @@
 
   /* ---------- language (EN / ES) with a short crossfade ---------- */
   var KEY='asap-lang';
+  function swapText(lang){
+    /* only the active language is exposed: inactive copy carries the hidden attribute */
+    doc.querySelectorAll('[data-l]').forEach(function(el){ el.hidden = el.getAttribute('data-l')!==lang; });
+  }
   function swapAttrs(lang){
     ['alt','aria-label','placeholder','title'].forEach(function(a){
       doc.querySelectorAll('[data-es-'+a+']').forEach(function(el){
@@ -26,13 +30,13 @@
     });
   }
   function setLang(lang, animate){
-    var apply=function(){ root.setAttribute('lang', lang); swapAttrs(lang); try{localStorage.setItem(KEY,lang);}catch(e){} window.dispatchEvent(new Event('resize')); };
+    var apply=function(){ root.setAttribute('lang', lang); swapText(lang); swapAttrs(lang); try{localStorage.setItem(KEY,lang);}catch(e){} window.dispatchEvent(new Event('resize')); };
     if(!animate || reduce.matches){ apply(); return; }
     doc.body.classList.add('lang-swap');
     setTimeout(function(){ apply(); requestAnimationFrame(function(){ doc.body.classList.remove('lang-swap'); }); }, 280);
   }
   var saved='en'; try{ saved=localStorage.getItem(KEY)||'en'; }catch(e){}
-  if(saved==='es') setLang('es', false); else swapAttrs('en');
+  if(saved==='es') setLang('es', false); else { swapText('en'); swapAttrs('en'); }
   doc.querySelectorAll('.lang').forEach(function(b){
     b.addEventListener('click', function(){ setLang(root.getAttribute('lang')==='es'?'en':'es', true); });
   });
@@ -172,13 +176,46 @@
     reduce.addEventListener && reduce.addEventListener('change', setupRecord);
   }
 
+  /* ---------- credentials seal: five marks spin in and lock into one ring ---------- */
+  var cr=doc.querySelector('.creds'), C=null;
+  function setupCreds(){
+    if(!cr) return;
+    var live=!reduce.matches && window.CSS && CSS.supports('transform','translate(calc(cos(10deg) * 1px))');
+    cr.classList.toggle('is-live', !!live);
+    var sc=cr.querySelector('.creds-scroll'), slots=[].slice.call(cr.querySelectorAll('.slot')), lis=[].slice.call(cr.querySelectorAll('.creds-legend li'));
+    if(!live){ sc.style.height=''; slots.forEach(function(e){ e.removeAttribute('style'); }); lis.forEach(function(l){ l.classList.add('is-lit'); }); cr.style.removeProperty('--draw'); C=null; return; }
+    sc.style.height=Math.round(window.innerHeight*2.6)+'px';
+    C={sc:sc,slots:slots,lis:lis,art:cr.querySelector('.seal-art')};
+    tickCreds();
+  }
+  function tickCreds(){
+    if(!C) return;
+    var r=C.sc.getBoundingClientRect(), span=C.sc.offsetHeight-window.innerHeight;
+    var p=clamp(-r.top/span,0,1);
+    C.art.style.setProperty('--draw', (1-clamp(p*1.3,0,1)).toFixed(3));
+    C.art.style.setProperty('--tr', ((1-p)*-40).toFixed(1)+'deg');
+    C.slots.forEach(function(el,i){
+      var t=clamp((p-0.06-i*0.15)/0.24,0,1), e=1-Math.pow(1-t,3), st=el.style;
+      st.setProperty('--spin', ((1-e)*-150).toFixed(1)+'deg');
+      st.setProperty('--rm', (1+(1-e)*0.75).toFixed(3));
+      st.setProperty('--o', clamp(t*1.6,0,1).toFixed(3));
+      st.setProperty('--rot', ((1-e)*-120).toFixed(1)+'deg');
+      C.lis[i].classList.toggle('is-lit', t>=0.98);
+    });
+  }
+  if(cr){
+    cr.addEventListener('focusin', function(){ if(!C) return; var r=C.sc.getBoundingClientRect(); var end=r.top+window.scrollY+C.sc.offsetHeight-window.innerHeight-2; if(window.scrollY<end-4) window.scrollTo({top:end,behavior:'auto'}); });
+    setupCreds();
+    reduce.addEventListener && reduce.addEventListener('change', setupCreds);
+  }
+
   var raf=0;
-  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; onScrollChrome(); if(!reduce.matches){ onScrollDepth(); tickRecord(); } }); }
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; onScrollChrome(); if(!reduce.matches){ onScrollDepth(); tickRecord(); tickCreds(); } }); }
   window.addEventListener('scroll', onScroll, {passive:true});
   var rt, lastW=window.innerWidth, lastH=window.innerHeight;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){
     var w=window.innerWidth, h=window.innerHeight;
-    if(w!==lastW || Math.abs(h-lastH)>140 || !R){ lastW=w; lastH=h; setupRecord(); }
+    if(w!==lastW || Math.abs(h-lastH)>140 || !R){ lastW=w; lastH=h; setupRecord(); setupCreds(); }
     onScroll(); },120); });
   onScroll();
 })();

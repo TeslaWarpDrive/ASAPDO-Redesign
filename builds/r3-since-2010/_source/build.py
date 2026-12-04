@@ -26,11 +26,11 @@ SMS_ES = ("Al marcar esta casilla, acepto recibir mensajes de texto de ASAP Pers
           "obtener ayuda. Puede responder STOP para cancelar la suscripción en cualquier momento.")
 
 def t(en, es):
-    return f'<span data-l="en">{en}</span><span data-l="es" lang="es">{es}</span>'
+    return f'<span data-l="en">{en}</span><span data-l="es" lang="es" hidden>{es}</span>'
 
 def tb(en, es, tag="div", cls=""):
     c = f' class="{cls}"' if cls else ""
-    return f'<{tag}{c} data-l="en">{en}</{tag}><{tag}{c} data-l="es" lang="es">{es}</{tag}>'
+    return f'<{tag}{c} data-l="en">{en}</{tag}><{tag}{c} data-l="es" lang="es" hidden>{es}</{tag}>'
 
 def tel(n):
     return "tel:+1" + n.replace("-", "")
@@ -72,24 +72,39 @@ def seal(mark, size=17):
             '<svg viewBox="0 0 58 58"><circle class="outer" cx="29" cy="29" r="27.5"/><circle class="inner" cx="29" cy="29" r="22.5"/></svg>'
             f'{mark}</span>')
 
+BBB_LIVE = "https://seal-dallas.bbb.org/seals/"
+
+def bbb_img(P, name, w, h, cls="mark-bbb"):
+    # Official BBB Dynamic Seal for ASAP (business ID 90251690), hotlinked from BBB; local copy is the fallback.
+    return (f'<img class="{cls}" src="{BBB_LIVE}{name}" width="{w}" height="{h}" alt="ASAP Personnel BBB Business Review" '
+            f'data-es-alt="Reseña de ASAP Personnel en el BBB" loading="lazy" '
+            f'onerror="this.onerror=null;this.src=\'{P}assets/marks/{name}\'">')
+
+def realpage_img(P, h=24):
+    return f'<img class="mark-rp" src="{P}assets/marks/realpage-logo.svg" width="{round(h*1347.58/295.81)}" height="{h}" alt="RealPage" loading="lazy">'
+
+def asa_img(P, h=26):
+    return f'<img class="mark-asa" src="{P}assets/marks/asa-logo.svg" width="{round(h*332.91/80.86)}" height="{h}" alt="American Staffing Association" loading="lazy">'
+
 def trust_row(P, cls=""):
+    dark = cls == "foot"
+    bbb = bbb_img(P, "blue-seal-160-82-whitetxt-bbb-90251690.png", 160, 82) if dark else bbb_img(P, "blue-seal-200-42-bbb-90251690.png", 200, 42)
     items = [
-        ("<!-- Official seal: swap in BBB Dynamic Seal from ASAP's BBB account before go-live -->",
-         seal("A+", 19), t("BBB Accredited Business", "Negocio acreditado por el BBB"), t("Rated A+, accredited 8/11/2014", "Calificación A+, acreditada el 8/11/2014"), BBB),
-        ("<!-- Official seal: swap in the certifying body's mark once ASAP confirms the certifier -->",
-         seal("W", 20), t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer"), t("For over 10 years", "Por más de 10 años"), None),
-        ("<!-- Official seal: SAM.gov registration has no public seal; keep text badge -->",
-         seal("SAM", 15), t("SAM.gov Registered", "Registrada en SAM.gov"), t("Government contracts", "Contratos de gobierno"), P + "government-contracts/index.html"),
-        ("<!-- Official seal: RealPage publishes no vendor badge; keep text badge -->",
-         seal("RP", 17), t("RealPage", "RealPage"), t("Credentialed Vendor", "Proveedor acreditado"), None),
-        ("<!-- Official seal: swap in ASA member logo from ASAP's ASA member login -->",
-         seal("ASA", 15), t("American Staffing Association", "American Staffing Association"), t("Member", "Miembro"), None),
-        ("<!-- Trademark badge: text only -->",
-         seal("®", 22), t("ASAP Personnel®", "ASAP Personnel®"), t("Registered trademark", "Marca registrada"), None),
+        ("<!-- Official BBB Dynamic Seal for ASAP (ID 90251690), linked to the BBB profile. Confirm seal use with ASAP's BBB account before launch. -->",
+         f'<span class="mk">{bbb}</span><span><span class="sub">{t("Accredited since 8/11/2014, rated A+", "Acreditada desde el 8/11/2014, calificación A+")}</span></span>', BBB),
+        ("<!-- No official mark available; certifying body pending from ASAP. Clean badge in this build's style. -->",
+         f'{seal("W", 20)}<span><b>{t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer")}</b><span class="sub">{t("For over 10 years", "Por más de 10 años")}</span></span>', None),
+        ("<!-- SAM.gov has no seal; clean badge in this build's style. -->",
+         f'{seal("SAM", 15)}<span><b>{t("SAM.gov Registered", "Registrada en SAM.gov")}</b><span class="sub">{t("Government contracts", "Contratos de gobierno")}</span></span>', P + "government-contracts/index.html"),
+        ("<!-- Official RealPage logo (from realpage.com), dark ink on a light plate. -->",
+         f'<span class="mk plate-light">{realpage_img(P, 22)}</span><span><span class="sub">{t("Credentialed Vendor", "Proveedor acreditado")}</span></span>', None),
+        ("<!-- Official ASA logo (white artwork) on a dark plate. ASAP can supply the members-only ASA Member lockup. -->",
+         f'<span class="mk plate-dark">{asa_img(P, 24)}</span><span><span class="sub">{t("Member", "Miembro")}</span></span>', None),
+        ("<!-- Trademark line, text only. -->",
+         f'{seal("®", 22)}<span><b>ASAP Personnel®</b><span class="sub">{t("Registered trademark", "Marca registrada")}</span></span>', None),
     ]
     lis = []
-    for comment, s, title, sub, href in items:
-        inner = f'{s}<span><b>{title}</b><span class="sub">{sub}</span></span>'
+    for comment, inner, href in items:
         if href:
             ext = ' rel="noopener" target="_blank"' if href.startswith("http") else ""
             lis.append(f'<li>{comment}<a class="badge" href="{href}"{ext}>{inner}</a></li>')
@@ -98,6 +113,41 @@ def trust_row(P, cls=""):
     label = t("Credentials", "Credenciales")
     return (f'<section class="trust {cls}" aria-labelledby="trust-{cls or "x"}"><div class="wrap">'
             f'<h2 class="vh" id="trust-{cls or "x"}">{label}</h2><ul>{"".join(lis)}</ul></div></section>')
+
+def credentials(P):
+    """Homepage showcase: five credentials spin in and lock into one aubergine-and-brass seal."""
+    meds = [
+        ("bbb", f'<a class="med med--light" href="{BBB}" rel="noopener" target="_blank">{bbb_img(P, "blue-seal-153-100-bbb-90251690.png", 153, 100, "mark-bbb-med")}</a>',
+         t("BBB Accredited Business, rated A+", "Negocio acreditado por el BBB, calificación A+"), t("Accredited since 8/11/2014", "Acreditada desde el 8/11/2014")),
+        ("wob", f'<div class="med med--brass"><span class="med-ring"></span><span class="med-txt">{t("Certified<br>Woman-Owned<br>Business", "Empresa<br>propiedad de<br>una mujer")}</span></div>',
+         t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer"), t("For over 10 years", "Por más de 10 años")),
+        ("rp", f'<div class="med med--light">{realpage_img(P, 22)}<span class="med-cap">{t("Credentialed Vendor", "Proveedor acreditado")}</span></div>',
+         t("RealPage Credentialed Vendor", "Proveedor acreditado de RealPage"), t("Credentialed through RealPage’s vendor program", "Acreditada en el programa de proveedores de RealPage")),
+        ("asa", f'<div class="med med--dark">{asa_img(P, 24)}<span class="med-cap">{t("Member", "Miembro")}</span></div>',
+         t("American Staffing Association member", "Miembro de la American Staffing Association"), t("The national staffing industry association", "La asociación nacional de la industria de personal")),
+        ("sam", f'<a class="med med--brass" href="{P}government-contracts/index.html"><span class="med-ring"></span><span class="med-txt">{t("SAM.gov<br>Registered", "Registrada<br>en SAM.gov")}</span></a>',
+         t("Registered on SAM.gov", "Registrada en SAM.gov"), t("Government contracts", "Contratos de gobierno")),
+    ]
+    medhtml = "".join(f'<!-- {k}: {"official mark, unaltered" if k in ("bbb","rp","asa") else "clean badge, no official mark"} --><div class="slot" data-i="{i}">{m}</div>' for i, (k, m, a, b) in enumerate(meds))
+    legend = "".join(f'<li data-i="{i}"><span class="tick" aria-hidden="true"></span><span><b>{a}</b><span class="sub">{b}</span></span></li>' for i, (k, m, a, b) in enumerate(meds))
+    return f'''<section class="creds" id="credentials" aria-labelledby="creds-h">
+<div class="creds-scroll"><div class="creds-stage"><div class="wrap creds-grid">
+<div class="creds-copy">
+<h2 id="creds-h">{t("The credentials behind the name", "Las credenciales detrás del nombre")}</h2>
+<p class="lede">{t("Earned one at a time, each one something a property manager can check.", "Ganadas una a una, cada una es algo que un gerente de propiedad puede verificar.")}</p>
+<ol class="creds-legend">{legend}</ol>
+<p class="creds-tm">{t("ASAP Personnel® is a registered trademark.", "ASAP Personnel® es una marca registrada.")}</p>
+</div>
+<div class="sealbox"><div class="seal-comp">
+<svg class="seal-art" viewBox="0 0 400 400" aria-hidden="true">
+<circle class="sr r1" cx="200" cy="200" r="196"/><circle class="sr r2" cx="200" cy="200" r="150" pathLength="1"/>
+<circle class="sr r3" cx="200" cy="200" r="104"/><circle class="sr r4" cx="200" cy="200" r="98"/>
+<g class="ticks">{"".join(f'<line x1="200" y1="8" x2="200" y2="{16 if j%5 else 22}" transform="rotate({j*6} 200 200)"/>' for j in range(60))}</g>
+</svg>
+<div class="seal-core"><span class="core-a">{t("Since", "Desde")}</span><span class="core-y">2010</span><span class="core-b">{t("Apartments only", "Solo apartamentos")}</span></div>
+{medhtml}
+</div></div>
+</div></div></div></section>'''
 
 def header(P, cur):
     links = "".join(
@@ -344,6 +394,7 @@ def home(P):
 <div style="height:clamp(56px,7vw,96px)"></div>
 {record(P)}
 <section class="section"><div class="wrap">{jobs_block(P)}</div></section>
+{credentials(P)}
 <section class="section section--mist"><div class="wrap">{founder_block(P)}</div></section>
 <section class="section"><div class="wrap">
 <h2 style="max-width:22ch;margin-bottom:40px">{t("What property teams get", "Lo que reciben los equipos de propiedad")}</h2>

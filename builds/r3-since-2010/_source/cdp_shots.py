@@ -67,7 +67,7 @@ def call(method, **params):
 
 call('Page.enable'); call('Runtime.enable')
 
-def shot(name, page, width, height, reduce, frac=None, js=None):
+def shot(name, page, width, height, reduce, frac=None, js=None, sel='.rec-scroll'):
     mobile = width < 800
     call('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
     call('Emulation.setEmulatedMedia', features=[{'name': 'prefers-reduced-motion', 'value': 'reduce' if reduce else 'no-preference'}])
@@ -77,7 +77,7 @@ def shot(name, page, width, height, reduce, frac=None, js=None):
         call('Runtime.evaluate', expression=js, awaitPromise=True)
         time.sleep(1.2)
     if frac is not None:
-        call('Runtime.evaluate', expression=f"(()=>{{const s=document.querySelector('.rec-scroll');window.scrollTo(0,s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*{frac});}})()")
+        call('Runtime.evaluate', expression=f"(()=>{{const s=document.querySelector('{sel}');window.scrollTo(0,s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*{frac});}})()")
         time.sleep(1.0)
     r = call('Page.captureScreenshot', format='jpeg', quality=62)
     open(os.path.join(OUTDIR, name + '.jpg'), 'wb').write(base64.b64decode(r['data']))
@@ -93,5 +93,5 @@ if mode == 'all':
                 shot(f'{slug}-{w}-{"rm" if red else "motion"}', pg, w, hgt, red)
 for spec in EXTRA:
     name, pg, frac, w, red = spec.split('|')
-    shot(name, pg, int(w), 844 if int(w) < 800 else 900, red == '1', float(frac) if frac != '-' else None)
+    shot(name, pg, int(w), 844 if int(w) < 800 else 900, red == '1', float(frac.lstrip('c')) if frac != '-' else None, sel='.creds-scroll' if frac.startswith('c') else '.rec-scroll')
 chrome.terminate()
