@@ -33,7 +33,7 @@ Concept: ASAP's value is pairing the right person with the right property. The s
   - WBENC "Women Owned" logo (`wbenc-women-owned.png`): used per Bradley; black artwork on a white plate. Label "Certified Woman-Owned Business".
   - RealPage logo (dark ink, white plate), label "Credentialed Vendor".
   - ASA: white `asa-logo.svg` on a dark plate (footer, showcase); full-colour `assoc-asa-logo.png` lockup on light surfaces (hero trust row, association row).
-  - Member associations row (official logos as used on asapdo.com): TAA, AAGD, AATC, Houston Apartment Association, ASA, plus "National Apartment Association" as text (no file exists). Shown in the credentials showcase and in the footer of every page; it also replaced the old text chips under the Home proof band.
+  - Member associations (UPDATE 5): one compact, centred grid of seven even white tiles: TAA, AAGD, AATC, Houston Apartment Association, Fort Worth Apartment Association (`fwaa-logo.png`, unaltered, in colour), National Apartment Association (official colour member logo `naa-NAA-Logo-MEMBER-LoRes.png`, on a light plate, never under 100px wide) and ASA. Desktop: one row of seven (84px tiles). Up to 900px: two even rows on a 4-column grid, with the NAA tile spanning two cells so it stays at least 100px wide. Shown under the credentials showcase and in the footer of every page; it replaced the old left-aligned block with the text-only NAA.
   - SAM.gov and ® trademark stay as this build's clean badges (no official mark exists).
 - **Seal/logo usage must be confirmed with ASAP, and with each organization's brand rules (BBB, WBENC, RealPage, ASA, TAA, AAGD, AATC, HAA), before launch.** Women Owned (WBENC) logo used per Bradley; the certifier is to be verified before launch. Every mark carries an HTML comment (`<!-- badge:... -->`, `<!-- cred:... -->`, `<!-- assoc: ... -->`) saying where it came from.
 - **Credentials showcase** (Home, after the proof band): navy/ink section "The credentials behind the name", The Match's take on the shared brief. A brass seam draws down from a "Since 2010 · Apartments only" medallion; each credential arrives as a pair, the official mark sliding in from the left and its meaning from the right, and they lock on the seam with a brass check while the legend lights in step (BBB A+, Woman-owned, RealPage, ASA). Desktop: pinned, a pure function of scroll, so it runs backward. Phone: not pinned; each pair locks as it rises through the viewport (still scroll-bound and reversible). Reduced motion or no JS: the finished, locked state. Footnote names SAM.gov (links to Government) and the ® line; the member-associations row sits under it. Code: `assets/js/creds.js`, `credentials()` in `_source/build.py`. Not copied from any other build.
@@ -64,3 +64,14 @@ Opened `https://raw.githack.com/TeslaWarpDrive/ASAPDO-Redesign/40a8b8eb22d82a9e1
 Film pass: site commit `5e53178` opened on raw.githack in the built-in browser at 1440. The film is live and both clips load (648x720) and scrub forward to 3.9 s and 5.3 s at the midpoint. They scrub back to 0.8 s and 1.1 s when scrolled back, with no console errors. Badges pass: `c05b40e` verified the same way (all marks and association logos load, H1 single-language).
 
 ElevenLabs scenes for the film (approved by Bradley, at most 3): **not generated.** The brief requires an `account_get_usage` credit check before each generation. That call failed twice with "This connector requires additional permissions. The user needs to reconnect it from connector settings." No usage check was possible, so no generation was started, nothing was downloaded and nothing in the ElevenLabs account was changed. The film keeps the shared footage from `r2-assets/footage/`, as the brief's fallback says.
+
+UPDATE 5 (association grid): page heights before and after, measured in the built-in browser.
+- Home 1440: 19754 to 19727 px.
+- Home 390: 21494 to 21383 px.
+- Employers 1440: 5050 to 5041 px.
+- Employers 390: 8604 to 8551 px.
+- About 1440: 4854 to 4845 px.
+- About 390: 8107 to 8054 px.
+- The block itself: 142 to 128 px at 1440, and 224 to 167 px at 390.
+- Home includes the pinned film, signature and credential tracks.
+- QA: `_qa/52-assoc-grid-390.jpg`, `53-assoc-grid-footer-1440`, `54-assoc-grid-creds-1440`.

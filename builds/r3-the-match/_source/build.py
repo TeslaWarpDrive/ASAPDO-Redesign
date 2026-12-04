@@ -47,23 +47,24 @@ def asa_img(pre, w=170):
 def wob_img(pre, w=150):
     return f'<img src="{pre}assets/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="{w}" height="{round(w*450/1013)}" loading="lazy">'
 
-ASSOC = [  # exact files ASAP already shows on asapdo.com; shown at or below native size
+ASSOC = [  # exact files as supplied (asapdo.com, naahq.org member-logo page, livefw.org); never altered
  ('assoc-TAA-logo.png','Texas Apartment Association',142,56),
  ('assoc-aagd-logo.png','Apartment Association of Greater Dallas',123,60),
  ('assoc-aatc-logo.png','Apartment Association of Tarrant County',162,60),
  ('assoc-houston-apartment-association-logo.png','Houston Apartment Association',107,60),
+ ('fwaa-logo.png','Fort Worth Apartment Association',500,200),
+ ('naa-NAA-Logo-MEMBER-LoRes.png','National Apartment Association member',257,131),
  ('assoc-asa-logo.png','American Staffing Association',464,348),
 ]
 def assoc_row(pre, cls=''):
-    """Member associations: official logos on a light surface, NAA as text (no file exists)."""
+    """Member associations: one compact, centred grid of seven even white tiles (light plates, as NAA requires)."""
     lis = ''
     for f,name,w,h in ASSOC:
-        H = 72 if 'asa' in f else 48; W = round(w*H/h)
-        lis += f'<li><img class="{'is-asa' if 'asa' in f else ''}" src="{pre}assets/marks/{f}" alt="{name}" width="{W}" height="{H}" loading="lazy"></li>'
-    lis += '<li class="assoc-text">National Apartment Association</li>'
-    return (f'<!-- assoc: official association logos, unmodified, as used on asapdo.com; confirm usage before launch -->'
+        key = f.split('-')[0] if not f.startswith('assoc-') else f.split('-')[1].lower()
+        lis += f'<li class="assoc-tile assoc-tile--{key}"><img src="{pre}assets/marks/{f}" alt="{name}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>'
+    return (f'<!-- assoc: official association logos, unmodified (NAA in colour, on a light plate, at least 100px wide); confirm usage with ASAP and each association before launch -->'
             f'<div class="assoc-panel {cls}"><p class="assoc-h">{t("Member associations","Asociaciones de las que somos miembro")}</p>'
-            f'<ul class="assoc-logos" aria-label="{"Member associations"}" data-es-aria-label="Asociaciones de las que somos miembro">{lis}</ul></div>')
+            f'<ul class="assoc-logos" aria-label="Member associations" data-es-aria-label="Asociaciones de las que somos miembro">{lis}</ul></div>')
 
 def badges(pre, dark=False):
     """Trust row. Official marks used exactly as supplied (BBB Dynamic Seal, RealPage logo, ASA logo on a dark plate);
