@@ -400,3 +400,15 @@ a.med:focus-visible{outline:3px solid var(--brass-light);outline-offset:4px}
   .creds.is-live .creds-legend{order:2}
 }
 .med--dark img.mark-asa{width:88%;height:auto}
+.mark-wob{height:32px;width:auto}
+.med img.mark-wob-med{width:66%;height:auto}
+/* member associations row */
+.creds-assoc{padding-bottom:clamp(48px,7vw,96px)}
+.assoc{border-top:1px solid rgba(217,185,120,.35);padding-top:28px}
+.assoc h3{font-family:var(--font-body,inherit);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-light);margin:0 0 16px;font-weight:600}
+.assoc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.assoc li.plate-light{display:flex;align-items:center;justify-content:center;height:68px;padding:8px 14px;box-sizing:border-box}
+.assoc li.plate-light img{max-height:100%;width:auto;height:auto;max-width:170px}
+.assoc .assoc-txt{color:var(--paper,#fff);font-weight:600;padding:0 6px;border-left:2px solid var(--brass-light);font-size:16px}
+.assoc--foot{margin-bottom:36px;padding-bottom:4px}
+@media (max-width:620px){.assoc li.plate-light{height:58px;padding:6px 10px}.assoc li.plate-light img{max-width:130px}}

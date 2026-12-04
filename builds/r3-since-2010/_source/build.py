@@ -83,6 +83,9 @@ def bbb_img(P, name, w, h, cls="mark-bbb"):
 def realpage_img(P, h=24):
     return f'<img class="mark-rp" src="{P}assets/marks/realpage-logo.svg" width="{round(h*1347.58/295.81)}" height="{h}" alt="RealPage" loading="lazy">'
 
+def wbenc_img(P, h=32, cls="mark-wob"):
+    return f'<img class="{cls}" src="{P}assets/marks/wbenc-women-owned.png" width="{round(h*1013/450)}" height="{h}" alt="WBENC Women Owned" loading="lazy">'
+
 def asa_img(P, h=26):
     return f'<img class="mark-asa" src="{P}assets/marks/asa-logo.svg" width="{round(h*332.91/80.86)}" height="{h}" alt="American Staffing Association" loading="lazy">'
 
@@ -92,8 +95,8 @@ def trust_row(P, cls=""):
     items = [
         ("<!-- Official BBB Dynamic Seal for ASAP (ID 90251690), linked to the BBB profile. Confirm seal use with ASAP's BBB account before launch. -->",
          f'<span class="mk">{bbb}</span><span><span class="sub">{t("Accredited since 8/11/2014, rated A+", "Acreditada desde el 8/11/2014, calificación A+")}</span></span>', BBB),
-        ("<!-- No official mark available; certifying body pending from ASAP. Clean badge in this build's style. -->",
-         f'{seal("W", 20)}<span><b>{t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer")}</b><span class="sub">{t("For over 10 years", "Por más de 10 años")}</span></span>', None),
+        ("<!-- Official WBENC 'Women Owned' logo (from wbenc.org), black on a light plate, used per Bradley. Certifier to be verified before launch. -->",
+         f'<span class="mk plate-light">{wbenc_img(P, 32)}</span><span><b>{t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer")}</b><span class="sub">{t("For over 10 years", "Por más de 10 años")}</span></span>', None),
         ("<!-- SAM.gov has no seal; clean badge in this build's style. -->",
          f'{seal("SAM", 15)}<span><b>{t("SAM.gov Registered", "Registrada en SAM.gov")}</b><span class="sub">{t("Government contracts", "Contratos de gobierno")}</span></span>', P + "government-contracts/index.html"),
         ("<!-- Official RealPage logo (from realpage.com), dark ink on a light plate. -->",
@@ -114,12 +117,28 @@ def trust_row(P, cls=""):
     return (f'<section class="trust {cls}" aria-labelledby="trust-{cls or "x"}"><div class="wrap">'
             f'<h2 class="vh" id="trust-{cls or "x"}">{label}</h2><ul>{"".join(lis)}</ul></div></section>')
 
+ASSOC = [("assoc-TAA-logo.png", 142, 56, "Texas Apartment Association"),
+         ("assoc-aagd-logo.png", 123, 60, "Apartment Association of Greater Dallas"),
+         ("assoc-aatc-logo.png", 162, 60, "Apartment Association of Tarrant County"),
+         ("assoc-houston-apartment-association-logo.png", 107, 60, "Houston Apartment Association"),
+         ("assoc-asa-logo.png", 464, 348, "American Staffing Association")]
+
+def assoc_row(P, cls=""):
+    """Member associations: the exact logo files ASAP shows on asapdo.com, at or below native size, on white plates."""
+    lis = []
+    for f, w, h, alt in ASSOC:
+        hh = 44 if h < 100 else 60
+        lis.append(f'<li class="plate-light"><img src="{P}assets/marks/{f}" width="{round(w*hh/h)}" height="{hh}" alt="{alt}" loading="lazy"></li>')
+    lis.append('<li class="assoc-txt">National Apartment Association</li>')
+    return (f'<!-- Member associations: official logo files as used on asapdo.com, unaltered. NAA has no file, so it is text. Confirm usage with ASAP before launch. -->'
+            f'<div class="assoc {cls}"><h3>{t("Member associations", "Asociaciones de las que somos miembros")}</h3><ul>{"".join(lis)}</ul></div>')
+
 def credentials(P):
     """Homepage showcase: five credentials spin in and lock into one aubergine-and-brass seal."""
     meds = [
         ("bbb", f'<a class="med med--light" href="{BBB}" rel="noopener" target="_blank">{bbb_img(P, "blue-seal-153-100-bbb-90251690.png", 153, 100, "mark-bbb-med")}</a>',
          t("BBB Accredited Business, rated A+", "Negocio acreditado por el BBB, calificación A+"), t("Accredited since 8/11/2014", "Acreditada desde el 8/11/2014")),
-        ("wob", f'<div class="med med--brass"><span class="med-ring"></span><span class="med-txt">{t("Certified<br>Woman-Owned<br>Business", "Empresa<br>propiedad de<br>una mujer")}</span></div>',
+        ("wob", f'<div class="med med--light">{wbenc_img(P, 40, "mark-wob mark-wob-med")}<span class="med-cap">{t("Woman-Owned", "Propiedad de una mujer")}</span></div>',
          t("Certified Woman-Owned Business", "Empresa certificada propiedad de una mujer"), t("For over 10 years", "Por más de 10 años")),
         ("rp", f'<div class="med med--light">{realpage_img(P, 22)}<span class="med-cap">{t("Credentialed Vendor", "Proveedor acreditado")}</span></div>',
          t("RealPage Credentialed Vendor", "Proveedor acreditado de RealPage"), t("Credentialed through RealPage’s vendor program", "Acreditada en el programa de proveedores de RealPage")),
@@ -147,7 +166,8 @@ def credentials(P):
 <div class="seal-core"><span class="core-a">{t("Since", "Desde")}</span><span class="core-y">2010</span><span class="core-b">{t("Apartments only", "Solo apartamentos")}</span></div>
 {medhtml}
 </div></div>
-</div></div></div></section>'''
+</div></div></div>
+<div class="wrap creds-assoc">{assoc_row(P)}</div></section>'''
 
 def header(P, cur):
     links = "".join(
@@ -167,7 +187,7 @@ def footer(P):
     nav = "".join(f'<li><a href="{P}{slug}/index.html">{t(en, es)}</a></li>' for slug, en, es in NAV)
     return f'''<footer class="site-footer">
 {trust_row(P, "foot")}
-<div class="wrap">
+<div class="wrap">{assoc_row(P, "assoc--foot")}
 <div class="f-grid">
 <div><span class="plate"><img src="{P}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel" loading="lazy"></span>
 <p style="margin-top:18px">{t("Staffing for apartment communities. Monday to Friday, 8:00 AM to 5:00 PM.", "Personal para comunidades de apartamentos. Lunes a viernes, 8:00 AM a 5:00 PM.")}</p></div>
