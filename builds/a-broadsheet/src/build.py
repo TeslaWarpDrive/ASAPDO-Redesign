@@ -123,7 +123,6 @@ def page(path, title, desc, body, edition_switch=True):
 </head>
 <body>
 <a class="skip" href="#main">Skip to the news</a>
-<div class="concept" role="note">Design concept A, “The Broadsheet.” Not the live ASAP Personnel website. Forms here send nothing.</div>
 <header class="masthead">
   <div class="wrap">
     <div class="mast-top">
