@@ -334,7 +334,7 @@ pages['index.html'] = (P = '') => page(P, 'home', 'ASAP Personnel | Apartment st
       ${doors(P)}
     </div>
     <figure class="hero__photo" style="margin:0">
-      <img src="${P}assets/img/community-square.svg" width="940" height="940" alt="Illustration of a three-story garden-style apartment community on a clear morning, with a pool and live oaks" data-es-alt="Ilustración de una comunidad de apartamentos de tres pisos en una mañana despejada, con piscina y robles" fetchpriority="high">
+      <img src="${P}assets/img/pool-community.jpg" width="956" height="537" alt="A three-story garden-style apartment community in North Texas on a clear morning, with a resort-style pool and live oaks" data-es-alt="Una comunidad de apartamentos de tres pisos en el norte de Texas en una mañana despejada, con piscina y robles" fetchpriority="high">
       <figcaption class="hero__tag"><span class="hero__badge"><b${es('Equipo completo')}>Fully staffed</b><br><span${es('Gerencia, oficina, mantenimiento, áreas verdes')}>Management, office, maintenance, grounds</span></span></figcaption>
     </figure>
   </div>
@@ -415,7 +415,7 @@ ${jobs(P)}
   ${reviews(5)}
 </div></section>
 <section class="section section--mist"><div class="wrap split">
-  <div class="photo photo--43"><img src="${P}assets/img/community-tall.svg" alt="Illustration of an apartment community building with balconies and a pool" data-es-alt="Ilustración de un edificio de apartamentos con balcones y piscina" loading="lazy"></div>
+  <div class="photo photo--43"><img src="${P}assets/img/hvac-tech.jpg" width="956" height="537" alt="A maintenance technician checking an air-conditioning unit beside an apartment building" data-es-alt="Un técnico de mantenimiento revisando una unidad de aire acondicionado junto a un edificio de apartamentos" loading="lazy"></div>
   <div class="stack">
     <h2${es('Llévenos en su teléfono')}>Take ASAP on your phone</h2>
     <p${es('Con la app de ASAP Personnel puede ver empleos y mantenerse en contacto con su reclutador.')}>The ASAP Personnel app keeps jobs and your recruiter in your pocket.</p>
@@ -467,7 +467,7 @@ ${founder(P, true)}
 ${proof()}
 <section class="section"><div class="wrap split">
   <div class="stack"><h2${es('Hacia dónde vamos')}>Where we're headed</h2><p${es('Después de Dallas-Fort Worth y Houston, ASAP se está expandiendo por el resto de Texas y hacia Georgia.')}>Beyond DFW and Houston, ASAP is expanding across the rest of Texas and into Georgia.</p>${doors(P)}</div>
-  <div class="photo photo--43"><img src="${P}assets/img/community-wide.svg" alt="Illustration of a Texas apartment community with two buildings, live oaks and a pool" data-es-alt="Ilustración de una comunidad de apartamentos en Texas con dos edificios, robles y una piscina" loading="lazy"></div>
+  <div class="photo photo--43"><img src="${P}assets/img/aerial.jpg" width="803" height="450" alt="Aerial view of a Texas apartment community with a pool, covered parking and mature trees" data-es-alt="Vista aérea de una comunidad de apartamentos en Texas con piscina, estacionamiento techado y árboles" loading="lazy"></div>
 </div></section>`);
 
 pages['locations/index.html'] = (P = '../') => page(P, 'locations', 'ASAP Personnel locations', 'ASAP Personnel branches in Addison (Dallas), Arlington (Mid-Cities), Houston and Atlanta.', `
@@ -477,7 +477,7 @@ ${phead(P, ['Locations', 'Oficinas'], 'Call the branch nearest your property.', 
 </div></section>
 <section class="section section--mist"><div class="wrap split">
   <div class="stack"><h2${es('Zonas que cubrimos')}>Areas we serve</h2><ul style="font-size:19px;padding-left:1.1em"><li>Dallas</li><li>Fort Worth / Mid-Cities</li><li>Houston</li><li>The Woodlands</li><li>Atlanta, GA</li></ul>${doors(P)}</div>
-  <div class="photo photo--43"><img src="${P}assets/img/community-wide.svg" alt="Illustration of a Texas apartment community" data-es-alt="Ilustración de una comunidad de apartamentos en Texas" loading="lazy"></div>
+  <div class="photo photo--43"><img src="${P}assets/img/groundskeeper.jpg" width="803" height="450" alt="A groundskeeper trimming hedges along a walkway at an apartment community" data-es-alt="Un jardinero recortando setos junto a un sendero en una comunidad de apartamentos" loading="lazy"></div>
 </div></section>`);
 
 pages['current-employees/index.html'] = (P = '../') => page(P, 'current-employees', 'Current employees | ASAP Personnel', 'Time sheet, employee login, paystubs, the ASAP app and refer a friend.', `
@@ -498,14 +498,14 @@ ${phead(P, ['Current employees', 'Empleados actuales'], 'On assignment? Everythi
 </div></section>`);
 
 const POSTS = [
-  ['spring-leasing-season', 'Why Spring Leasing Season Is the Busiest Time…', 'Por qué la temporada de arrendamiento de primavera es la más ocupada…', 'community-wide.svg'],
-  ['housing-market-apartment-careers-2026', 'Housing Market Impact on Apartment Careers 2026', 'El impacto del mercado de vivienda en las carreras de apartamentos 2026', 'community-square.svg'],
+  ['spring-leasing-season', 'Why Spring Leasing Season Is the Busiest Time…', 'Por qué la temporada de arrendamiento de primavera es la más ocupada…', 'leasing-office.jpg'],
+  ['housing-market-apartment-careers-2026', 'Housing Market Impact on Apartment Careers 2026', 'El impacto del mercado de vivienda en las carreras de apartamentos 2026', 'aerial.jpg'],
   ['top-apartment-team-skills-2026', 'Top Apartment Team Skills in 2026', 'Las principales habilidades de un equipo de apartamentos en 2026', 'seat-study.png'],
-  ['starting-a-new-career', 'Starting a New Career in the Apartment Industry', 'Comenzar una nueva carrera en la industria de apartamentos', 'community-tall.svg'],
-  ['seasonal-maintenance-fall-winter', 'Seasonal Maintenance: Preparing for Fall and Winter', 'Mantenimiento de temporada: preparación para otoño e invierno', 'community-wide.svg'],
-  ['fall-into-opportunity', 'Fall Into Opportunity', 'Otoño de oportunidades', 'community-square.svg'],
-  ['fall-readiness', 'Fall Readiness', 'Listos para el otoño', 'community-tall.svg'],
-  ['closing-out-summer', 'Closing Out Summer', 'Cerrando el verano', 'community-wide.svg'],
+  ['starting-a-new-career', 'Starting a New Career in the Apartment Industry', 'Comenzar una nueva carrera en la industria de apartamentos', 'make-ready.jpg'],
+  ['seasonal-maintenance-fall-winter', 'Seasonal Maintenance: Preparing for Fall and Winter', 'Mantenimiento de temporada: preparación para otoño e invierno', 'hvac-tech.jpg'],
+  ['fall-into-opportunity', 'Fall Into Opportunity', 'Otoño de oportunidades', 'groundskeeper.jpg'],
+  ['fall-readiness', 'Fall Readiness', 'Listos para el otoño', 'make-ready.jpg'],
+  ['closing-out-summer', 'Closing Out Summer', 'Cerrando el verano', 'pool-community.jpg'],
   ['standing-out-this-august', 'Standing Out This August', 'Destacarse este agosto', 'seat-study.png'],
 ];
 pages['blog/index.html'] = (P = '../') => page(P, 'blog', 'Blog | ASAP Personnel', 'Notes on apartment staffing, leasing season and apartment careers.', `
