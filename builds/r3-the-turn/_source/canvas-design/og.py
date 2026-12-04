@@ -19,7 +19,7 @@ logo=logo.resize((lw,lh),Image.LANCZOS)
 plate=Image.new('RGBA',(lw+40,lh+28),(255,255,255,255)); pm=Image.new('L',plate.size,0); ImageDraw.Draw(pm).rounded_rectangle((0,0,plate.width-1,plate.height-1),radius=18,fill=255)
 im.paste(plate,(M,M-6),pm); im.paste(logo,(M+20,M+8),logo)
 # headline
-f1=font(FD,64,720); d.text((M,170),'Staffing for apartment',font=f1,fill=(255,255,255)); d.text((M,236),'communities. Only apartments.',font=f1,fill=(255,255,255))
+f1=font(FD,64,720); d.text((M,170),'Staffing for apartment',font=f1,fill=(255,255,255)); d.text((M,236),'communities, and more.',font=f1,fill=(255,255,255))
 # round 3: contact strip of four B-roll frames, one per role
 idx=[24,62,98,150]; fw=250; gap=(W-2*M-4*fw)//3; fh=round(fw*9/16); y=340
 for i,k in enumerate(idx):

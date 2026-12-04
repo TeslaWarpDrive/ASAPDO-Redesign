@@ -591,8 +591,6 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
   .as-naa, .mem-foot .as-naa { padding: 1px 2px; } .as-naa img { width: 100px; max-width: none; }
   .as-asa, .mem-foot .as-asa { padding: 2px 6px; }
 }
-}
-.creds-story .cred-in { flex-direction: column; align-items: flex-start; gap: 14px; }
 .creds-story .seal, .creds-foot .seal { width: 52px; height: 52px; }
 @media (max-width: 640px) { .creds-foot .seal { width: 44px; height: 44px; } }
 /* pinned showcase clears the floating header, and tightens on short desktop windows */
@@ -606,3 +604,141 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
 @media (min-width: 961px) and (max-height: 680px) { .sc.live .sc-legend .sc-l { display: none; } }
 /* between phone and full desktop, wrap 4 + 3 (centred) rather than 6 + 1 */
 @media (min-width: 641px) and (max-width: 1180px) { .mem-list { max-width: 622px; } .mem-foot .mem-list { max-width: 558px; } }
+
+/* ---------- Registered Federal Contractor mark (round 3, rev 4; BADGES.md UPDATE 7 / 7b).
+   Own seal-style mark, designation line, then quiet reference data (>=15px, AA on night and paper). */
+.cred-txt .cred-ids { font-size: 15px; line-height: 1.4; color: #AEB8DA; }
+.creds-story .cred-txt .cred-ids, .gov-card .cred-ids { color: #4A5478; }
+.fed-cert { white-space: nowrap; }
+.cred-fed .seal { color: #fff; box-shadow: inset 0 0 0 1px rgba(169,181,255,.55); background: radial-gradient(circle at 30% 25%, rgba(169,181,255,.28), rgba(64,84,178,.18) 70%); }
+.cred-fed .seal svg { width: 40px; height: 40px; }
+.creds-story .cred-fed .seal { color: var(--blue); background: #fff; }
+@media (min-width: 1181px) {
+  .creds-band .cred-list, .creds-foot .cred-list { grid-template-columns: 1fr 1fr 1.75fr 1fr 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .creds-band .cred-fed, .creds-foot .cred-fed { grid-column: 1 / -1; order: 9; }
+  .creds-band .cred-fed .cred-in, .creds-foot .cred-fed .cred-in { flex-direction: row !important; align-items: flex-start; gap: 14px; }
+}
+.sc-ids { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: #AEB8DA; }
+.sc-l { display: inline; }
+.sc-li-fed .sc-l { display: block; }
+@media (max-width: 960px) {
+  .sc.live .sc-legend .sc-li-fed .sc-l { display: block; font-size: 15px; }
+  .sc.live .sc-legend .sc-li-fed .sc-ids { display: none; }
+}
+/* government page facts: two columns so the longer list stays the same height */
+.gov-facts-2 { grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 3px; }
+.gov-facts-2 div { flex-direction: column; justify-content: flex-start; gap: 0; padding-top: 6px; font-size: 16px; }
+.gov-facts-2 div.wide { grid-column: 1 / -1; }
+.gov-facts-2 dt { font-size: 15px; } .gov-facts-2 dd { text-align: left; }
+/* footer: links in two columns on phones (keeps the page from growing) */
+@media (max-width: 640px) {
+  .foot-links ul:first-child { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .foot-links a { min-height: 40px; font-size: 16px; }
+}
+
+/* ---------- footer trademark stamp (round 3, rev 4; replaces the plain ® line) */
+.foot-base { align-items: center; padding-top: 14px; }
+.tm-stamp { display: inline-flex; align-items: center; gap: 10px; color: var(--moon) !important; text-decoration: none; border-radius: 10px; }
+.tm-shield { flex: none; color: var(--blue-light); display: grid; place-items: center; }
+.tm-txt { display: flex; flex-direction: column; font-size: 15px; line-height: 1.35; }
+.tm-l1 strong { color: #fff; font-weight: 650; }
+.tm-l2 { color: #AEB8DA; }
+.tm-stamp:hover .tm-l1 strong { text-decoration: underline; text-underline-offset: .18em; }
+/* footer credentials: five items (® lives in the stamp) */
+@media (min-width: 1181px) { .creds-foot .cred-list { grid-template-columns: 1fr 1fr 1.75fr 1fr 1fr; } }
+@media (min-width: 641px) and (max-width: 1180px) { .creds-foot .cred-fed { grid-column: span 2; } }
+/* trust row on phones: the ® item sits on one compact full-width line */
+@media (max-width: 640px) {
+  .creds-band .cred:last-child { grid-column: 1 / -1; }
+  .creds-band .cred:last-child .cred-in { flex-direction: row !important; align-items: center; gap: 12px; }
+  .creds-band .cred:last-child .cred-txt { flex-direction: row; flex-wrap: wrap; column-gap: 8px; }
+}
+.gov-card h3 { margin-bottom: 10px; }
+/* rev 4: tighter credential spacing so the longer federal entry adds no page length */
+.creds-band { padding: 22px 0 26px; }
+.cred-title { margin-bottom: 14px; }
+.foot-creds { margin-top: 28px; padding-top: 20px; }
+.mem-foot { margin-top: 20px; padding-top: 18px; }
+.foot-base { margin-top: 18px; }
+@media (min-width: 961px) {
+  .two-col.gov-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 4.5vw, 72px); }
+  .gov-facts-3 { grid-template-columns: 1.3fr 1fr .8fr; }
+  .gov-wide .gov-card { padding: 20px 28px 16px; }
+  .gov-facts-3 div.w2 { grid-column: span 2; }
+}
+@media (max-width: 960px) { .gov-facts-3 div:first-child, .gov-facts-3 div.w2 { grid-column: 1 / -1; } }
+.tm-reg { white-space: nowrap; }
+
+/* ---------- final marks (round 3, rev 4): gold seal and shield, unaltered <img> artwork */
+.fed-seal { flex: none; display: block; width: 72px; height: 72px; }
+.fed-seal img { display: block; width: 72px; height: 72px; }
+.cred-fed .seal { display: none; }
+@media (min-width: 1181px) {
+  .creds-band .cred-list { grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr; }
+  .creds-foot .cred-list { grid-template-columns: 1fr 1fr 2fr 1fr 1fr auto; }
+  .creds-band .cred.cred-fed .cred-in, .creds-foot .cred.cred-fed .cred-in { flex-direction: row; align-items: flex-start; gap: 14px; }
+}
+.creds-story .fed-seal { margin-bottom: 2px; }
+/* footer shield: in the credentials row on wide screens, beside the logo below that */
+.cred-tm { display: none; }
+.tm-shield-link { display: inline-block; flex: none; line-height: 0; border-radius: 12px; }
+.tm-shield-link img { display: block; width: 102px; height: 120px; }
+.foot-marks { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.foot-marks .logo-plate-lg { margin-bottom: 0; }
+@media (min-width: 1181px) {
+  .creds-foot .cred-tm { display: flex; align-items: flex-start; justify-content: center; padding-left: 18px; }
+  .foot-marks .tm-brand { display: none; }
+}
+@media (max-width: 640px) { .foot-marks .logo-plate-lg img { width: 186px; } .foot-marks { gap: 8px; } }
+/* showcase: the seal sits on the ring without a plate */
+.sc-plate-seal { padding: 0; background: none; box-shadow: none; border-radius: 50%; }
+.sc-plate-seal img { display: block; width: 140px; height: 140px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+.sc-mark.locked .sc-plate-seal, .sc:not(.live) .sc-plate-seal { box-shadow: none; }
+@media (max-width: 960px) { .sc-fed { --ps: .82; } }
+@media (max-width: 640px) { .sc-fed { --ps: .74; } }
+/* government page: the seal at full size beside the headline on wide screens */
+.gov-hero { position: relative; }
+.gov-hero-seal { display: none; }
+@media (min-width: 1181px) {
+  .gov-hero-seal { display: block; position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); line-height: 0; border-radius: 50%; }
+  .gov-hero-seal img { width: 200px; height: 200px; filter: drop-shadow(0 16px 28px rgba(10,18,48,.22)); }
+  .gov-hero .h-page, .gov-hero .lede { max-width: calc(100% - 260px); }
+}
+
+/* ---------- industries we staff (round 3, UPDATE 9): calm, compact, type and line icons only */
+.ind-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: 30px; }
+.ind-head .h-sec { margin: 0; }
+.ind-head .lede { margin: 0; }
+.ind-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ind-in { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: 22px; border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px rgba(10,18,48,.06); }
+.ind-ico { color: var(--blue); width: 40px; height: 40px; }
+.ind-ico svg { width: 40px; height: 40px; }
+.ind-txt { display: flex; flex-direction: column; gap: 4px; }
+.ind-h { font: 700 21px/1.2 var(--display); letter-spacing: -0.015em; }
+.ind-sub { display: block; font: 600 15px/1.3 var(--sans); color: var(--blue); letter-spacing: 0; margin-top: 2px; }
+.ind-p { font-size: 16px; line-height: 1.45; color: var(--slate); }
+.ind-lead { grid-row: span 2; }
+.ind-lead .ind-in { background: var(--night); color: #fff; box-shadow: none; }
+.ind-lead .ind-ico, .ind-lead .ind-sub { color: var(--blue-light); }
+.ind-lead .ind-h { font-size: 30px; }
+.ind-lead .ind-p { color: var(--moon); font-size: 17px; }
+.ind-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--blue-light); }
+.ind-go svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+a.ind-in:hover .ind-go svg { transform: translateX(4px); }
+.ind-grid-page .ind-in { padding: 26px; }
+.ind-gov { margin: 26px 0 0; font-size: 17px; color: var(--slate); }
+@media (max-width: 960px) {
+  .ind-head { grid-template-columns: 1fr; gap: 12px; }
+  .ind-grid { grid-template-columns: 1fr 1fr; }
+  .ind-lead { grid-row: auto; grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ind-grid { gap: 8px; }
+  .ind-in { padding: 14px; gap: 8px; }
+  .ind-ico, .ind-ico svg { width: 30px; height: 30px; }
+  .ind-h { font-size: 17px; }
+  .ind-p { font-size: 15px; }
+  .ind-lead .ind-h { font-size: 24px; }
+}

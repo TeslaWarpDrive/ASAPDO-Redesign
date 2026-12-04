@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 const base = 'http://127.0.0.1:8755/';
-const pages = (process.env.PAGES || 'index.html,job-seekers/index.html,employers/index.html,about/index.html,locations/index.html,current-employees/index.html,blog/index.html,blog/starting-a-new-career/index.html,contact/index.html,privacy/index.html,government-contracts/index.html').split(',');
+const pages = (process.env.PAGES || 'index.html,job-seekers/index.html,employers/index.html,about/index.html,locations/index.html,current-employees/index.html,blog/index.html,blog/starting-a-new-career/index.html,contact/index.html,privacy/index.html,government-contracts/index.html,industries/index.html').split(',');
 const out = process.env.OUT || '../_qa';
 fs.mkdirSync(out, { recursive: true });
 const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });

@@ -20,7 +20,7 @@ export function bento() {
       <article class="tile tile-wide tile-ink">
         <p class="tile-big">2010</p>
         <h3>${t('Apartment staffing since 2010', 'Personal para apartamentos desde 2010')}</h3>
-        <p>${t('We have only ever staffed apartment and multifamily communities. It is the whole business.', 'Solo hemos cubierto personal para comunidades de apartamentos y multifamiliares. Es todo nuestro negocio.')}</p>
+        <p>${t('Apartment and multifamily communities are our lead specialty, and have been since 2010.', 'Las comunidades de apartamentos y multifamiliares son nuestra especialidad principal desde 2010.')}</p>
       </article>
       <article class="tile">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 8-5.6 14.2-13 17-7.4-2.8-13-9-13-17V9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 20l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -155,7 +155,7 @@ export function founderTeaser(root) {
   <div class="wrap ft-grid">
     <figure class="ft-photo"><img src="${root}assets/team/evelyn-touchette.jpg" width="341" height="376" alt="Evelyn Touchette, CEO and President of ASAP Personnel" loading="lazy"></figure>
     <div class="ft-text">
-      <h2 id="ft-h" class="h-sec">${t('Founded in 2010 by a recruiter who chose one industry.', 'Fundada en 2010 por una reclutadora que eligió una sola industria.')}</h2>
+      <h2 id="ft-h" class="h-sec">${t('Founded in 2010 by a recruiter who knows apartments.', 'Fundada en 2010 por una reclutadora que conoce los apartamentos.')}</h2>
       <blockquote class="ft-quote" lang="en"><p>“Specializing in the Apartment Industry, helping managers find great quality personnel.”</p></blockquote>
       <p class="ft-name"><strong>Evelyn Touchette</strong> · ${t('CEO and President', 'Directora general y presidenta')}</p>
       <p>${t('Over 30 years of recruiting experience. A woman minority business owner.', 'Más de 30 años de experiencia en reclutamiento. Empresaria, mujer y de una minoría.')}</p>
@@ -297,6 +297,22 @@ export const BLOG = [
 // Woman-owned uses the WBENC "Women Owned" logo (Bradley's decision; certifier to be verified before launch).
 // SAM.gov has no seal, so it keeps the clean line badge.
 // Concept mockup: usage of every mark must be confirmed with ASAP and each organization before launch.
+export const FED_URL = 'https://sam.gov/entity-information';
+// Designation and reference data for the Registered Federal Contractor mark (BADGES.md UPDATE 7 / 7b).
+// Never 'WOSB', 'Small Business' or 'SB'. The WBENC certificate number is a plainly unfilled slot until Evelyn supplies it.
+export const FED_DESIG = ['Certified Woman-Owned Business · SAM.gov UEI&nbsp;JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI&nbsp;JMNYVB2WKJH7'];
+export const FED_IDS = 'CAGE&nbsp;6LMN3 · NAICS&nbsp;561320';
+export const fedCert = () => `<!-- Evelyn's actual WBENC certificate number goes here (replace the dashes). Never invent a number. --><span class="fed-cert">${t('Cert. No.', 'N.º de cert.')} WBENC&nbsp;#——</span>`;
+// Trademark stamp (footer, every page; BADGES.md UPDATE 7c). Own shield design, not on or touching the logo.
+// USPTO: serial 99065897, Reg. No. 8,164,721, registered Mar 10, 2026, Principal Register, service mark (checked on TSDR, Dec 4).
+export const TM_URL = 'https://tsdr.uspto.gov/#caseNumber=99065897&amp;caseType=SERIAL_NO&amp;searchType=statusSearch';
+export const SEAL_SRC = 'assets/marks/federal-contractor-seal-gold.svg';
+export const SHIELD_SRC = 'assets/marks/registered-trademark-shield-gold.svg';
+// Final marks (r2-assets/marks, gold chosen for The Turn's navy). Used unaltered as <img>, never inline or recolored.
+export function tmStamp(root = './', cls = '') {
+  const lbl = ['ASAP Personnel registered trademark, U.S. Reg. No. 8,164,721 (USPTO record, opens in a new tab)', 'Marca registrada de ASAP Personnel, Reg. EE. UU. N.º 8,164,721 (registro de la USPTO, se abre en otra pestaña)'];
+  return `<a class="tm-shield-link ${cls}" href="${TM_URL}" rel="noopener" target="_blank" aria-label="${lbl[0]}"${tattr('aria-label', lbl[0], lbl[1])}><img src="${root}${SHIELD_SRC}" width="102" height="120" alt="ASAP Personnel registered trademark, U.S. Reg. No. 8,164,721" loading="lazy" decoding="async"></a>`;
+}
 export const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/asap-personnel-0875-90251690';
 const G = {
   bbb: `<path d="M20 4.5l3.9 3 4.9-.3 1.6 4.6 4.1 2.7-1.4 4.7 1.4 4.7-4.1 2.7-1.6 4.6-4.9-.3L20 35.5l-3.9-3-4.9.3-1.6-4.6-4.1-2.7 1.4-4.7-1.4-4.7 4.1-2.7 1.6-4.6 4.9.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><text x="20" y="24.6" text-anchor="middle" font-family="Funnel Display, Arial, sans-serif" font-weight="760" font-size="12.5" fill="currentColor" letter-spacing="-.4">A+</text>`,
@@ -309,7 +325,7 @@ const G = {
 export const CREDS = [
   { slot: 'bbb', g: 'bbb', href: BBB_URL, mark: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70, plate: 'light' }, h: ['BBB Accredited Business · A+', 'Empresa acreditada por el BBB · A+'], s: ['Since 2014', 'Desde 2014'], d: ['Accredited by the Better Business Bureau on 8/11/2014 and rated A+. The profile is public.', 'Acreditada por el Better Business Bureau el 11/8/2014, con calificación A+. El perfil es público.'] },
   { slot: 'woman-owned', g: 'wob', mark: { src: 'wbenc-women-owned.png', w: 1013, h: 450, plate: 'light' }, h: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], s: ['Led by Evelyn Touchette', 'Dirigida por Evelyn Touchette'], d: ['ASAP is a certified woman-owned business, founded and led by a woman minority business owner.', 'ASAP es una empresa certificada propiedad de una mujer, fundada y dirigida por una empresaria de una minoría.'] },
-  { slot: 'sam-gov', g: 'sam', h: ['SAM.gov Registered', 'Registrada en SAM.gov'], s: ['Government contracts', 'Contratos de gobierno'], d: ['Registered in the federal System for Award Management, so government buyers can contract with ASAP.', 'Registrada en el sistema federal SAM, para que compradores de gobierno puedan contratar a ASAP.'] },
+  { slot: 'federal', g: 'fed', href: FED_URL, fed: true, h: ['Registered Federal Contractor', 'Contratista federal registrado'], s: FED_DESIG, d: ['Registered in the federal System for Award Management (SAM.gov), so agencies and prime contractors can contract with ASAP.', 'Registrada en el sistema federal de adjudicaciones (SAM.gov), para que agencias y contratistas principales puedan contratar a ASAP.'] },
   { slot: 'realpage', g: 'rp', mark: { src: 'realpage-logo.svg', w: 1348, h: 296, plate: 'light' }, h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through the vendor program many apartment operators already use.', 'Acreditada en el programa de proveedores que muchos operadores de apartamentos ya usan.'] },
   { slot: 'asa', g: 'asa', mark: { src: 'asa-logo.svg', w: 333, h: 81, plate: 'dark' }, h: ['American Staffing Association', 'American Staffing Association'], s: ['Member', 'Miembro'], d: ['A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria del personal.'] },
   { slot: 'trademark', g: 'tm', h: ['ASAP Personnel®', 'ASAP Personnel®'], s: ['Registered trademark', 'Marca registrada'], d: ['The ASAP Personnel name and logo are a registered trademark.', 'El nombre y el logotipo de ASAP Personnel son una marca registrada.'] },
@@ -317,25 +333,27 @@ export const CREDS = [
 function badge(c, { story = false, root = './' } = {}) {
   const tag = c.href ? 'a' : 'div';
   const href = c.href ? ` href="${c.href}" rel="noopener" target="_blank"` : '';
-  const vis = c.mark
+  const vis = c.fed
+    ? `<span class="fed-seal"><img src="${root}${SEAL_SRC}" width="72" height="72" alt="Registered Federal Contractor seal" loading="lazy" decoding="async"></span>`
+    : c.mark
     ? `<span class="mark mark-${c.mark.plate} mark-${c.slot}"><img src="${root}assets/badges/${c.mark.src}" width="${c.mark.w}" height="${c.mark.h}" alt="" loading="lazy" decoding="async"></span>`
     : `<span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${G[c.g]}</svg></span>`;
-  return `<li class="cred">
+  return `<li class="cred${c.fed ? ' cred-fed' : ''}">
       <${tag} class="cred-in"${href}>
         ${vis}
-        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.href ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
+        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS} · ${fedCert()}</span><span class="sr-only"> ${t('(opens SAM.gov in a new tab)', '(abre SAM.gov en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
       </${tag}>
-      ${story ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
+      ${story && !c.fed ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
     </li>`;
 }
 // variant: 'band' (under a hero, on night), 'foot' (compact, footer), 'story' (paper, with a line of story each)
 export function credentials({ variant = 'band', heading = true, extra = '', root = './' } = {}) {
-  const items = CREDS.map(c => badge(c, { story: variant === 'story', root })).join('');
+  const items = CREDS.filter(c => !(variant === 'foot' && c.slot === 'trademark')).map(c => badge(c, { story: variant === 'story', root })).join('');
   const hid = 'cred-h-' + variant;
   const h = variant === 'story'
     ? `<h2 id="${hid}" class="h-sec">${t('What each credential means.', 'Qué significa cada credencial.')}</h2>`
     : `<h2 id="${hid}" class="cred-title">${t('Accredited, certified and registered', 'Acreditada, certificada y registrada')}</h2>`;
-  if (variant === 'foot') return `<div class="creds creds-foot" role="group" aria-label="Credentials"${tattr('aria-label', 'Credentials', 'Credenciales')}><ul class="cred-list">${items}</ul></div>`;
+  if (variant === 'foot') return `<div class="creds creds-foot" role="group" aria-label="Credentials"${tattr('aria-label', 'Credentials', 'Credenciales')}><ul class="cred-list">${items}<li class="cred cred-tm">${tmStamp(root)}</li></ul></div>`;
   return `<section class="creds creds-${variant} ${variant === 'story' ? 'paper sec' : 'night'}" aria-labelledby="${hid}">
   <div class="wrap">
     ${heading ? h : `<h2 id="${hid}" class="sr-only">${t('Credentials', 'Credenciales')}</h2>`}
@@ -347,26 +365,27 @@ export function credentials({ variant = 'band', heading = true, extra = '', root
 }
 
 // ---------- credentials showcase (round 3, rev 2): pinned, scroll-scrubbed. Five marks orbit in and lock
-// into one seal ring around "Since 2010 · Apartments only"; the legend lights in step. Runs backward on
+// into one seal ring around "Since 2010 · Apartment staffing specialists"; the legend lights in step. Runs backward on
 // scroll up. Reduced motion or no JS: the finished seal, no pin.
 const SC = [
   { k: 'bbb', href: BBB_URL, img: ['blue-seal-153-100-bbb-90251690.png', 153, 100, 'ASAP Personnel BBB Business Review: BBB Accredited Business, rating A+'], plate: 'light', n: ['BBB Accredited Business, A+', 'Empresa acreditada por el BBB, A+'], l: ['Accredited since 2014 and rated A+.', 'Acreditada desde 2014, con calificación A+.'] },
   { k: 'rp', img: ['realpage-logo.svg', 1348, 296, 'RealPage'], plate: 'light', cap: ['Credentialed Vendor', 'Proveedor acreditado'], n: ['RealPage Credentialed Vendor', 'Proveedor acreditado de RealPage'], l: ['Vetted through the vendor program many operators already use.', 'Verificada en el programa de proveedores que muchos operadores ya usan.'] },
   { k: 'asa', img: ['asa-logo.svg', 333, 81, 'American Staffing Association'], plate: 'dark', cap: ['Member', 'Miembro'], n: ['American Staffing Association member', 'Miembro de la American Staffing Association'], l: ['Part of the national association for staffing firms.', 'Parte de la asociación nacional de empresas de personal.'] },
   { k: 'wob', img: ['wbenc-women-owned.png', 1013, 450, 'Women Owned (WBENC)'], plate: 'light', cap: ['Certified', 'Certificada'], n: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], l: ['Founded and led by Evelyn Touchette.', 'Fundada y dirigida por Evelyn Touchette.'] },
-  { k: 'sam', g: 'sam', plate: 'glass', t: ['SAM.gov', 'SAM.gov'], cap: ['Registered', 'Registrada'], n: ['SAM.gov Registered', 'Registrada en SAM.gov'], l: ['Ready for government contracts.', 'Lista para contratos de gobierno.'] },
+  { k: 'fed', seal: true, href: FED_URL, plate: 'seal', n: ['Registered Federal Contractor', 'Contratista federal registrado'], l: FED_DESIG, ids: true },
 ];
 export function showcase(root) {
   const A = [-90, -18, 54, 126, 198];
   const marks = SC.map((m, i) => {
     let inner;
-    if (m.img) inner = `<img src="${root}assets/badges/${m.img[0]}" width="${m.img[1]}" height="${m.img[2]}" alt="${m.img[3]}" loading="lazy" decoding="async">${m.cap ? `<span class="sc-cap">${t(m.cap[0], m.cap[1])}</span>` : ''}`;
+    if (m.seal) inner = `<img src="${root}${SEAL_SRC}" width="140" height="140" alt="Registered Federal Contractor seal" loading="lazy" decoding="async">`;
+    else if (m.img) inner = `<img src="${root}assets/badges/${m.img[0]}" width="${m.img[1]}" height="${m.img[2]}" alt="${m.img[3]}" loading="lazy" decoding="async">${m.cap ? `<span class="sc-cap">${t(m.cap[0], m.cap[1])}</span>` : ''}`;
     else inner = `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${G[m.g]}</svg><span class="sc-gl"><strong>${t(m.t[0], m.t[1])}</strong><span class="sc-cap">${t(m.cap[0], m.cap[1])}</span></span>`;
     const tag = m.href ? 'a' : 'span';
-    const href = m.href ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : '';
+    const href = !m.href ? '' : m.k === 'bbb' ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : ` href="${m.href}" rel="noopener" target="_blank" aria-label="Registered Federal Contractor: SAM.gov entity information (opens in a new tab)"${tattr('aria-label', 'Registered Federal Contractor: SAM.gov entity information (opens in a new tab)', 'Contratista federal registrado: información de entidades en SAM.gov (se abre en otra pestaña)')}`;
     return `<li class="sc-mark sc-${m.k}" style="--a:${A[i]}deg"><${tag} class="sc-plate sc-plate-${m.plate}"${href}>${inner}</${tag}></li>`;
   }).join('');
-  const legend = SC.map((m, i) => `<li><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span></span></li>`).join('');
+  const legend = SC.map((m, i) => `<li${m.ids ? ' class="sc-li-fed"' : ''}><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span>${m.ids ? `<span class="sc-ids">${FED_IDS} · ${fedCert()}</span>` : ''}</span></li>`).join('');
   return `<section class="sc night" id="credentials" aria-labelledby="sc-h" data-sc>
   <div class="sc-track" data-sc-track>
     <div class="sc-pin">
@@ -381,7 +400,7 @@ export function showcase(root) {
         </div>
         <div class="sc-stage">
           <svg class="sc-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="sc-ring-bg" cx="100" cy="100" r="78"/><circle class="sc-ring-draw" cx="100" cy="100" r="78" pathLength="1" data-sc-draw/></svg>
-          <p class="sc-core"><span class="sc-year">${t('Since 2010', 'Desde 2010')}</span><span class="sc-only">${t('Apartments only', 'Solo apartamentos')}</span></p>
+          <p class="sc-core"><span class="sc-year">${t('Since 2010', 'Desde 2010')}</span><span class="sc-only">${t('Apartment staffing specialists', 'Especialistas en personal para apartamentos')}</span></p>
           <ul class="sc-marks">${marks}</ul>
         </div>
       </div>
@@ -412,8 +431,50 @@ export function associations(root, { variant = 'sc' } = {}) {
   </div>`;
 }
 
+// ---------- industries (round 3, UPDATE 9): multifamily stays the lead; six more industries ASAP staffs.
+// Plain, factual copy only: no stats, clients, promises or certifications.
+const IG = {
+  multi: '<path d="M6 34V14l9-6 9 6v20M24 34V18h10v16M4 34h32M11 18h2M17 18h2M11 24h2M17 24h2M28 23h2M28 28h2M13 34v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  mfg: '<path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26zM4 34h32M10 29h3M17 29h3M24 29h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  call: '<path d="M8 22v-3a12 12 0 0 1 24 0v3M8 21h4v9H8a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zM32 21h-4v9h4a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2zM30 30c0 3-3 5-8 5h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  admin: '<path d="M10 6h14l6 6v22H10zM24 6v6h6M14 18h12M14 23h12M14 28h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  sales: '<path d="M6 32l9-9 6 6 13-14M26 15h8v8M6 6v26h28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  wh: '<path d="M4 34V15L20 6l16 9v19M4 34h32M10 34V20h20v14M10 25h20M10 30h20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  pay: '<path d="M5 12h30v18H5zM5 17h30M10 25h7M27 25h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+export const INDUSTRIES = [
+  { k: 'multi', lead: true, h: ['Multifamily', 'Multifamiliar'], sub: ['Apartment communities', 'Comunidades de apartamentos'], p: ['Leasing, office, maintenance, make-ready and grounds staff. Our lead specialty since 2010.', 'Personal de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes. Nuestra especialidad principal desde 2010.'], href: 'employers/index.html' },
+  { k: 'mfg', h: ['Manufacturing', 'Manufactura'], p: ['Production, assembly and line roles.', 'Puestos de producción, ensamble y línea.'] },
+  { k: 'call', h: ['Call centers', 'Centros de llamadas'], p: ['Customer service and phone support roles.', 'Puestos de servicio al cliente y atención telefónica.'] },
+  { k: 'admin', h: ['Administrative', 'Administrativo'], p: ['Front desk, data entry and office support roles.', 'Puestos de recepción, captura de datos y apoyo de oficina.'] },
+  { k: 'sales', h: ['Sales', 'Ventas'], p: ['Sales and customer-facing roles.', 'Puestos de ventas y de atención a clientes.'] },
+  { k: 'wh', h: ['Warehouse', 'Almacén'], p: ['Picking, packing, shipping and receiving roles.', 'Puestos de surtido, empaque, envíos y recepción.'] },
+  { k: 'pay', h: ['Payrolling services', 'Servicio de nómina'], p: ['ASAP handles payroll for workers a client has already chosen.', 'ASAP maneja la nómina de trabajadores que el cliente ya eligió.'] },
+];
+function indCard(x, root) {
+  const ico = `<span class="ind-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${IG[x.k]}</svg></span>`;
+  const body = `${ico}<span class="ind-txt"><span class="ind-h">${t(x.h[0], x.h[1])}${x.sub ? ` <span class="ind-sub">${t(x.sub[0], x.sub[1])}</span>` : ''}</span><span class="ind-p">${t(x.p[0], x.p[1])}</span></span>`;
+  return x.href
+    ? `<li class="ind ind-lead"><a class="ind-in" href="${root}${x.href}">${body}<span class="ind-go">${t('Apartment staffing', 'Personal para apartamentos')} ${arrowIcon}</span></a></li>`
+    : `<li class="ind"><div class="ind-in">${body}</div></li>`;
+}
+// Home: compact section after the apartment story. Page: same grid, a little more air.
+export function industries(root, { page = false } = {}) {
+  const items = INDUSTRIES.map(x => indCard(x, root)).join('');
+  if (page) return `<ul class="ind-grid ind-grid-page">${items}</ul>`;
+  return `<section class="mist sec ind-sec" aria-labelledby="ind-h">
+  <div class="wrap">
+    <div class="ind-head">
+      <h2 id="ind-h" class="h-sec">${t('Industries we staff', 'Industrias que atendemos')}</h2>
+      <p class="lede">${t('Apartment communities are where we started and remain our lead specialty. We also staff these industries.', 'Las comunidades de apartamentos son donde empezamos y siguen siendo nuestra especialidad principal. También cubrimos personal en estas industrias.')} <a href="${root}industries/index.html">${t('See all industries', 'Ver todas las industrias')}</a></p>
+    </div>
+    <ul class="ind-grid">${items}</ul>
+  </div>
+</section>`;
+}
+
 // ---------- government contracts (round 3): calm, secondary line of business
-export const GOV_ROLES = [['Call center', 'Centro de llamadas'], ['Manufacturing', 'Manufactura'], ['Engineering', 'Ingeniería'], ['Quality control', 'Control de calidad'], ['Automotive', 'Automotriz']];
+export const GOV_ROLES = [['Manufacturing', 'Manufactura'], ['Call center', 'Centro de llamadas'], ['Administrative', 'Administrativo'], ['Sales', 'Ventas'], ['Warehouse', 'Almacén'], ['Payrolling', 'Servicio de nómina']];
 export function govSection(root) {
   const chips = GOV_ROLES.map(([en, es]) => `<li>${t(en, es)}</li>`).join('');
   return `<section class="mist sec gov-sec" id="government" aria-labelledby="gov-h">
@@ -431,17 +492,17 @@ export function govSection(root) {
       <h3>${t('Roles for government contracts', 'Puestos para contratos de gobierno')}</h3>
       <ul class="gov-roles">${chips}</ul>
       <dl class="gov-facts">
-        <div><dt>${t('Registration', 'Registro')}</dt><dd>SAM.gov</dd></div>
-        <div><dt>${t('Ownership', 'Propiedad')}</dt><dd>${t('Certified woman-owned business', 'Empresa certificada propiedad de una mujer')}</dd></div>
+        <div><dt>SAM.gov</dt><dd><a href="${FED_URL}" rel="noopener" target="_blank">${t('Registered Federal Contractor', 'Contratista federal registrado')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></a></dd></div>
+        <div><dt>${t('Ownership', 'Propiedad')}</dt><dd>${t('Certified Woman-Owned Business', 'Empresa certificada propiedad de mujeres')}</dd></div>
       </dl>
     </div>
   </div>
 </section>`;
 }
 export function govNote(root) {
-  return `<p class="gov-note"><span class="gov-note-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28">${G.sam}</svg></span><span>${t('Also registered on SAM.gov for government contracts: call center, manufacturing, engineering, quality control and automotive roles.', 'También registrada en SAM.gov para contratos de gobierno: puestos de centro de llamadas, manufactura, ingeniería, control de calidad y automotriz.')} <a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></span></p>`;
+  return `<p class="gov-note"><span class="gov-note-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28">${G.sam}</svg></span><span>${t('Also registered on SAM.gov for government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling.', 'También registrada en SAM.gov para contratos de gobierno: manufactura, centro de llamadas, administrativo, ventas, almacén y servicio de nómina.')} <a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></span></p>`;
 }
 // one quiet line beside the employer CTA (hero)
 export function govLine(root, cls = '') {
-  return `<p class="gov-line ${cls}"><a href="${root}government-contracts/index.html"><span class="gov-line-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="24" height="24">${G.sam}</svg></span><span>${t('Also serving government contracts: call center, manufacturing, engineering, quality control, automotive.', 'También atendemos contratos de gobierno: centro de llamadas, manufactura, ingeniería, control de calidad y automotriz.')}</span>${arrowIcon}</a></p>`;
+  return `<p class="gov-line ${cls}"><a href="${root}government-contracts/index.html"><span class="gov-line-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="24" height="24">${G.sam}</svg></span><span>${t('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling.', 'También atendemos contratos de gobierno: manufactura, centro de llamadas, administrativo, ventas, almacén y servicio de nómina.')}</span>${arrowIcon}</a></p>`;
 }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { t, tattr, page, resetI18n, LINKS, PHONE, tel, BRANCHES, ROLES, REVIEWS } from './lib.mjs';
-import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, credentials, showcase, govSection, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
+import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, credentials, showcase, industries, INDUSTRIES, govSection, FED_URL, FED_IDS, fedCert, SEAL_SRC, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
 
 const OUT = path.resolve(import.meta.dirname, '..');
 function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('wrote', rel, (html.length / 1024).toFixed(1) + 'k'); }
@@ -15,7 +15,7 @@ resetI18n();
   <div class="hero-shader" data-shader aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-h" class="h-hero">${t('Staffing for apartment communities. Only apartments.', 'Personal para comunidades de apartamentos. Solo apartamentos.')}</h1>
+      <h1 id="hero-h" class="h-hero">${t('Staffing for apartment communities, and more.', 'Personal para comunidades de apartamentos, y más.')}</h1>
       <p class="hero-sub">${t('Leasing, office, maintenance, make-ready and grounds staff for properties in Dallas, Fort Worth, Houston and The Woodlands. Since 2010.', 'Personal de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes para propiedades en Dallas, Fort Worth, Houston y The Woodlands. Desde 2010.')}</p>
       ${heroButtons(root)}
       ${govLine(root, 'on-night')}
@@ -35,14 +35,15 @@ resetI18n();
 ${credentials({ variant: 'band', root })}
 ${bento()}
 ${film(root)}
-${statement('Apartments are all we do. So the people we send already know the work, the residents and the pace of a busy property.', 'Los apartamentos son todo lo que hacemos. Por eso la gente que enviamos ya conoce el trabajo, a los residentes y el ritmo de una propiedad con mucho movimiento.')}
+${statement('Apartments are our specialty. So the people we send already know the work, the residents and the pace of a busy property.', 'Los apartamentos son nuestra especialidad. Por eso la gente que enviamos ya conoce el trabajo, a los residentes y el ritmo de una propiedad con mucho movimiento.')}
+${industries(root)}
 ${showcase(root)}
 ${twoDoors(root)}
 ${jobs(root)}
 ${founderTeaser(root)}
 ${reviews(3)}
 ${branches(root)}`;
-  write('index.html', page({ root, title: 'ASAP Personnel | Staffing for apartment communities', desc: 'ASAP Personnel staffs apartment communities only: leasing, office, maintenance, make-ready and grounds staff in Dallas, Fort Worth, Houston and The Woodlands since 2010.', body, active: 'home', bodyClass: 'home' }));
+  write('index.html', page({ root, title: 'ASAP Personnel | Staffing for apartment communities and more', desc: 'ASAP Personnel: staffing for apartment communities, manufacturing, call centers, admin, sales, warehouse and payrolling in Dallas, Fort Worth, Houston and Atlanta.', body, active: 'home', bodyClass: 'home' }));
 }
 
 // ================= JOB SEEKERS
@@ -100,7 +101,7 @@ resetI18n();
 <section class="page-hero night emp-hero" aria-labelledby="em-h">
   <div class="wrap emp-grid">
     <div>
-      <h1 id="em-h" class="h-page" style="view-transition-name: page-title">${t('Staff for your apartment community, from people who only do apartments.', 'Personal para tu comunidad de apartamentos, de gente que solo trabaja con apartamentos.')}</h1>
+      <h1 id="em-h" class="h-page" style="view-transition-name: page-title">${t('Staff for your apartment community, from apartment staffing specialists.', 'Personal para tu comunidad de apartamentos, de especialistas en personal para apartamentos.')}</h1>
       <p class="lede">${t('Tell us the role, the start date and the property. We send interviewed, insured people on our payroll.', 'Dinos el puesto, la fecha de inicio y la propiedad. Enviamos personal entrevistado, asegurado y en nuestra nómina.')}</p>
       <div class="hero-ctas">
         <a class="btn btn-light btn-lg magnetic" href="#request">${t('Request staff', 'Solicitar personal')}</a>
@@ -152,7 +153,7 @@ ${govSection(root)}
   </div>
 </section>
 ${branches(root)}`;
-  write('employers/index.html', page({ root, title: 'Request staff | ASAP Personnel', desc: 'Request leasing, office, maintenance, make-ready and grounds staff for your apartment community.', body, active: 'employers', bodyClass: 'employers' }));
+  write('employers/index.html', page({ root, title: 'Request staff | ASAP Personnel', desc: 'Request leasing, office, maintenance, make-ready and grounds staff for your apartment community, or staff for manufacturing, call centers, admin, sales and warehouse, and payrolling.', body, active: 'employers', bodyClass: 'employers' }));
 }
 
 // ================= ABOUT
@@ -180,8 +181,8 @@ resetI18n();
   const body = `
 <section class="page-hero paper" aria-labelledby="ab-h">
   <div class="wrap">
-    <h1 id="ab-h" class="h-page">${t('One industry since 2010.', 'Una sola industria desde 2010.')}</h1>
-    <p class="lede">${t('ASAP Personnel staffs apartment and multifamily communities, and nothing else. We are growing beyond DFW and Houston, across the rest of Texas and into Georgia.', 'ASAP Personnel cubre personal para comunidades de apartamentos y multifamiliares, y nada más. Estamos creciendo más allá de DFW y Houston, por el resto de Texas y hacia Georgia.')}</p>
+    <h1 id="ab-h" class="h-page">${t('Apartment staffing specialists since 2010.', 'Especialistas en personal para apartamentos desde 2010.')}</h1>
+    <p class="lede">${t('Apartment and multifamily communities are our lead specialty. We also staff manufacturing, call center, administrative, sales and warehouse roles, and provide payrolling. We are growing beyond DFW and Houston, across the rest of Texas and into Georgia.', 'Las comunidades de apartamentos y multifamiliares son nuestra especialidad principal. También cubrimos puestos de manufactura, centros de llamadas, administración, ventas y almacén, y ofrecemos servicio de nómina. Estamos creciendo más allá de DFW y Houston, por el resto de Texas y hacia Georgia.')} <a href="${root}industries/index.html">${t('Industries we staff', 'Industrias que atendemos')}</a></p>
   </div>
 </section>
 <section class="night founder" aria-labelledby="fo-h" data-founder>
@@ -191,7 +192,7 @@ resetI18n();
     </div>
     <div class="founder-panels">
       <div class="fp"><h2 id="fo-h" class="h-sec">Evelyn Touchette</h2><p class="fp-role">${t('CEO and President', 'Directora general y presidenta')}</p><p class="fp-big">${t('Over 30 years of recruiting experience.', 'Más de 30 años de experiencia en reclutamiento.')}</p></div>
-      <div class="fp"><p class="fp-big">${t('In 2010 she founded ASAP Personnel to do one thing well: staff apartment communities.', 'En 2010 fundó ASAP Personnel para hacer una cosa bien: cubrir el personal de comunidades de apartamentos.')}</p></div>
+      <div class="fp"><p class="fp-big">${t('In 2010 she founded ASAP Personnel with apartment communities at its heart.', 'En 2010 fundó ASAP Personnel con las comunidades de apartamentos como su centro.')}</p></div>
       <div class="fp"><blockquote lang="en"><p class="fp-big">“Specializing in the Apartment Industry, helping managers find great quality personnel.”</p></blockquote><p class="fp-src">${t('Evelyn Touchette, on LinkedIn', 'Evelyn Touchette, en LinkedIn')}</p></div>
       <div class="fp"><p class="fp-big">${t('A woman minority business owner, building a company that now serves Dallas, Fort Worth, Houston, The Woodlands and Atlanta.', 'Empresaria, mujer y de una minoría, construyendo una empresa que hoy atiende Dallas, Fort Worth, Houston, The Woodlands y Atlanta.')}</p><p>${t('Thank you to every property team and every worker who has trusted ASAP since day one.', 'Gracias a cada equipo de propiedad y a cada trabajador que ha confiado en ASAP desde el primer día.')}</p></div>
     </div>
@@ -206,7 +207,7 @@ ${credentials({ variant: 'story', extra: govNote(root), root })}
 </section>
 ${bento()}
 ${branches(root)}`;
-  write('about/index.html', page({ root, title: 'About and team | ASAP Personnel', desc: 'ASAP Personnel was founded in 2010 by Evelyn Touchette to staff apartment communities. Meet the team.', body, active: 'about', bodyClass: 'about' }));
+  write('about/index.html', page({ root, title: 'About and team | ASAP Personnel', desc: 'ASAP Personnel was founded in 2010 by Evelyn Touchette. Apartment staffing specialists who also staff manufacturing, call centers, admin, sales and warehouse, and provide payrolling. Meet the team.', body, active: 'about', bodyClass: 'about' }));
 }
 
 
@@ -215,15 +216,17 @@ resetI18n();
 {
   const root = '../';
   const roleCards = [
-    [['Call center', 'Centro de llamadas'], ['Customer service and inbound or outbound phone teams.', 'Servicio al cliente y equipos telefónicos de llamadas entrantes o salientes.']],
     [['Manufacturing', 'Manufactura'], ['Production, assembly and line roles.', 'Puestos de producción, ensamble y línea.']],
-    [['Engineering', 'Ingeniería'], ['Engineering and technical support roles.', 'Puestos de ingeniería y soporte técnico.']],
-    [['Quality control', 'Control de calidad'], ['Inspection and quality assurance roles.', 'Puestos de inspección y aseguramiento de calidad.']],
-    [['Automotive', 'Automotriz'], ['Roles across automotive work.', 'Puestos en el sector automotriz.']],
+    [['Call center', 'Centro de llamadas'], ['Customer service and phone support roles.', 'Puestos de servicio al cliente y atención telefónica.']],
+    [['Administrative', 'Administrativo'], ['Front desk, data entry and office support roles.', 'Puestos de recepción, captura de datos y apoyo de oficina.']],
+    [['Sales', 'Ventas'], ['Sales and customer-facing roles.', 'Puestos de ventas y de atención a clientes.']],
+    [['Warehouse', 'Almacén'], ['Picking, packing, shipping and receiving roles.', 'Puestos de surtido, empaque, envíos y recepción.']],
+    [['Payrolling', 'Servicio de nómina'], ['ASAP handles payroll for workers a client has already chosen.', 'ASAP maneja la nómina de trabajadores que el cliente ya eligió.']],
   ].map(([h, d]) => `<li><h3>${t(h[0], h[1])}</h3><p>${t(d[0], d[1])}</p></li>`).join('');
   const body = `
 <section class="page-hero paper" aria-labelledby="gv-h">
-  <div class="wrap">
+  <div class="wrap gov-hero">
+    <a class="gov-hero-seal" href="${FED_URL}" rel="noopener" target="_blank"><img src="${root}${SEAL_SRC}" width="200" height="200" alt="Registered Federal Contractor seal"><span class="sr-only"> ${t('(SAM.gov entity information, opens in a new tab)', '(información de entidades en SAM.gov, se abre en otra pestaña)')}</span></a>
     <p class="eyebrow">${t('Government contracts', 'Contratos de gobierno')}</p>
     <h1 id="gv-h" class="h-page">${t('Registered on SAM.gov for government contracts.', 'Registrada en SAM.gov para contratos de gobierno.')}</h1>
     <p class="lede">${t('Apartment communities are our specialty. ASAP Personnel is also registered on SAM.gov, so agencies and prime contractors can bring us in for government work.', 'Las comunidades de apartamentos son nuestra especialidad. ASAP Personnel también está registrada en SAM.gov, así que agencias y contratistas principales pueden contratarnos para trabajo de gobierno.')}</p>
@@ -241,7 +244,7 @@ ${credentials({ variant: 'band', root })}
   </div>
 </section>
 <section class="mist sec" aria-labelledby="gw-h">
-  <div class="wrap two-col">
+  <div class="wrap two-col gov-wide">
     <div>
       <h2 id="gw-h" class="h-sec">${t('How we work', 'Cómo trabajamos')}</h2>
       <ul class="ticks">
@@ -253,18 +256,50 @@ ${credentials({ variant: 'band', root })}
     </div>
     <div class="gov-card">
       <h3>${t('For contracting officers', 'Para oficiales de contratos')}</h3>
-      <dl class="gov-facts">
-        <div><dt>${t('Registration', 'Registro')}</dt><dd>SAM.gov</dd></div>
-        <div><dt>${t('Ownership', 'Propiedad')}</dt><dd>${t('Certified woman-owned business', 'Empresa certificada propiedad de una mujer')}</dd></div>
-        <div><dt>${t('In business since', 'En operación desde')}</dt><dd>2010</dd></div>
+      <dl class="gov-facts gov-facts-2 gov-facts-3">
+        <div><dt>${t('Legal name', 'Razón social')}</dt><dd>ASAP PERSONNEL, INC.</dd></div>
+        <div><dt>UEI</dt><dd>JMNYVB2WKJH7</dd></div>
+        <div><dt>CAGE</dt><dd>6LMN3</dd></div>
+        <div class="wide"><dt>${t('Status', 'Estatus')}</dt><dd><a href="${FED_URL}" rel="noopener" target="_blank">${t('Registered Federal Contractor', 'Contratista federal registrado')}<span class="sr-only"> ${t('(SAM.gov entity information, opens in a new tab)', '(información de entidades en SAM.gov, se abre en otra pestaña)')}</span></a> · ${t('Certified Woman-Owned Business', 'Empresa certificada propiedad de mujeres')}</dd></div>
+        <div class="w2"><dt>NAICS</dt><dd>${t('561320 Temporary Help Services', '561320 Servicios de personal temporal')}</dd></div>
+        <div><dt>${t('Registered since', 'Registrada desde')}</dt><dd>2011</dd></div>
+        <div><dt>${t('Active through', 'Activa hasta')}</dt><dd>${t('September 2027', 'septiembre de 2027')}</dd></div>
+        <div><dt>${t('Cert. No.', 'N.º de cert.')}</dt><dd><!-- Evelyn's actual WBENC certificate number goes here (replace the dashes). Never invent a number. -->WBENC&nbsp;#——</dd></div>
         <div><dt>BBB</dt><dd><a href="${BBB_URL}" rel="noopener" target="_blank">${t('Accredited, A+', 'Acreditada, A+')}</a></dd></div>
       </dl>
-      <p class="fine">${t('Corporate office: 3939 Beltline Rd #500, Addison, TX 75001.', 'Oficina corporativa: 3939 Beltline Rd #500, Addison, TX 75001.')}</p>
     </div>
   </div>
 </section>
 ${branches(root)}`;
-  write('government-contracts/index.html', page({ root, title: 'Government contracts | ASAP Personnel', desc: 'ASAP Personnel is registered on SAM.gov for government contracts: call center, manufacturing, engineering, quality control and automotive roles.', body, active: 'government-contracts' }));
+  write('government-contracts/index.html', page({ root, title: 'Government contracts | ASAP Personnel', desc: 'ASAP Personnel is a registered federal contractor on SAM.gov: manufacturing, call center, administrative, sales, warehouse and payrolling for government contracts.', body, active: 'government-contracts' }));
+}
+
+// ================= INDUSTRIES (round 3, UPDATE 9)
+resetI18n();
+{
+  const root = '../';
+  const body = `
+<section class="page-hero paper" aria-labelledby="in-h">
+  <div class="wrap">
+    <p class="eyebrow">${t('Industries', 'Industrias')}</p>
+    <h1 id="in-h" class="h-page">${t('Apartment staffing specialists, and more.', 'Especialistas en personal para apartamentos, y más.')}</h1>
+    <p class="lede">${t('Apartment communities are where ASAP started in 2010 and remain our lead specialty. We also staff the industries below, from offices in Dallas, Mid-Cities, Houston and Atlanta.', 'Las comunidades de apartamentos son donde ASAP empezó en 2010 y siguen siendo nuestra especialidad principal. También cubrimos personal en las industrias de abajo, desde oficinas en Dallas, Mid-Cities, Houston y Atlanta.')}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-blue btn-lg" href="${tel(PHONE.main)}">${t('Call', 'Llamar al')} ${PHONE.main}</a>
+      <a class="btn btn-line btn-lg" href="${root}employers/index.html#request">${t('Request staff', 'Solicitar personal')}</a>
+    </div>
+  </div>
+</section>
+<section class="mist sec ind-sec" aria-labelledby="inl-h">
+  <div class="wrap">
+    <h2 id="inl-h" class="sr-only">${t('Industries we staff', 'Industrias que atendemos')}</h2>
+    ${industries(root, { page: true })}
+    <p class="ind-gov">${t('Registered federal contractor: these industries are also available for government contracts.', 'Contratista federal registrado: estas industrias también están disponibles para contratos de gobierno.')} <a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></p>
+  </div>
+</section>
+${credentials({ variant: 'band', root })}
+${branches(root)}`;
+  write('industries/index.html', page({ root, title: 'Industries | ASAP Personnel', desc: 'ASAP Personnel staffs apartment communities (our lead specialty), manufacturing, call centers, administrative, sales and warehouse roles, and provides payrolling services.', body, active: 'industries' }));
 }
 
 // ================= LOCATIONS

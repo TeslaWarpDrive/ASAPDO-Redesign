@@ -1,4 +1,4 @@
-import { credentials, associations } from './components.mjs';
+import { credentials, associations, tmStamp } from './components.mjs';
 // Shared build helpers: i18n registry, header, footer, page shell.
 export const LINKS = {
   apply: 'https://hire.myavionte.com/sonar/v2/careers/integrations/standalone/general?bId=KAUX5Mf_j8U&jbId=LD4ZPoy5IdU&rpid=general',
@@ -75,6 +75,7 @@ export function header(root, active) {
   const nav = [
     ['job-seekers', 'Job seekers', 'Buscar empleo'],
     ['employers', 'Employers', 'Empleadores'],
+    ['industries', 'Industries', 'Industrias'],
     ['about', 'About', 'Nosotros'],
     ['locations', 'Locations', 'Oficinas'],
     ['blog', 'Blog', 'Blog'],
@@ -114,9 +115,9 @@ export function footer(root) {
 <footer class="site-footer night">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="logo-plate logo-plate-lg" href="${root}index.html"><img src="${root}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel, home" loading="lazy"></a>
+      <div class="foot-marks"><a class="logo-plate logo-plate-lg" href="${root}index.html"><img src="${root}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel, home" loading="lazy"></a>${tmStamp(root, 'tm-brand')}</div>
       <p class="foot-slogan">${t('Right People, Right Now!', '¡La gente correcta, ahora mismo!')}</p>
-      <p>${t('Staffing for apartment communities since 2010. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Personal para comunidades de apartamentos desde 2010. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
+      <p>${t('Apartment staffing specialists since 2010, and more. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Especialistas en personal para apartamentos desde 2010, y más. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
     </div>
     <ul class="foot-branches">${br}</ul>
     <div class="foot-links">
@@ -124,6 +125,7 @@ export function footer(root) {
         <li><a href="${root}job-seekers/index.html">${t('Job seekers', 'Buscar empleo')}</a></li>
         <li><a href="${root}employers/index.html">${t('Employers', 'Empleadores')}</a></li>
         <li><a href="${root}employers/index.html#request">${t('Request staff', 'Solicitar personal')}</a></li>
+        <li><a href="${root}industries/index.html">${t('Industries', 'Industrias')}</a></li>
         <li><a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></li>
         <li><a href="${root}about/index.html">${t('About and team', 'Nosotros y equipo')}</a></li>
         <li><a href="${root}blog/index.html">Blog</a></li>
@@ -136,7 +138,7 @@ export function footer(root) {
     </div>
   </div>
   <div class="wrap foot-creds">${credentials({ variant: 'foot', root })}${associations(root, { variant: 'foot' })}</div>
-  <div class="wrap foot-base"><p>© 2026 ASAP Personnel. ${t('All rights reserved.', 'Todos los derechos reservados.')}</p><p class="foot-tm">${t('ASAP Personnel® is a registered trademark.', 'ASAP Personnel® es una marca registrada.')}</p></div>
+  <div class="wrap foot-base"><p>© 2026 ASAP Personnel. ${t('All rights reserved.', 'Todos los derechos reservados.')}</p></div>
 </footer>`;
 }
 
