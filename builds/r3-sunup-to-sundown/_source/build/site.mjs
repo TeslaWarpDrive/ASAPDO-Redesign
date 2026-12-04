@@ -186,22 +186,25 @@ function badges(P, mode = '') {
     return `<li><!-- MARK ${b.id}: ${b.seal}. Confirm usage with ASAP and the organization's brand rules before launch. -->${inner}</li>`;
   }).join('')}</ul>`;
 }
-// Member associations: the exact logo files ASAP already shows on asapdo.com, at or below native size,
-// each on a white plate (dark artwork). NAA has no file, so it is text.
+// Member associations: seven official logos, each used exactly as supplied, on even-height white plates in
+// one compact centred row (wraps 4 + 3 on phones). --w is the display width at full scale; CSS scales it per context.
+// NAA: official member logo (naahq.org member-logo usage): colour, never below 100px wide, light plate only.
+// FWAA: official logo from livefw.org (opaque white artwork, shape never altered).
 const ASSOC = [
-  { f: 'assoc-TAA-logo.png', w: 142, h: 56, alt: 'Texas Apartment Association' },
-  { f: 'assoc-aagd-logo.png', w: 123, h: 60, alt: 'Apartment Association of Greater Dallas' },
-  { f: 'assoc-aatc-logo.png', w: 162, h: 60, alt: 'Apartment Association of Tarrant County' },
-  { f: 'assoc-houston-apartment-association-logo.png', w: 107, h: 60, alt: 'Houston Apartment Association' },
-  { f: 'assoc-asa-logo.png', w: 80, h: 60, alt: 'American Staffing Association' },
+  { f: 'assoc-TAA-logo.png', w: 142, h: 56, dw: 128, alt: 'Texas Apartment Association' },
+  { f: 'assoc-aagd-logo.png', w: 123, h: 60, dw: 112, alt: 'Apartment Association of Greater Dallas' },
+  { f: 'assoc-houston-apartment-association-logo.png', w: 107, h: 60, dw: 98, alt: 'Houston Apartment Association' },
+  { f: 'assoc-asa-logo.png', w: 80, h: 60, dw: 88, alt: 'American Staffing Association' },
+  { f: 'assoc-aatc-logo.png', w: 162, h: 60, dw: 146, alt: 'Apartment Association of Tarrant County' },
+  { f: 'assoc-fwaa-logo.png', w: 500, h: 200, dw: 150, alt: 'Fort Worth Apartment Association' },
+  { f: 'assoc-naa-member-logo.png', w: 257, h: 131, dw: 112, cls: 'assoc-naa', alt: 'National Apartment Association member' },
 ];
 function assocRow(P, mode = '') {
   return `<div class="assoc-row${mode ? ' assoc-' + mode : ''}">
 ${T('p', 'Member associations', 'Asociaciones de las que somos miembros', 'class="assoc-h"')}
-<!-- MARKS assoc: exact association logos from asapdo.com (r2-assets/badges/assoc-*). Confirm usage with ASAP and each association before launch. -->
+<!-- MARKS assoc: official association logos (asapdo.com files; NAA member logo from naahq.org; FWAA from livefw.org), unaltered, on white plates. Confirm usage with ASAP and each association before launch. -->
 <ul class="assoc-logos">
-${ASSOC.map((a) => `<li${a.f.includes('asa') ? ' class="assoc-asa"' : ''}><img src="${P}assets/img/marks/${a.f}" alt="${a.alt}" width="${a.w}" height="${a.h}" loading="lazy"></li>`).join('\n')}
-<li class="assoc-text">National Apartment Association</li>
+${ASSOC.map((a) => `<li${a.cls ? ` class="${a.cls}"` : ''} style="--w:${a.dw}px"><img src="${P}assets/img/marks/${a.f}" alt="${a.alt}" width="${a.w}" height="${a.h}" loading="lazy"></li>`).join('\n')}
 </ul>
 </div>`;
 }

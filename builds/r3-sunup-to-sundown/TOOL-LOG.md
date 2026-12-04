@@ -23,7 +23,7 @@ An honest record of every tool the brief asked for, what it made, and where its 
 | design-arsenal resources | GSAP 3.12.5 + ScrollTrigger (vendored); Fontshare (Gambetta); Google Fonts (Figtree); Motion Primitives text-effect idea for the word-by-word review reveal (now faster and quieter); 60fps.design for motion pacing | `assets/js/gsap.min.js`, `assets/js/ScrollTrigger.min.js`, `assets/fonts/*` | Fonts self-hosted woff2. |
 | Claude Design System artifact (round 3) | Quiet Daylight tokens, type, badges, plates, buttons, usage rules | https://claude.ai/artifact/RJsHVTSkhA8gax6JNirUKR | Design canvas type. |
 | Claude Design canvas artifact (round 3) | Homepage mock, desktop 1440 and phone 390 artboards | https://claude.ai/artifact/Vncn9zdVsoVpPf8PJmzW5u | Uses the round 3 design system. |
-| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (45 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
+| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (49 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
 
 ## Update 4: official marks and "Credentials, earned one day at a time"
 
@@ -60,6 +60,16 @@ The pinned day story is now a photoreal "day film", scrubbed by scroll in both d
   - Fixed along the way: the team section lead was navy on dusk, the language button's accessible name now includes its visible text, and the unrevealed words in the reviews stay at 3:1 or better.
 - **QA added:** `_qa/home-1440-0700-porter.jpg`, `home-1440-1100-maintenance.jpg`, `home-1440-1400-make-ready.jpg`, `home-1440-1600-leasing-tour.jpg`, `home-390-0700-film.jpg`, `home-390-1100-film.jpg`, `home-390-1600-film.jpg`, `home-1440-reduced-motion-film-stills.jpg`.
 - **Video generation:** still none. The footage is the shared B-roll; no new generations were started.
+
+## Update 6: all seven association logos, one compact centred row
+
+- Added the official National Apartment Association member logo (colour web file, `assoc-naa-member-logo.png`, from NAA's member logo usage page, naahq.org/member-logo-usage). Following NAA's rules, it is used only in colour, never altered, always at least 100px wide (enforced in CSS, 104px on phones), and only on a white plate, never on a dark background.
+- Added the Fort Worth Apartment Association logo (`assoc-fwaa-logo.png`, from livefw.org). It is shown in full colour exactly as supplied, with no change to its shape and no crop.
+- NAA is no longer text-only. All seven memberships now show as logos: TAA, AAGD, HAA, ASA, AATC, FWAA and NAA.
+- Layout fix: the "Member associations" block under the credentials showcase and in the footer is now ONE compact, centred row of white plates. All plates are the same height (76px in the showcase, 64px in the footer, 56px on phones). It sits on one line at desktop width and wraps 4 + 3, centred, at 390px, instead of stacking two-wide down the left.
+- Homepage height (scrollHeight): 1440 wide, 14,220 to 14,232px (now two more logos in the same single row); 390 wide, 20,743 to 20,605px (credentials section 1,601 to 1,477px).
+- QA: `_qa/46` to `_qa/49` (showcase and footer, at 1440 and 390).
+- As with every mark here: confirm usage with ASAP and each association before launch.
 
 ## Badges and official seal files
 

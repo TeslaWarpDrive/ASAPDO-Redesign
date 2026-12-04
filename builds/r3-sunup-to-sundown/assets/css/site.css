@@ -456,23 +456,22 @@ a.cp:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
 .foot .mark-wob{background:#fff;border-radius:10px;padding:8px 12px}
 .cp-wob img{width:126px}
 @media (max-width:700px){.cp-wob img{width:112px}.cp-wob .cp-l{text-align:center}}
-/* member associations: exact logos from asapdo.com, at or below native size, on white plates */
-.assoc-row{margin-top:36px;padding-top:26px;border-top:1px solid rgba(232,217,190,.28)}
-.assoc-h{margin:0 0 14px;font-size:16px;font-weight:650;color:#fff}
-.assoc-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
-.assoc-logos li{display:flex;align-items:center;justify-content:center;min-height:76px;padding:8px 14px;background:#fff;border-radius:12px}
-.assoc-logos img{display:block;width:auto;height:auto;max-height:60px}
-.assoc-logos .assoc-text{color:var(--navy);font-weight:650;font-size:15px;padding:8px 18px}
-.assoc-foot{margin-top:22px;padding-top:0;border-top:0}
-.assoc-foot .assoc-h{color:#fff;font-size:15px}
-.assoc-foot .assoc-logos li{min-height:64px;padding:6px 12px}
-.assoc-foot .assoc-logos img{max-height:48px}
-@media (max-width:700px){.assoc-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.assoc-logos img{max-width:100%}}
-.assoc-logos li.assoc-asa{padding:2px 12px}
-.assoc-logos li.assoc-asa img{max-height:74px}
-.foot .assoc-logos{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
-.foot .assoc-logos li{flex:none;width:auto;margin:0;border:0}
-.foot .assoc-logos li.assoc-asa img{max-height:58px}
+/* member associations: seven official logos, unaltered, in ONE compact centred row of even-height white plates.
+   --w = display width at full scale; --s scales per context. NAA never drops below 100px wide (its usage rule). */
+.assoc-row{--s:1;--th:76px;margin:40px auto 0;padding-top:28px;border-top:1px solid rgba(232,217,190,.28);text-align:center}
+.assoc-h{margin:0 0 16px;font-size:16px;font-weight:650;color:#fff}
+.assoc-logos,.foot .assoc-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.assoc-logos li,.foot .assoc-logos li{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--th);margin:0;padding:0 12px;background:#fff;border:0;border-radius:12px}
+.assoc-logos img{display:block;width:calc(var(--w) * var(--s));max-width:none;height:auto;max-height:calc(var(--th) - 10px);object-fit:contain}
+.assoc-logos li.assoc-naa img{min-width:104px}
+.assoc-foot{--s:.82;--th:64px;margin-top:24px;padding-top:0;border-top:0}
+.assoc-foot .assoc-h{font-size:15px}
+@media (max-width:700px){
+  .assoc-row{--s:.6;--th:56px}
+  .assoc-foot{--s:.6;--th:56px}
+  .assoc-logos,.foot .assoc-logos{gap:8px}
+  .assoc-logos li,.foot .assoc-logos li{padding:0 6px;border-radius:10px}
+}
 .mark-asa img{width:108px}
 
 /* ---------- day film (round 3): one property as a graded timelapse, footage windows at each hour ---------- */
