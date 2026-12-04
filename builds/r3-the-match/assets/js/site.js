@@ -26,7 +26,7 @@
         el.setAttribute(a,lang==='es'?el.getAttribute('data-es-'+a):el.getAttribute('data-en-'+a));
       });
     });
-    document.querySelectorAll('.lang-btn').forEach(function(b){b.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español')});
+    document.querySelectorAll('.lang-btn').forEach(function(b){b.setAttribute('aria-label',lang==='es'?'EN, English':'ES, Español');b.setAttribute('lang',lang==='es'?'en':'es')});
     document.dispatchEvent(new CustomEvent('langchange',{detail:lang}));
   }
   var saved=null;try{saved=localStorage.getItem('asap-lang')}catch(e){}

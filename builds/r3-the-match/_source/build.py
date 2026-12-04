@@ -141,7 +141,10 @@ def head(title, desc, pre, extra=''):
 <meta name="theme-color" content="#14302B">
 <link rel="icon" type="image/png" href="{pre}assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Spectral:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DaRvzig.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spectral/v15/rnCs-xNNww_2s0amA9vmtm3BafaPWnII.woff2">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Spectral:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Spectral:wght@500;600&amp;display=swap"></noscript>
 <link rel="stylesheet" href="{pre}assets/css/site.css">
 <script>try{{var l=localStorage.getItem('asap-lang');if(l==='es'||new URLSearchParams(location.search).get('lang')==='es')document.documentElement.setAttribute('data-lang','es');if(new URLSearchParams(location.search).get('motion')==='reduce')document.documentElement.classList.add('rm')}}catch(e){{}}</script>
 {extra}</head>
@@ -159,7 +162,7 @@ def header(pre, cur):
 <a class="brand" href="{pre}index.html"><img src="{pre}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel home"></a>
 <nav class="mainnav" aria-label="Main">{links}</nav>
 <div class="hdr-actions">
-<button class="lang-btn" type="button" aria-label="Cambiar a español"><span class="lang-full">{t("Español","English")}</span><span class="lang-short" aria-hidden="true">{t("ES","EN")}</span></button>
+<button class="lang-btn" type="button" aria-label="ES, Español" lang="es"><span class="lang-full">{t("Español","English")}</span><span class="lang-short" aria-hidden="true">{t("ES","EN")}</span></button>
 <a class="btn btn--solid call-btn" href="tel:+19724326667">{ICON['phone']}<span class="call-label">972-432-6667</span><span class="sr-only">{t("Call ASAP Personnel","Llamar a ASAP Personnel")}</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">{t("Menu","Menú")}</button>
 </div></div>
@@ -386,6 +389,27 @@ def credentials(pre):
 <p class="creds-foot">{t("Also registered on SAM.gov for","También registrada en SAM.gov para")} <a href="{pre}government/index.html">{t("government contracts","contratos de gobierno")}</a>. {t("ASAP Personnel® is a registered trademark.","ASAP Personnel® es una marca registrada.")}</p></div>
 </div></div><div class="wrap">{assoc_row(pre, "assoc-panel--creds")}</div></section>'''
 
+def film(pre):
+    """Split-screen film: property side (left/top) and candidate side (right/bottom) scrub with scroll,
+    then slide onto the brass seam and join into one frame as the Placed card locks. Static joined frame by default."""
+    def half(side, label, chapters, cls):
+        ch = ''.join(f'<li data-ch="{i}"{" class=on" if i==len(chapters)-1 else ""}>{t(*c)}</li>' for i,c in enumerate(chapters))
+        return (f'<div class="film-half film-half--{cls}" data-side="{side}">'
+                f'<img class="film-still" src="{pre}assets/film/{side}-last-lg.webp" data-first="{pre}assets/film/{side}-first-" width="648" height="720" alt="" loading="lazy" decoding="async">'
+                f'<video class="film-vid" muted playsinline preload="none" tabindex="-1" data-src="{pre}assets/film/film-{side}-"></video>'
+                f'<div class="film-tag"><b>{t(*label)}</b><ol class="film-ch">{ch}</ol></div></div>')
+    left = half('left', ("The property","La propiedad"), [("The community","La comunidad"),("The leasing office","La oficina de arrendamiento"),("The tour","El recorrido")], 'prop')
+    right = half('right', ("The candidate","El candidato"), [("Make-ready","Preparación de unidades"),("HVAC","Climatización (HVAC)"),("Grounds","Áreas verdes")], 'cand')
+    return f'''<section class="film" data-film aria-labelledby="film-h">
+<div class="wrap"><div class="sec-head"><h2 id="film-h">{t("Two sides, one seam","Dos lados, una sola costura")}</h2>
+<p class="lede">{t("On one side, an apartment community that needs someone. On the other, a person who does the work. Scroll, and watch them meet.","De un lado, una comunidad de apartamentos que necesita a alguien. Del otro, una persona que hace el trabajo. Desplázate y míralos encontrarse.")}</p></div></div>
+<div class="film-track"><div class="film-stage wrap">
+<div class="film-frame" aria-hidden="true">{left}<span class="film-seam"></span>{right}
+<div class="film-placed"><span class="film-placed-k">{t("Placed","Colocado")}</span><b>{t("The right person, at the right property","La persona indicada, en la propiedad indicada")}</b><span class="film-placed-n">{t("Illustration","Ilustración")}</span></div></div>
+<p class="sr-only">{t("Illustrative film. Property side: an apartment community from above, a leasing office, a leasing tour. Candidate side: make-ready painting, HVAC work, grounds care. The two sides join at one seam.","Película ilustrativa. Lado de la propiedad: una comunidad de apartamentos desde arriba, una oficina de arrendamiento, un recorrido. Lado del candidato: pintura de preparación, trabajo de climatización, cuidado de áreas verdes. Los dos lados se unen en una sola costura.")}</p>
+<p class="caption film-cap">{t("Illustrative footage, not ASAP staff, clients or properties.","Imágenes ilustrativas, no son personal, clientes ni propiedades de ASAP.")}</p>
+</div></div></section>'''
+
 # ================= PAGES =================
 def home(pre):
     return f'''
@@ -400,7 +424,7 @@ def home(pre):
 <p class="caption" style="margin-top:44px">{t("Illustrative scene of an apartment community.","Escena ilustrativa de una comunidad de apartamentos.")}</p></div>
 </div></section>
 {trust_section(pre)}
-<div style="height:clamp(40px,6vw,72px)"></div>
+{film(pre)}
 {signature(pre)}
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why property teams call ASAP","Por qué los equipos de propiedades llaman a ASAP")}</h2><p class="lede">{t("One specialty, done carefully. These are the facts behind every match.","Una sola especialidad, hecha con cuidado. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
@@ -624,7 +648,7 @@ def privacy(pre):
 <p style="margin-top:24px">{t("Questions? Call 972-432-6667, Mon–Fri, 8:00 AM–5:00 PM.","¿Preguntas? Llama al 972-432-6667, lun–vie, 8:00 AM–5:00 PM.")}</p></div></section>'''
 
 D = "ASAP Personnel staffs apartment communities only: leasing, office and maintenance staff across Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Since 2010."
-page('', 'ASAP Personnel | Apartment staffing, matched person to property', D, 'home', home, '\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
+page('', 'ASAP Personnel | Apartment staffing, matched person to property', D, 'home', home, '\n<script src="assets/js/film.js" defer></script>\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
 page('job-seekers', 'Find apartment jobs | ASAP Personnel', 'Leasing, office and maintenance jobs at apartment communities. Apply on the ASAP job board.', 'job-seekers', job_seekers)
 page('employers', 'Hire apartment staff | ASAP Personnel', 'Request leasing, office and maintenance staff for your apartment community.', 'employers', employers)
 page('government', 'Government contracts | ASAP Personnel', 'ASAP Personnel is registered on SAM.gov for government contracts.', 'government', government)
