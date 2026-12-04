@@ -66,6 +66,37 @@ def assoc_row(pre, cls=''):
             f'<div class="assoc-panel {cls}"><p class="assoc-h">{t("Member associations","Asociaciones de las que somos miembro")}</p>'
             f'<ul class="assoc-logos" aria-label="Member associations" data-es-aria-label="Asociaciones de las que somos miembro">{lis}</ul></div>')
 
+FED_URL = "https://sam.gov/entity-information"
+SEAL_SRC = "assets/creds/federal-contractor-seal-gold.svg"     # final mark, gold (Bradley's pick, Dec 4); never recolour, crop or edit
+SHIELD_SRC = "assets/creds/registered-trademark-shield-gold.svg"
+def _lz(lazy): return ' loading="lazy"' if lazy else ''
+def fed_seal(pre, size=88, lazy=True):
+    """Registered Federal Contractor seal: original vector art, no government insignia. Used as an <img> so its ids stay scoped."""
+    return (f'<span class="mk-shine mk-shine--seal"><img class="fedseal" src="{pre}{SEAL_SRC}" width="{size}" height="{size}"{_lz(lazy)} decoding="async" '
+            f'alt="Registered Federal Contractor seal" data-es-alt="Sello de contratista federal registrado"></span>')
+
+def fed_text(muted_extra=''):
+    """Designation and data lines (UPDATE 7 / 7b). Never 'WOSB', 'Small Business' or 'SB'."""
+    return (f'<span class="fed-txt"><b class="fed-h">{t("Registered Federal Contractor","Contratista federal registrado")}</b><b class="fed-des">{t("Certified Woman-Owned Business","Empresa certificada propiedad de mujeres")} · <span class="nw">SAM.gov</span> <span class="nw">UEI JMNYVB2WKJH7</span></b>'
+            f'<span class="fed-ids"><span class="nw">CAGE 6LMN3</span> · <span class="nw">NAICS 561320</span> · <span class="nw fed-cert">{t("Cert. No.","N.º de cert.")} '
+            f'<!-- cert: Evelyn\'s actual WBENC certificate number goes here; never invent one -->WBENC #——</span>{muted_extra}</span></span>')
+
+def fed_badge(pre, cls='badge badge--fed', size=88, lazy=True):
+    return (f'<!-- badge:FED Registered Federal Contractor seal (final gold art), links to SAM.gov entity information; IDs from the SAM.gov record -->'
+            f'<a class="{cls}" href="{FED_URL}" rel="noopener" target="_blank">{fed_seal(pre, size, lazy)}{fed_text()}'
+            f'<span class="sr-only">{t("(opens SAM.gov in a new tab)","(abre SAM.gov en una pestaña nueva)")}</span></a>')
+
+TM_URL = "https://tsdr.uspto.gov/#caseNumber=99065897&amp;caseType=SERIAL_NO&amp;searchType=statusSearch"
+def tm_badge(pre, lazy=True):
+    """UPDATE 7c/7d: USPTO serial 99065897, U.S. Reg. No. 8,164,721 (registered Mar 10, 2026). Shield shown at 120px tall so its lettering reads."""
+    return ('<!-- badge:TM registered trademark shield (final gold art); USPTO Reg. No. 8,164,721 (serial 99065897), links to its TSDR status -->'
+            f'<a class="badge badge--tm" href="{TM_URL}" rel="noopener" target="_blank">'
+            f'<span class="mk-shine mk-shine--shield"><img class="tmshield" src="{pre}{SHIELD_SRC}" width="102" height="120"{_lz(lazy)} decoding="async" '
+            f'alt="ASAP Personnel registered trademark, U.S. Reg. No. 8,164,721" data-es-alt="Marca registrada de ASAP Personnel, Reg. EE. UU. N.º 8,164,721"></span>'
+            f'<span class="tm-txt"><b>ASAP PERSONNEL®</b><span>{t("Registered Trademark","Marca registrada")}</span>'
+            f'<span class="tm-no">{t("U.S. Reg. No.","Reg. EE. UU. N.º")} <span class="nw">8,164,721</span></span>'
+            f'<span class="sr-only">{t("(opens USPTO TSDR in a new tab)","(abre USPTO TSDR en una pestaña nueva)")}</span></span></a>')
+
 def badges(pre, dark=False):
     """Trust row. Official marks used exactly as supplied (BBB Dynamic Seal, RealPage logo, ASA logo on a dark plate);
     WBENC "Women Owned" logo on a light plate (per Bradley, Dec 3); our own clean badges for SAM.gov and the trademark."""
@@ -75,15 +106,13 @@ def badges(pre, dark=False):
      f'<a class="badge badge--mark" href="{BBB}" rel="noopener" target="_blank"><span class="mark-slot">{seal}</span><span><b>{t("Rated A+","Calificación A+")}</b><span class="sr-only">{t("(opens BBB profile)","(abre el perfil de BBB)")}</span></span></a>',
      f'<!-- badge:WOB official WBENC "Women Owned" logo (wbenc.org), black artwork unmodified, on a light plate; used per Bradley, certifier to be verified before launch -->'
      f'<div class="badge badge--mark"><span class="mark-slot plate-light">{wob_img(pre, 120)}</span><span><b>{t("Certified Woman-Owned Business","Empresa certificada propiedad de una mujer")}</b></span></div>',
-     f'<!-- badge:SAM no seal exists for SAM.gov; clean text badge stays -->'
-     f'<a class="badge" href="{pre}government/index.html">{mark("col")}<span><b>{t("SAM.gov Registered","Registrada en SAM.gov")}</b><span>{t("Government contracts","Contratos de gobierno")}</span></span></a>',
+     fed_badge(pre, lazy=dark),
      f'<!-- badge:RP official RealPage logo (realpage.com), unmodified, on a light plate -->'
      f'<div class="badge badge--mark"><span class="mark-slot plate-light">{rp_img(pre, 120)}</span><span><b>{t("Credentialed Vendor","Proveedor acreditado")}</b></span></div>',
      f'<!-- badge:ASA official ASA logo (americanstaffing.net), white svg on a dark plate (footer) or the full-colour lockup from asapdo.com on light surfaces; unmodified -->'
      + (f'<div class="badge badge--mark"><span class="mark-slot plate-dark">{asa_img(pre, 140)}</span><span><b>{t("Member","Miembro")}</b></span></div>' if dark else
       f'<div class="badge badge--mark"><span class="mark-slot plate-light"><img src="{pre}assets/marks/assoc-asa-logo.png" alt="American Staffing Association" width="56" height="42" loading="lazy"></span><span><b>{t("Member","Miembro")}</b></span></div>'),
-     f'<!-- badge:TM registered trademark line -->'
-     f'<div class="badge">{mark("r")}<span><b>ASAP Personnel®</b><span>{t("Registered trademark","Marca registrada")}</span></span></div>',
+     tm_badge(pre, lazy=dark),
     ]
     return f'<ul class="trust-row" aria-label="Credentials">{"".join("<li>"+i+"</li>" for i in items)}</ul>'
 
@@ -120,6 +149,7 @@ SMS_ES = ("Al marcar esta casilla, acepto recibir mensajes de texto de ASAP Pers
 NAV = [
  ('job-seekers', ('Find work','Empleos')),
  ('employers', ('Hire staff','Contratar')),
+ ('industries', ('Industries','Industrias')),
  ('government', ('Government','Gobierno')),
  ('about', ('About','Nosotros')),
  ('locations', ('Locations','Sucursales')),
@@ -128,16 +158,19 @@ NAV = [
 ]
 
 def head(title, desc, pre, extra=''):
+    title, title_es = title if isinstance(title, tuple) else (title, title)
+    desc, desc_es = desc if isinstance(desc, tuple) else (desc, desc)
     return f'''<!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<title data-es="{title_es}">{title}</title>
+<meta name="description" content="{desc}" data-es-content="{desc_es}">
+<meta property="og:title" content="{title}" data-es-content="{title_es}">
+<meta property="og:description" content="{desc}" data-es-content="{desc_es}">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_US">
 <meta property="og:image" content="{pre}assets/img/og-the-match.jpg">
 <meta name="theme-color" content="#14302B">
 <link rel="icon" type="image/png" href="{pre}assets/brand/favicon.png">
@@ -180,13 +213,14 @@ def footer(pre, scripts=''):
 <section aria-label="Credentials" class="band--ink" style="background:none">{badges(pre, True)}{assoc_row(pre, "assoc-panel--foot")}</section>
 <div class="foot-top">
 <div><a class="foot-logo" href="{pre}index.html"><img src="{pre}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel home"></a>
-<p>{t("Staffing for apartment communities only, since 2010. A Certified Woman-Owned Business.","Personal para comunidades de apartamentos, desde 2010. Empresa certificada propiedad de una mujer.")}</p>
+<p>{t("Staffing for apartment communities, and more, since 2010. A Certified Woman-Owned Business.","Personal para comunidades de apartamentos, y más, desde 2010. Empresa certificada propiedad de una mujer.")}</p>
 <p>{t("Mon–Fri, 8:00 AM–5:00 PM","Lun–vie, 8:00 AM–5:00 PM")}</p></div>
 <div><h2>{t("Branches","Sucursales")}</h2>{br}</div>
 <div><h2>{t("Site","Sitio")}</h2><ul>
 <li><a href="{pre}job-seekers/index.html">{t("Find work","Buscar empleo")}</a></li>
 <li><a href="{pre}employers/index.html">{t("Hire staff","Contratar personal")}</a></li>
 <li><a href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a></li>
+<li><a href="{pre}industries/index.html">{t("Industries we staff","Industrias que atendemos")}</a></li>
 <li><a href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></li>
 <li><a href="{pre}about/index.html">{t("About and team","Nosotros y equipo")}</a></li>
 <li><a href="{pre}locations/index.html">{t("Locations","Sucursales")}</a></li>
@@ -206,7 +240,7 @@ def footer(pre, scripts=''):
 <li><a href="https://instagram.com/asapdallastx" rel="noopener">Instagram</a></li>
 <li><a href="https://x.com/ASAPersonnelinc" rel="noopener">X</a></li></ul></div>
 </div>
-<div class="foot-base"><p>© ASAP Personnel. {t("ASAP Personnel® is a registered trademark.","ASAP Personnel® es una marca registrada.")}</p><p><a href="{pre}privacy/index.html">{t("Privacy and SMS terms","Privacidad y términos de SMS")}</a></p></div>
+<div class="foot-base"><p>© ASAP Personnel.</p><p><a href="{pre}privacy/index.html">{t("Privacy and SMS terms","Privacidad y términos de SMS")}</a></p></div>
 </div></footer>
 <script src="{pre}assets/js/site.js" defer></script>{scripts}
 </body></html>
@@ -223,7 +257,7 @@ def page(path, title, desc, cur, body, scripts=''):
 def call_btn(phone='972-432-6667', tel='+19724326667', cls='btn btn--quiet'):
     return f'<a class="{cls}" href="tel:{tel}">{ICON["phone"]}{t("Call","Llamar al")} {phone}</a>'
 
-GOV_LINE = lambda pre: f'<p class="gov-line">{t("Also serving government contracts: call center, manufacturing, engineering, quality control and automotive.","También atendemos contratos de gobierno: centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.")} <a href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></p>'
+GOV_LINE = lambda pre: f'<p class="gov-line">{t("Also serving government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling.","También atendemos contratos de gobierno: manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.")} <a href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></p>'
 
 # ---------- jobs board (shared) ----------
 def jobs_board(pre, heading=True):
@@ -303,7 +337,7 @@ def signature(pre):
 <div class="match-progress live-only" aria-label="Pairs">{prog}</div>
 {layers}
 <div class="live-layer live-doors live-only">{doors_html(pre, True)}</div>
-<div class="static-list wrap">{static}<p class="illus-note">{t("Illustration only.","Solo ilustración.")}</p></div>
+<div class="static-list wrap">{static}<p class="illus-note">{t("Illustrative pairs, not real placements.","Parejas ilustrativas, no colocaciones reales.")}</p></div>
 </div></div>
 <div class="match-end wrap static-list">{doors_html(pre, False)}</div>
 </section>'''
@@ -338,18 +372,18 @@ def reviews(n, cls=''):
     return f'<div class="reviews {cls}">' + ''.join(f'<figure class="review"><blockquote lang="en">“{q}”</blockquote><figcaption><b>{nm}</b>, {t("job seeker review","reseña de candidato")}</figcaption></figure>' for nm,q in REVIEWS[:n]) + '</div>'
 
 def founder(pre, full=False):
-    more = f'''<p>{t("Evelyn built ASAP around one idea: apartment communities deserve a staffing partner who knows their world. ASAP has served the apartment industry only since the day it opened in 2010.","Evelyn creó ASAP con una idea: las comunidades de apartamentos merecen un socio de personal que conozca su mundo. ASAP atiende solo a la industria de apartamentos desde que abrió en 2010.")}</p>''' if full else ''
+    more = f'''<p>{t("Evelyn built ASAP around one idea: apartment communities deserve a staffing partner who knows their world. Apartment communities have been ASAP's lead specialty since the day it opened in 2010.","Evelyn creó ASAP con una idea: las comunidades de apartamentos merecen un socio de personal que conozca su mundo. Las comunidades de apartamentos son la especialidad principal de ASAP desde que abrió en 2010.")}</p>''' if full else ''
     link = '' if full else f'<p style="margin-top:22px"><a class="btn btn--on-dark" href="{pre}about/index.html">{t("Meet the team","Conoce al equipo")}</a></p>'
     return f'''<div class="founder"><div class="founder-photo"><img src="{pre}assets/team/evelyn-touchette.webp" width="341" height="376" alt="Evelyn Touchette, CEO and President of ASAP Personnel" loading="lazy"></div>
 <div><p class="k" style="color:var(--on-dark-2)">{t("Founder","Fundadora")}</p><h2>Evelyn Touchette, {t("CEO &amp; President","CEO y Presidenta")}</h2>
 <ul class="facts"><li>{t("Over 30 years of recruiting experience.","Más de 30 años de experiencia en reclutamiento.")}</li>
-<li>{t("Founded ASAP Personnel in 2010, for the apartment industry only.","Fundó ASAP Personnel en 2010, solo para la industria de apartamentos.")}</li>
+<li>{t("Founded ASAP Personnel in 2010, with apartment staffing as its lead specialty.","Fundó ASAP Personnel en 2010, con el personal para apartamentos como especialidad principal.")}</li>
 <li>{t("A woman minority business owner. ASAP is a Certified Woman-Owned Business.","Empresaria de una minoría. ASAP es una empresa certificada propiedad de una mujer.")}</li></ul>{more}
 <blockquote lang="en">“Specializing in the Apartment Industry, helping managers find great quality personnel.”<cite>{t("Evelyn Touchette, on LinkedIn","Evelyn Touchette, en LinkedIn")}</cite></blockquote>{link}</div></div>'''
 
 def proof():
     return f'''<div class="proof">
-<div><b>{t("Since 2010","Desde 2010")}</b><p>{t("Apartment communities only, from day one.","Solo comunidades de apartamentos, desde el primer día.")}</p></div>
+<div><b>{t("Since 2010","Desde 2010")}</b><p>{t("Apartment staffing specialists from day one.","Especialistas en personal para apartamentos desde el primer día.")}</p></div>
 <div><b>{t("RealPage Credentialed","Acreditada en RealPage")}</b><p>{t("A RealPage Credentialed Vendor.","Proveedor acreditado de RealPage.")}</p></div>
 <div><b>{t("Insured","Asegurada")}</b><p>{t("General liability and workers' compensation insurance, plus payroll services.","Seguro de responsabilidad general y de compensación laboral, además de servicios de nómina.")}</p></div>
 <div><b>{t("Interviewed","Entrevistados")}</b><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
@@ -374,20 +408,20 @@ def credentials(pre):
         if c['key']=='rp':
             return f'<!-- cred:RealPage official logo, unmodified -->{rp_img(pre, 190)}'
         if c['key']=='asa':
-            return f'<!-- cred:ASA official logo (white artwork) on a dark plate; members-only lockup from Evelyn -->{asa_img(pre, 220)}'
+            return f'<!-- cred:ASA official logo (white artwork) on a dark plate; member lockup from Evelyn -->{asa_img(pre, 220)}'
         return f'<!-- cred:WBENC "Women Owned" logo, unmodified, on a light plate; used per Bradley, certifier to be verified before launch -->{wob_img(pre, 170)}'
     rows = ''.join(f'''<li class="cred" data-cred="{i}"><div class="cred-plate plate-{c['plate']}">{plate(c)}</div>
 <div class="cred-text"><b>{t(*c['name'])}</b><span>{t(*c['means'])}</span></div><span class="cred-lock" aria-hidden="true">{ICON['check']}</span></li>''' for i,c in enumerate(CREDS))
     legend = ''.join(f'<li data-leg="{i}"><i aria-hidden="true"></i>{t(*c["legend"])}</li>' for i,c in enumerate(CREDS))
     return f'''<section class="creds band--ink" data-creds aria-labelledby="creds-h">
 <div class="wrap creds-intro"><div class="sec-head"><h2 id="creds-h">{t("The credentials behind the name","Las credenciales detrás del nombre")}</h2>
-<p class="lede">{t("Four credentials, each one earned, locked onto the same line ASAP has held since 2010: apartments only.","Cuatro credenciales, cada una ganada, fijadas en la misma línea que ASAP sostiene desde 2010: solo apartamentos.")}</p></div></div>
+<p class="lede">{t("Four credentials, each one earned, locked onto the same line ASAP has held since 2010: apartment staffing specialists.","Cuatro credenciales, cada una ganada, fijadas en la misma línea que ASAP sostiene desde 2010: especialistas en personal para apartamentos.")}</p></div></div>
 <div class="creds-track"><div class="creds-stage wrap">
 <ol class="creds-legend" aria-label="Credentials">{legend}</ol>
-<div class="creds-spine"><div class="creds-medal"><span>{t("Since 2010","Desde 2010")}</span><span>{t("Apartments only","Solo apartamentos")}</span></div>
+<div class="creds-spine"><div class="creds-medal"><span>{t("Since 2010","Desde 2010")}</span><span>{t("Apartment specialists","Especialistas en apartamentos")}</span></div>
 <span class="creds-seam" aria-hidden="true"></span>
 <ul class="creds-rows">{rows}</ul>
-<p class="creds-foot">{t("Also registered on SAM.gov for","También registrada en SAM.gov para")} <a href="{pre}government/index.html">{t("government contracts","contratos de gobierno")}</a>. {t("ASAP Personnel® is a registered trademark.","ASAP Personnel® es una marca registrada.")}</p></div>
+<div class="creds-foot">{fed_badge(pre, "fed-inline", 144)}</div></div>
 </div></div><div class="wrap">{assoc_row(pre, "assoc-panel--creds")}</div></section>'''
 
 def film(pre):
@@ -415,7 +449,7 @@ def film(pre):
 def home(pre):
     return f'''
 <section class="hero"><div class="wrap">
-<div><p class="hero-kicker">{t("Apartment staffing only, since 2010","Personal solo para apartamentos, desde 2010")}</p>
+<div><p class="hero-kicker">{t("Apartment staffing specialists since 2010","Especialistas en personal para apartamentos desde 2010")}</p>
 <h1>{t("Apartment staffing, matched person to property.","Personal para apartamentos: la persona indicada para cada propiedad.")}</h1>
 <p class="lede">{t("Leasing, office and maintenance staff for apartment communities in Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Every candidate personally interviewed.","Personal de arrendamiento, oficina y mantenimiento para comunidades de apartamentos en Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Cada candidato, entrevistado en persona.")}</p>
 <div class="btn-row"><a class="btn btn--solid" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a><a class="btn btn--line" href="{pre}job-seekers/index.html#jobs">{t("Find work","Buscar empleo")}</a>{call_btn()}</div>
@@ -427,16 +461,66 @@ def home(pre):
 {trust_section(pre)}
 {film(pre)}
 {signature(pre)}
+{industries_section(pre)}
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
-<section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why property teams call ASAP","Por qué los equipos de propiedades llaman a ASAP")}</h2><p class="lede">{t("One specialty, done carefully. These are the facts behind every match.","Una sola especialidad, hecha con cuidado. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
+<section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why property teams call ASAP","Por qué los equipos de propiedades llaman a ASAP")}</h2><p class="lede">{t("Apartments are our lead specialty, done carefully. These are the facts behind every match.","Los apartamentos son nuestra especialidad principal, hecha con cuidado. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
 {credentials(pre)}
 <section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Your area, paired with its branch","Tu área, emparejada con su sucursal")}</h2><p class="lede">{t("Pick where your property is. The branch that serves it slides into place with its hours, address and phone.","Elige dónde está tu propiedad. La sucursal que la atiende aparece con su horario, dirección y teléfono.")}</p></div>{areas_block(pre)}</div></section>
 <section class="band band--ink"><div class="wrap">{founder(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("In their words","En sus palabras")}</h2><p class="lede">{t("Two of the people we have placed.","Dos de las personas que hemos colocado.")} <a href="{pre}job-seekers/index.html#reviews">{t("More reviews","Más reseñas")}</a></p></div>{reviews(2)}</div></section>
 <section class="band"><div class="wrap grid-2">
-<div class="card"><h3>{t("Government contracts","Contratos de gobierno")}</h3><p>{t("Registered on SAM.gov for government contracts, covering call center, manufacturing, engineering, quality control and automotive roles.","Registrada en SAM.gov para contratos de gobierno, con puestos de centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.")}</p><a class="btn btn--line" href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></div>
+<div class="card"><h3>{t("Government contracts","Contratos de gobierno")}</h3><p>{t("Registered on SAM.gov for government contracts, covering manufacturing, call center, administrative, sales, warehouse and payrolling roles.","Registrada en SAM.gov para contratos de gobierno, con puestos de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.")}</p><a class="btn btn--line" href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></div>
 <div class="card"><h3>{t("Already working with us?","¿Ya trabajas con nosotros?")}</h3><p>{t("Time sheet, employee login, the ASAP app and refer a friend, all in one place.","Hoja de horas, acceso de empleados, la app de ASAP y recomienda a un amigo, todo en un lugar.")}</p><a class="btn btn--line" href="{pre}current-employees/index.html">{t("Current employees","Empleados actuales")}</a></div>
 </div></section>'''
+
+_IC = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+INDUSTRIES = [  # UPDATE 9 (Evelyn's list, Dec 4). Plain facts only: no stats, clients, promises or certifications.
+ ('multifamily', _IC('<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/>'),
+  ('Multifamily','Multifamiliar'), ('Apartment communities','Comunidades de apartamentos'),
+  ('Leasing, maintenance, make ready, grounds and office staff for apartment communities. Our lead specialty since 2010.',
+   'Personal de arrendamiento, mantenimiento, preparación de unidades, áreas verdes y oficina para comunidades de apartamentos. Nuestra especialidad principal desde 2010.')),
+ ('manufacturing', _IC('<path d="M3 21V10l6 4v-4l6 4V5h3l1 16z"/><path d="M3 21h18"/>'),
+  ('Manufacturing','Manufactura'), None,
+  ('Workers for manufacturing and production roles.','Trabajadores para puestos de manufactura y producción.')),
+ ('call-centers', _IC('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/>'),
+  ('Call centers','Centros de llamadas'), None,
+  ('Staff for call center roles, handling customer calls.','Personal para puestos de centros de llamadas, atendiendo llamadas de clientes.')),
+ ('administrative', _IC('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  ('Administrative','Administración'), None,
+  ('Office and administrative staff for clerical and front office roles.','Personal de oficina y administrativo para puestos de apoyo y recepción.')),
+ ('sales', _IC('<path d="M20 12l-8 8-9-9V4h7z"/><path d="M7.5 7.5h.01"/>'),
+  ('Sales','Ventas'), None,
+  ('Staff for sales roles.','Personal para puestos de ventas.')),
+ ('warehouse', _IC('<path d="M3 9l9-5 9 5v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/>'),
+  ('Warehouse','Almacén'), None,
+  ('Workers for warehouse roles.','Trabajadores para puestos de almacén.')),
+ ('payrolling', _IC('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+  ('Payrolling services','Servicios de nómina'), None,
+  ('ASAP handles payroll for workers a client has already chosen.','ASAP se encarga de la nómina de trabajadores que el cliente ya eligió.')),
+]
+
+def industry_list(pre, cls=''):
+    lis = ''
+    for key, icon, name, sub, copy in INDUSTRIES:
+        lead = key == 'multifamily'
+        more = (f'<a class="ind-link" href="{pre}employers/index.html">{t("Apartment staffing","Personal para apartamentos")}{ICON["arrow"]}</a>' if lead else '')
+        subl = f'<span class="ind-sub">{t(*sub)}</span>' if sub else ''
+        lis += (f'<li class="ind{" ind--lead" if lead else ""}" id="ind-{key}"><span class="ind-ic">{icon}</span>'
+                f'<div><h3>{t(*name)}</h3>{subl}<p>{t(*copy)}</p>{more}</div></li>')
+    return f'<ul class="ind-grid {cls}">{lis}</ul>'
+
+def industries_section(pre):
+    return (f'<section class="band band--white industries" aria-labelledby="ind-h"><div class="wrap">'
+            f'<div class="sec-head"><h2 id="ind-h">{t("Industries we staff","Industrias que atendemos")}</h2><p class="lede">{t("Apartment communities lead. ASAP also staffs six more lines of work.","Las comunidades de apartamentos van primero. ASAP también cubre otras seis áreas.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div>'
+            f'{industry_list(pre)}</div></section>')
+
+def industries(pre):
+    return (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Industries","Industrias")}</p>'
+            f'<h1>{t("Industries we staff.","Industrias que atendemos.")}</h1>'
+            f'<p class="lede">{t("Apartment communities are our lead specialty, since 2010. ASAP also staffs manufacturing, call center, administrative, sales and warehouse roles, and offers payrolling services.","Las comunidades de apartamentos son nuestra especialidad principal desde 2010. ASAP también cubre puestos de manufactura, centros de llamadas, administración, ventas y almacén, y ofrece servicios de nómina.")}</p>'
+            f'<div class="btn-row"><a class="btn btn--solid" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a><a class="btn btn--line" href="{pre}job-seekers/index.html#jobs">{t("Find work","Buscar empleo")}</a>{call_btn()}</div></div></section>'
+            f'<section class="band band--white"><div class="wrap">{industry_list(pre, "ind-grid--page")}'
+            f'<p class="ind-note">{t("Government contracts:","Contratos de gobierno:")} <a href="{pre}government/index.html">{t("ASAP is registered on SAM.gov","ASAP está registrada en SAM.gov")}</a>.</p></div></section>')
 
 def page_hero(pre, crumb, h1, lede, img, alt_note, buttons=''):
     return f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {crumb}</p><h1>{h1}</h1><p class="lede">{lede}</p>{buttons}</div>
@@ -491,7 +575,7 @@ def employers(pre):
         'vacant-unit', t("Illustrative scene of a vacant unit.","Escena ilustrativa de una unidad vacía."),
         f'<div class="btn-row"><a class="btn btn--solid" href="#request">{t("Request staff","Solicitar personal")}</a>{call_btn()}</div>{GOV_LINE(pre)}') + f'''
 {trust_section(pre)}
-<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("What you get with every placement","Lo que recibes con cada colocación")}</h2><p class="lede">{t("Apartment-only staffing since 2010.","Personal solo para apartamentos desde 2010.")}</p></div>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("What you get with every placement","Lo que recibes con cada colocación")}</h2><p class="lede">{t("Apartment staffing specialists since 2010.","Especialistas en personal para apartamentos desde 2010.")}</p></div>
 <div class="grid-3">
 <div class="card"><h3>{t("Screened in person","Evaluados en persona")}</h3><p>{t("Every candidate is personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
 <div class="card"><h3>{t("Covered","Cubiertos")}</h3><p>{t("General liability and workers' compensation insurance. Payroll services available.","Seguro de responsabilidad general y compensación laboral. Servicios de nómina disponibles.")}</p></div>
@@ -502,19 +586,29 @@ def employers(pre):
 </div></div></section>
 <section class="band band--white" id="request"><div class="wrap"><div class="sec-head"><h2>{t("Request staff","Solicitar personal")}</h2><p class="lede">{t("Tell us the role and the property. Your nearest branch picks it up. In a hurry? Call.","Dinos el puesto y la propiedad. Tu sucursal más cercana se encarga. ¿Tienes prisa? Llama.")}</p></div>{request_form(pre)}</div></section>
 <section class="band" id="government"><div class="wrap split"><div><h2>{t("Government contracts","Contratos de gobierno")}</h2>
-<p>{t("ASAP Personnel is registered on SAM.gov for government contracts. Beyond apartments, we staff call center, manufacturing, engineering, quality control and automotive roles for government work.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Además de apartamentos, cubrimos puestos de centros de llamadas, manufactura, ingeniería, control de calidad y automotriz para trabajos de gobierno.")}</p>
+<p>{t("ASAP Personnel is registered on SAM.gov for government contracts. Beyond apartments, we staff manufacturing, call center, administrative, sales, warehouse and payrolling roles for government work.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Además de apartamentos, cubrimos puestos de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina para trabajos de gobierno.")}</p>
 <a class="btn btn--line" href="{pre}government/index.html">{t("More on government contracts","Más sobre contratos de gobierno")}</a></div>
-<ul class="chips">{''.join(f'<li class="chip">{t(a,b)}</li>' for a,b in [("Call center","Centro de llamadas"),("Manufacturing","Manufactura"),("Engineering","Ingeniería"),("Quality control","Control de calidad"),("Automotive","Automotriz")])}</ul></div></section>'''
+<ul class="chips">{''.join(f'<li class="chip">{t(a,b)}</li>' for a,b in [("Manufacturing","Manufactura"),("Call center","Centro de llamadas"),("Administrative","Administración"),("Sales","Ventas"),("Warehouse","Almacén"),("Payrolling","Servicios de nómina")])}</ul></div></section>'''
 
 def government(pre):
-    roles = [("Call center","Centro de llamadas"),("Manufacturing","Manufactura"),("Engineering","Ingeniería"),("Quality control","Control de calidad"),("Automotive","Automotriz")]
+    roles = [("Manufacturing","Manufactura"),("Call center","Centro de llamadas"),("Administrative","Administración"),("Sales","Ventas"),("Warehouse","Almacén"),("Payrolling","Servicios de nómina")]
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Government contracts","Contratos de gobierno")}</p>
 <h1>{t("Government contracts, staffed with the same care.","Contratos de gobierno, con el mismo cuidado.")}</h1>
-<p class="lede">{t("ASAP Personnel is registered on SAM.gov for government contracts. Apartment communities remain our specialty; government work is a second line of business with its own set of roles.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Las comunidades de apartamentos siguen siendo nuestra especialidad; el trabajo de gobierno es una segunda línea de negocio con sus propios puestos.")}</p>
+<p class="lede">{t("ASAP Personnel is registered on SAM.gov for government contracts. Apartment communities remain our lead specialty; government work has its own set of roles.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Las comunidades de apartamentos siguen siendo nuestra especialidad principal; el trabajo de gobierno tiene sus propios puestos.")}</p>
 <div class="btn-row"><a class="btn btn--solid" href="{pre}contact/index.html">{t("Talk to us","Habla con nosotros")}</a>{call_btn()}</div></div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Roles we cover","Puestos que cubrimos")}</h2><p class="lede">{t("For government contracts, ASAP staffs these roles.","Para contratos de gobierno, ASAP cubre estos puestos.")}</p></div>
 <div class="grid-3">{''.join(f'<div class="card"><h3>{t(a,b)}</h3></div>' for a,b in roles)}<div class="card"><h3>{t("Same screening","La misma evaluación")}</h3><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Credentials","Credenciales")}</h2><p class="lede">{t("Registered on SAM.gov. A Certified Woman-Owned Business for over 10 years.","Registrada en SAM.gov. Empresa certificada propiedad de una mujer por más de 10 años.")}</p></div>{badges(pre)}</div></section>'''
+<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Credentials","Credenciales")}</h2><p class="lede">{t("Registered on SAM.gov. A Certified Woman-Owned Business for over 10 years.","Registrada en SAM.gov. Empresa certificada propiedad de una mujer por más de 10 años.")}</p></div>{badges(pre)}
+<!-- facts: SAM.gov public record (UPDATE 6/7); do not add SBA program or WBENC claims from this record -->
+<div class="fed-record">{fed_seal(pre, 150)}<dl class="fed-facts">
+<div><dt>{t("Legal name","Razón social")}</dt><dd>ASAP PERSONNEL, INC.</dd></div>
+<div><dt>UEI</dt><dd>JMNYVB2WKJH7</dd></div>
+<div><dt>CAGE</dt><dd>6LMN3</dd></div>
+<div><dt>NAICS</dt><dd>561320 · {t("Temporary Help Services","Servicios de personal temporal")}</dd></div>
+<div><dt>{t("Registered","Registrada")}</dt><dd>{t("Since 2011","Desde 2011")}</dd></div>
+<div><dt>{t("Registration","Registro")}</dt><dd>{t("Active through September 2027","Activo hasta septiembre de 2027")}</dd></div>
+</dl></div>
+<p class="fed-facts-link"><a href="{FED_URL}" rel="noopener" target="_blank">{t("Look up ASAP on SAM.gov entity information","Consulta a ASAP en la información de entidades de SAM.gov")}</a> <span class="small">{t("(search by UEI JMNYVB2WKJH7)","(busca por UEI JMNYVB2WKJH7)")}</span></p></div></section>'''
 
 TEAM = [
  ('Yessica Mitchell','yessica-mitchell',('Operations Manager','Gerente de operaciones'),('10 years. Loves to travel.','10 años. Le encanta viajar.')),
@@ -599,7 +693,7 @@ def blog(pre):
             items += f'<li class="card"><h3>{t(en,es)}</h3><p class="small">{t("From the ASAP blog archive.","Del archivo del blog de ASAP.")}</p></li>'
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / Blog</p>
 <h1>{t("Notes from the apartment industry.","Notas de la industria de apartamentos.")}</h1>
-<p class="lede">{t("Seasons, skills and careers, from a team that only works with apartment communities.","Temporadas, habilidades y carreras, de un equipo que solo trabaja con comunidades de apartamentos.")}</p></div></section>
+<p class="lede">{t("Seasons, skills and careers, from a team that knows apartment communities best.","Temporadas, habilidades y carreras, de un equipo que conoce mejor que nadie las comunidades de apartamentos.")}</p></div></section>
 <section class="band band--white"><div class="wrap"><ul class="post-list">{items}</ul>
 <p class="note" style="margin-top:20px">{t("Placeholder: the other articles move over from the current site at launch.","Marcador: los demás artículos se migran del sitio actual en el lanzamiento.")}</p></div></section>'''
 
@@ -648,16 +742,18 @@ def privacy(pre):
 <div class="card" style="border-style:dashed"><p><b>{t("Placeholder:","Marcador:")}</b> {t("the full privacy policy text will be supplied by ASAP Personnel before launch.","el texto completo de la política de privacidad lo proporcionará ASAP Personnel antes del lanzamiento.")}</p></div>
 <p style="margin-top:24px">{t("Questions? Call 972-432-6667, Mon–Fri, 8:00 AM–5:00 PM.","¿Preguntas? Llama al 972-432-6667, lun–vie, 8:00 AM–5:00 PM.")}</p></div></section>'''
 
-D = "ASAP Personnel staffs apartment communities only: leasing, office and maintenance staff across Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Since 2010."
-page('', 'ASAP Personnel | Apartment staffing, matched person to property', D, 'home', home, '\n<script src="assets/js/film.js" defer></script>\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
-page('job-seekers', 'Find apartment jobs | ASAP Personnel', 'Leasing, office and maintenance jobs at apartment communities. Apply on the ASAP job board.', 'job-seekers', job_seekers)
-page('employers', 'Hire apartment staff | ASAP Personnel', 'Request leasing, office and maintenance staff for your apartment community.', 'employers', employers)
-page('government', 'Government contracts | ASAP Personnel', 'ASAP Personnel is registered on SAM.gov for government contracts.', 'government', government)
-page('about', 'About and team | ASAP Personnel', 'Apartment staffing since 2010. Meet Evelyn Touchette and the ASAP team.', 'about', about)
-page('locations', 'Locations | ASAP Personnel', 'ASAP Personnel branches in Addison, Arlington, Houston and Atlanta.', 'locations', locations)
-page('current-employees', 'Current employees | ASAP Personnel', 'Time sheet, employee login, paystub portal, app and referrals.', 'current-employees', current_employees)
-page('blog', 'Blog | ASAP Personnel', 'Notes from the apartment industry.', 'blog', blog)
-page('blog/starting-a-new-career', 'Starting a New Career in the Apartment Industry | ASAP Personnel', 'How a newcomer finds a way into apartment industry work.', 'blog', article)
-page('contact', 'Contact | ASAP Personnel', 'Call or message the ASAP Personnel branch nearest your apartment community.', 'contact', contact)
-page('privacy', 'Privacy and SMS terms | ASAP Personnel', 'ASAP Personnel privacy and SMS terms.', '', privacy)
+D = ("ASAP Personnel: staffing for apartment communities, manufacturing, call centers, admin, sales, warehouse and payrolling in Dallas, Fort Worth, Houston and Atlanta. Since 2010.",
+     "ASAP Personnel: personal para comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas, almacén y nómina en Dallas, Fort Worth, Houston y Atlanta. Desde 2010.")
+page('', ('ASAP Personnel | Apartment staffing and more, matched person to place','ASAP Personnel | Personal para apartamentos y más, la persona indicada para cada lugar'), D, 'home', home, '\n<script src="assets/js/film.js" defer></script>\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
+page('industries', ('Industries we staff | ASAP Personnel','Industrias que atendemos | ASAP Personnel'), ('Apartment communities, manufacturing, call centers, administrative, sales, warehouse and payrolling services. Staffing by ASAP Personnel since 2010.','Comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina. Personal de ASAP Personnel desde 2010.'), 'industries', industries)
+page('job-seekers', ('Find work | ASAP Personnel','Buscar empleo | ASAP Personnel'), ('Leasing, office and maintenance jobs at apartment communities, and more. Apply on the ASAP job board.','Empleos de arrendamiento, oficina y mantenimiento en comunidades de apartamentos, y más. Postúlate en la bolsa de trabajo de ASAP.'), 'job-seekers', job_seekers)
+page('employers', ('Hire staff | ASAP Personnel','Contratar personal | ASAP Personnel'), ('Request leasing, office and maintenance staff for your apartment community, or staff for manufacturing, call center, administrative, sales and warehouse roles.','Solicita personal de arrendamiento, oficina y mantenimiento para tu comunidad de apartamentos, o personal de manufactura, centros de llamadas, administración, ventas y almacén.'), 'employers', employers)
+page('government', ('Government contracts | ASAP Personnel','Contratos de gobierno | ASAP Personnel'), ('ASAP Personnel is registered on SAM.gov for government contracts.','ASAP Personnel está registrada en SAM.gov para contratos de gobierno.'), 'government', government)
+page('about', ('About and team | ASAP Personnel','Nosotros y equipo | ASAP Personnel'), ('Apartment staffing specialists since 2010, and more. Meet Evelyn Touchette and the ASAP team.','Especialistas en personal para apartamentos desde 2010, y más. Conoce a Evelyn Touchette y al equipo de ASAP.'), 'about', about)
+page('locations', ('Locations | ASAP Personnel','Sucursales | ASAP Personnel'), ('ASAP Personnel branches in Addison, Arlington, Houston and Atlanta.','Sucursales de ASAP Personnel en Addison, Arlington, Houston y Atlanta.'), 'locations', locations)
+page('current-employees', ('Current employees | ASAP Personnel','Empleados actuales | ASAP Personnel'), ('Time sheet, employee login, paystub portal, app and referrals.','Hoja de horas, acceso de empleados, portal de talones de pago, app y recomendaciones.'), 'current-employees', current_employees)
+page('blog', ('Blog | ASAP Personnel','Blog | ASAP Personnel'), ('Notes from the apartment industry.','Notas de la industria de apartamentos.'), 'blog', blog)
+page('blog/starting-a-new-career', ('Starting a New Career in the Apartment Industry | ASAP Personnel','Empezar una nueva carrera en la industria de apartamentos | ASAP Personnel'), ('How a newcomer finds a way into apartment industry work.','Cómo una persona nueva encuentra su camino en la industria de apartamentos.'), 'blog', article)
+page('contact', ('Contact | ASAP Personnel','Contacto | ASAP Personnel'), ('Call or message the ASAP Personnel branch nearest you.','Llama o escribe a la sucursal de ASAP Personnel más cercana.'), 'contact', contact)
+page('privacy', ('Privacy and SMS terms | ASAP Personnel','Privacidad y términos de SMS | ASAP Personnel'), ('ASAP Personnel privacy and SMS terms.','Privacidad y términos de SMS de ASAP Personnel.'), '', privacy)
 print('built')

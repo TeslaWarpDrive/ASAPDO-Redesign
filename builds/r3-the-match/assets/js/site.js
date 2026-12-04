@@ -20,7 +20,7 @@
       if(!el.hasAttribute('data-en'))el.setAttribute('data-en',el.textContent);
       el.textContent=lang==='es'?el.getAttribute('data-es'):el.getAttribute('data-en');
     });
-    ['placeholder','aria-label','title'].forEach(function(a){
+    ['placeholder','aria-label','title','alt','content'].forEach(function(a){
       document.querySelectorAll('[data-es-'+a+']').forEach(function(el){
         if(!el.hasAttribute('data-en-'+a))el.setAttribute('data-en-'+a,el.getAttribute(a)||'');
         el.setAttribute(a,lang==='es'?el.getAttribute('data-es-'+a):el.getAttribute('data-en-'+a));

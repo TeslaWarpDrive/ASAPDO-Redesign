@@ -75,3 +75,45 @@ UPDATE 5 (association grid): page heights before and after, measured in the buil
 - The block itself: 142 to 128 px at 1440, and 224 to 167 px at 390.
 - Home includes the pinned film, signature and credential tracks.
 - QA: `_qa/52-assoc-grid-390.jpg`, `53-assoc-grid-footer-1440`, `54-assoc-grid-creds-1440`.
+
+## UPDATE 7 / 7b / 7c / 7d + final marks + UPDATE 8 / 9 / 9b (Dec 4, one commit)
+- **Marks:** the final gold art from r2-assets/marks (Bradley's pick of gold or platinum). Gold suits The Match's brass seam and stays legible on porcelain and ink; platinum washed out on porcelain (_qa/55).
+  - Copied unmodified to assets/creds/ and used as `<img>` with width and height. Eager in the hero trust row, lazy elsewhere.
+  - ES alt text via `data-es-alt`; site.js now also swaps `alt` and `content`.
+  - Light sheen on hover, masked to each mark's own shape, and off under reduced motion.
+  - The placeholder SVG seal and shield are gone.
+- **Seal:**
+  - Links to https://sam.gov/entity-information, in a new tab, with sr-only text.
+  - Sizes: 88px in trust rows (76px on phones), 144px in the credentials showcase, 150px beside the Government facts.
+  - HTML lines kept: "Registered Federal Contractor"; "Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7"; muted "CAGE 6LMN3 · NAICS 561320 · Cert. No. WBENC #——".
+  - The certificate number is left plainly unfilled, with an HTML comment that Evelyn's number goes there. No number was invented.
+  - ES versions are in. No WOSB, Small Business or SB wording anywhere.
+- **Shield:**
+  - Shown at 120px tall in the trust row and the footer.
+  - Links to the TSDR status for serial 99065897 (U.S. Reg. No. 8,164,721). HTML text: ASAP PERSONNEL®, Registered Trademark, U.S. Reg. No. 8,164,721, plus ES.
+  - The footer's plain ® line and the credentials ® line are removed.
+- **Trust row layout:**
+  - Desktop: the seal and shield take the ends; the BBB, WBENC, RealPage and ASA tiles pair up in the middle.
+  - 561–1100px: 4 columns.
+  - Phones: the shield stands beside BBB and WBENC, and the seal spans the last row.
+- **Government:** facts block (ASAP PERSONNEL, INC.; UEI; CAGE; NAICS 561320; since 2011; active through September 2027) beside the 150px seal. On phones it becomes a compact one-column list.
+- **UPDATE 8 (not apartments-only):** every "only" and "solo" claim is rewritten in EN and ES across the hero kicker, the credentials medal ("Apartment specialists"), the credentials lede, About, proof, Job seekers, the footer and the meta. Apartments stay the lead specialty. A grep of the built pages finds no "only", "solo" or "sólo" beyond sr-only and live-only class names.
+- **UPDATE 9 (industries):**
+  - "Industries we staff" on Home, after the split film and the match.
+  - New industries/index.html, linked from the main nav, the footer site map and Home.
+  - Seven industries in Evelyn's order. Multifamily leads and links to the Employers apartment content.
+  - Plain one-line role copy, line icons and no new imagery.
+  - Bilingual title, meta description and og:title/og:description on every page, plus og:locale and og:locale:alternate (es_US).
+  - Nav padding tightened and the header widened so eight links fit at 1440. The menu collapses below 1300px.
+- **UPDATE 9b:** government roles are now only manufacturing, call center, administrative, sales, warehouse and payrolling, in EN and ES (hero line, Employers CTA line, Home card, Government page, Employers chips). A grep for engineering, quality control, automotive, ingenier, calidad or automotri finds nothing.
+- **Page heights.** Baseline is 203f71f, measured the same way (iframe). Phones: footer link lists in two columns and tighter trust and footer padding, so the larger marks add no length. Home and Government grow only by their new content.
+
+  | Page | 1440 before | 1440 after | 390 before | 390 after |
+  |---|---|---|---|---|
+  | Home | 19655 | 20638 (Industries section 875) | 21829 | 23106 (Industries section 1316) |
+  | Employers | 5041 | 5106 | 8584 | 8400 |
+  | About | 4845 | 4929 | 8040 | 7874 |
+  | Government | 2853 | 3237 (facts block + seal) | 4944 | 5392 |
+  | Industries (new) | — | 2454 | — | 4035 |
+
+- **QA:** _qa/55–65 (marks comparison, trust row at 1440 and 390, credentials seal, Industries on Home and its page, Government record, phone footer, ES hero). No badge or industry card overflows at 1440 or 390.
