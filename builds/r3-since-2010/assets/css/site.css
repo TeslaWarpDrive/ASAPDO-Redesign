@@ -429,7 +429,7 @@ a.med:focus-visible{outline:3px solid var(--brass-light);outline-offset:4px}
 .fr-year{font-family:var(--f-display);font-size:22px;letter-spacing:0;color:var(--brass-light);text-transform:none}
 .fr-fact{text-align:right}
 .fr-no{font-variant-numeric:tabular-nums;color:rgba(217,185,120,.7);letter-spacing:.12em}
-.fr-pic{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#000;outline:1px solid rgba(217,185,120,.18)}
+.fr-pic{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--plum);outline:1px solid rgba(217,185,120,.18)}
 .fr-pic img,.fr-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .fr-pic video{opacity:0;transition:opacity .5s ease}
 .fr-pic video.is-on{opacity:1}

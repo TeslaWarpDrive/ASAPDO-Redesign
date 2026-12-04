@@ -232,7 +232,8 @@
     var r=RL.sc.getBoundingClientRect(), span=RL.sc.offsetHeight-window.innerHeight;
     var p=clamp(-r.top/span,0,1), pos=land(p)*(RL.n-1);
     RL.tr.style.transform='translate3d('+(RL.off-pos*RL.pitch).toFixed(1)+'px,0,0)';
-    var near=r.top<window.innerHeight && r.bottom>0, act=-1;
+    var near=r.top<window.innerHeight*2 && r.bottom>-window.innerHeight, act=-1;
+    if(near && !RL.warm){ RL.warm=true; RL.frs.forEach(function(f){ var im=f.querySelector('img'); if(im) im.loading='eager'; }); }
     RL.frs.forEach(function(f,i){
       var d=Math.abs(i-pos);
       f.style.setProperty('--dim', (Math.min(d*0.85,1)*0.62).toFixed(3));
