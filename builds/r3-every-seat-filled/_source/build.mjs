@@ -146,6 +146,7 @@ function footer(P) {
 <script src="${P}assets/js/ScrollTrigger.min.js" defer></script>
 <script src="${P}assets/js/Flip.min.js" defer></script>
 <script src="${P}assets/js/site.js" defer></script>
+<script src="${P}assets/js/walkin.js" defer></script>
 <script src="${P}assets/js/chart.js" defer></script>
 <script src="${P}assets/js/moments.js" defer></script>
 </body>
@@ -214,6 +215,45 @@ const assoc = (P = '', cls = '') => `<div class="assoc ${cls}">
     <ul class="assoc__list">${ASSOC.map((a) => `<li><!-- Official association logo, exact file from asapdo.com --><span class="assoc__logo"><img src="${P}assets/badges/${a.src}" width="${a.w}" height="${a.h}" alt="${a.alt}" loading="lazy" decoding="async"></span></li>`).join('')}<li class="assoc__txt"><span>National Apartment Association (NAA)</span><span>Fort Worth Apartment Association (FWAA)</span></li></ul>
   </div>`;
 const footBadges = (P) => `<ul class="badges badges--foot" aria-label="Credentials" data-es-aria-label="Credenciales">${CREDS.map((c) => badge(c, P)).join('')}</ul>`;
+
+// Walk-in: the homepage centerpiece just before the seat chart. Each role opens in turn as a framed window
+// (full bleed on phones), footage scrubbed frame by frame, then docks into a full-team mosaic that collapses
+// into seat cards. No JS or reduced motion: this markup IS the finished state, a still grid with captions.
+// Footage and photos are AI scenes, illustrative only: never ASAP staff, clients or properties.
+const WALK = {
+  manager: { kind: 'still', src: 'stills/aerial', alt: 'Aerial view of a Texas apartment community with a pool and covered parking', es: 'Vista aérea de una comunidad de apartamentos en Texas con piscina y estacionamiento techado' },
+  'assistant-manager': { kind: 'still', src: 'stills/pool-community', alt: 'A garden-style apartment community with a resort-style pool', es: 'Una comunidad de apartamentos con piscina estilo resort' },
+  'leasing-agent': { kind: 'film', src: 'leasing', n: 21, alt: 'A leasing agent shows a couple a bright, empty apartment', es: 'Una agente de arrendamiento muestra a una pareja un apartamento vacío y luminoso' },
+  receptionist: { kind: 'still', src: 'stills/leasing-office', alt: 'A leasing office lobby where a staff member welcomes visitors', es: 'El vestíbulo de una oficina de arrendamiento donde una empleada recibe a visitantes' },
+  'lead-maintenance': { kind: 'still', src: 'stills/hvac-tech', alt: 'A maintenance technician checks an air-conditioning unit with gauges', es: 'Un técnico de mantenimiento revisa una unidad de aire acondicionado con manómetros' },
+  'general-maintenance': { kind: 'film', src: 'hvac', n: 10, alt: 'A rooftop air-conditioning unit before service', es: 'Una unidad de aire acondicionado en la azotea antes del servicio' },
+  'make-ready': { kind: 'film', src: 'makeready', n: 21, alt: 'A painter rolls fresh paint in an empty unit at sunrise', es: 'Un pintor aplica pintura fresca en una unidad vacía al amanecer' },
+  porter: { kind: 'film', src: 'grounds', n: 21, alt: 'A groundskeeper edges the lawn along a community sidewalk', es: 'Un jardinero recorta el césped junto a una acera de la comunidad' },
+};
+function walkin(P) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const cell = (r, i) => {
+    const w = WALK[r.v];
+    const poster = w.kind === 'film' ? `${w.src}/l-${pad(w.n)}` : w.src;
+    const data = w.kind === 'film' ? ` data-film="${P}assets/walkin/${w.src}/" data-n="${w.n}"` : ` data-still="${P}assets/walkin/${w.src}"`;
+    return `<li class="wk__cell"><figure class="wk__win" data-i="${i}"${data}>
+        <img src="${P}assets/walkin/${poster}.webp" width="640" height="360" alt="${w.alt}" data-es-alt="${w.es}" loading="lazy" decoding="async">
+        <figcaption class="wk__cap"><span class="wk__role"${es(r.es)}>${r.en}</span><span class="wk__kind"${es(w.kind === 'film' ? 'Video ilustrativo' : 'Foto ilustrativa')}>${w.kind === 'film' ? 'Illustrative footage' : 'Illustrative photo'}</span></figcaption>
+        <span class="wk__seat" aria-hidden="true">✓</span>
+      </figure></li>`;
+  };
+  return `<section class="wk" id="walk-in" data-walkin aria-labelledby="wk-h">
+  <div class="wk__pin">
+    <div class="wrap wk__head">
+      <h2 id="wk-h"${es('Recorra cada puesto.')}>Walk in on every seat.</h2>
+      <p class="wk__note"${es('Ocho puestos mantienen funcionando una comunidad. Videos y fotos ilustrativos: no son personal ni clientes de ASAP.')}>Eight roles keep a community running. Illustrative footage and photos, not ASAP staff or clients.</p>
+    </div>
+    <div class="wk__stage">
+      <ul class="wrap wk__grid">${ROLES.map(cell).join('')}</ul>
+    </div>
+  </div>
+</section>`;
+}
 
 function chart() {
   const seat = (r) => `<button type="button" class="seat is-filled" data-role="${r.v}" aria-pressed="false" aria-describedby="seat-help">
@@ -561,6 +601,7 @@ pages['index.html'] = (P = '') => page(P, 'home', 'ASAP Personnel | Apartment st
   </div>
 </section>
 ${trust(P)}
+${walkin(P)}
 ${chart()}
 ${requestForm(P, true)}
 ${journey()}
