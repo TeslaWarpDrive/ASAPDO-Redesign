@@ -290,6 +290,7 @@ function branchCards(P, compact = false) {
     <address>${b.addr}</address>
     <a class="call" href="${tel(b.phone)}"><span${es('Llamar al')}>Call</span>&nbsp;${b.phone}</a>
     ${b.fax && !compact ? `<span class="fine">Fax ${b.fax}</span>` : ''}
+    ${/atlanta/i.test(b.name) ? `<span class="placeholder"${es('Marcador: nombre y contacto del reclutador de Atlanta pendientes de ASAP')}>Placeholder: Atlanta recruiter name and contact to come from ASAP</span>` : ''}
     ${!compact ? `<span class="placeholder"${es('Marcador: enlace para agendar cita pendiente de ASAP')}>Placeholder: booking link to come from ASAP</span>` : ''}
   </li>`).join('')}</ul>`;
 }
