@@ -402,16 +402,17 @@ a.med:focus-visible{outline:3px solid var(--brass-light);outline-offset:4px}
 .med--dark img.mark-asa{width:88%;height:auto}
 .mark-wob{height:32px;width:auto}
 .med img.mark-wob-med{width:66%;height:auto}
-/* member associations row */
-.creds-assoc{padding-bottom:clamp(48px,7vw,96px)}
-.assoc{border-top:1px solid rgba(217,185,120,.35);padding-top:28px}
-.assoc h3{font-family:var(--font-body,inherit);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-light);margin:0 0 16px;font-weight:600}
-.assoc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.assoc li.plate-light{display:flex;align-items:center;justify-content:center;height:68px;padding:8px 14px;box-sizing:border-box}
-.assoc li.plate-light img{max-height:100%;width:auto;height:auto;max-width:170px}
-.assoc .assoc-txt{color:var(--paper,#fff);font-weight:600;padding:0 6px;border-left:2px solid var(--brass-light);font-size:16px}
-.assoc--foot{margin-bottom:36px;padding-bottom:4px}
-@media (max-width:620px){.assoc li.plate-light{height:58px;padding:6px 10px}.assoc li.plate-light img{max-width:130px}}
+/* member associations: one compact, centred row of even tiles */
+.creds-assoc{padding-bottom:clamp(40px,6vw,80px)}
+.assoc{border-top:1px solid rgba(217,185,120,.35);padding-top:24px;text-align:center}
+.assoc h3{font-family:var(--f-body);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-light);margin:0 0 16px;font-weight:600}
+.assoc ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1120px}
+.assoc li{flex:0 0 calc((100% - 60px) / 7);height:72px;box-sizing:border-box;padding:8px 10px;background:var(--white);border:1px solid var(--brass-light);display:flex;align-items:center;justify-content:center}
+.assoc li img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.assoc li img.naa{width:110px;max-width:none;max-height:none;height:auto}
+.assoc--foot{margin-bottom:32px}
+@media (max-width:1000px){.assoc li{flex-basis:calc((100% - 30px) / 4)}}
+@media (max-width:620px){.assoc ul{gap:8px}.assoc li{flex-basis:calc((100% - 16px) / 3);height:64px;padding:6px 4px}.assoc li img.naa{width:100px}}
 
 /* ===== The reel: film strip through a projector gate ===== */
 .reel{--base:#170C1F;background:var(--aubergine);color:var(--paper);overflow:clip}

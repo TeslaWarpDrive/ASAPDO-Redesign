@@ -122,16 +122,17 @@ ASSOC = [("assoc-TAA-logo.png", 142, 56, "Texas Apartment Association"),
          ("assoc-aagd-logo.png", 123, 60, "Apartment Association of Greater Dallas"),
          ("assoc-aatc-logo.png", 162, 60, "Apartment Association of Tarrant County"),
          ("assoc-houston-apartment-association-logo.png", 107, 60, "Houston Apartment Association"),
+         ("fwaa-logo.png", 500, 200, "Fort Worth Apartment Association"),
+         ("naa-NAA-Logo-MEMBER-LoRes.png", 257, 131, "National Apartment Association member"),
          ("assoc-asa-logo.png", 464, 348, "American Staffing Association")]
 
 def assoc_row(P, cls=""):
     """Member associations: the exact logo files ASAP shows on asapdo.com, at or below native size, on white plates."""
     lis = []
     for f, w, h, alt in ASSOC:
-        hh = 44 if h < 100 else 60
-        lis.append(f'<li class="plate-light"><img src="{P}assets/marks/{f}" width="{round(w*hh/h)}" height="{hh}" alt="{alt}" loading="lazy"></li>')
-    lis.append('<li class="assoc-txt">National Apartment Association</li>')
-    return (f'<!-- Member associations: official logo files as used on asapdo.com, unaltered. NAA has no file, so it is text. Confirm usage with ASAP before launch. -->'
+        ic = ' class="naa"' if f.startswith("naa-") else ""
+        lis.append(f'<li><img{ic} src="{P}assets/marks/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></li>')
+    return (f'<!-- Member associations: official logo files as used on asapdo.com, unaltered. NAA official member logo in colour on a light plate, never under 100px wide. FWAA unaltered. Confirm usage with ASAP before launch. -->'
             f'<div class="assoc {cls}"><h3>{t("Member associations", "Asociaciones de las que somos miembros")}</h3><ul>{"".join(lis)}</ul></div>')
 
 def reel(P):
