@@ -1,0 +1,13 @@
+/* Right Now Poster tokens (exported from theme-factory custom theme) */
+:root{
+  --midnight:#0B1A3C; --panel:#13264F; --panel-2:#1B3163;
+  --white:#FFFFFF; --coral:#FF6B5C; --coral-ink:#B8321F;
+  --fog:#C9D3EA; --slate:#3A4A6E; --paper:#F3F5FB; --line:#2A3E6E;
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --fs-body:clamp(19px,0.4vw + 17.5px,20px); --fs-small:16px; --fs-min:15px;
+  --fs-h3:clamp(26px,2vw + 18px,34px); --fs-h2:clamp(44px,6vw + 16px,104px);
+  --fs-poster:clamp(64px,17vw,300px);
+  --r-sm:6px; --r-lg:18px; --tap:52px; --gutter:clamp(20px,4vw,56px); --max:1320px;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+}
