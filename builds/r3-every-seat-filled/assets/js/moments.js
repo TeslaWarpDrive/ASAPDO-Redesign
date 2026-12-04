@@ -90,7 +90,7 @@
       var p = tl.progress();
       items.forEach(function (li, i) { li.classList.toggle('is-on', p >= at[i]); });
     });
-    mount(sec, 1.8, null, tl, ['.seal', 'top 85%', 'bottom 45%']);
+    mount(sec, 1.3, null, tl, ['.seal', 'top 85%', 'bottom 45%']);
     tl.progress(0.0001).progress(0); // render the start state and sync the legend
   }
 

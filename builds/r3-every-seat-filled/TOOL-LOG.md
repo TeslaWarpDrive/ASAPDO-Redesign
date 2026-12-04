@@ -29,7 +29,7 @@ Bradley asked for "EVERY single badge". All marks are the exact files in `r2-ass
 | WBENC "Women Owned" | `wbenc-women-owned.png` (black artwork, white plate) | Trust row, seal legend, footer, About, Government page. Label: "Certified Woman-Owned Business". |
 | RealPage | `realpage-logo.svg` (white plate) | Trust row, seal legend, footer, About. Label: "Credentialed Vendor". |
 | American Staffing Association | `asa-logo.svg` (white artwork, navy plate) in the badges; the full-colour `assoc-asa-logo.png` on a white plate in the member-association rows | Badges and association rows. Label: "Member". |
-| TAA, AAGD, AATC, HAA | `assoc-*.png` (the files ASAP shows on asapdo.com), at native size on white plates | "Member associations" row in the trust row (Home, Employers), under the seal section, and in the footer. NAA and FWAA have no file, so they are text. |
+| Member associations (update 5): TAA, NAA, AAGD, FWAA, AATC, HAA, ASA | `assoc-*.png` (asapdo.com), `naa-NAA-Logo-MEMBER-LoRes.png` (official NAA member logo, in colour, never under 100px wide, on a white plate), `fwaa-logo.png` (livefw.org, unaltered) | One compact, centred row of even-height white tiles (72px; 56px on phones) that wraps neatly at 390px: 7 across at 1440, 3 + 3 + 1 at 390. It appears in the trust row (Home, Employers), under the seal section and in the footer. No association is text-only any more. |
 | SAM.gov, ® trademark | none exists | Our own clean badges, unchanged. |
 
 The seal animation is unchanged: each legend mark brightens as its credential locks into the seal. The marks are fully shown in the finished state and with reduced motion.

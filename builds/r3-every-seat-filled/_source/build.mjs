@@ -202,17 +202,21 @@ const trust = (P = '', cls = '') => `<section class="trust ${cls}" aria-label="C
     ${assoc(P)}
   </div>
 </section>`;
-// Member associations: the exact logo files ASAP already shows on asapdo.com, at or below native size. NAA and FWAA have no file there, so they are text.
+// Member associations: exact official files (TAA, AAGD, AATC, HAA, ASA from asapdo.com; NAA member logo from naahq.org,
+// in colour, never under 100px wide, on a light plate; FWAA from livefw.org). One centred row of even-height tiles that
+// wraps on phones. Width/height below are the native aspect at a 56px tile height (scaled evenly, never altered).
 const ASSOC = [
   { src: 'assoc-TAA-logo.png', w: 142, h: 56, alt: 'Texas Apartment Association (TAA)' },
-  { src: 'assoc-aagd-logo.png', w: 123, h: 60, alt: 'Apartment Association of Greater Dallas (AAGD)' },
-  { src: 'assoc-aatc-logo.png', w: 162, h: 60, alt: 'Apartment Association of Tarrant County (AATC)' },
-  { src: 'assoc-houston-apartment-association-logo.png', w: 107, h: 60, alt: 'Houston Apartment Association (HAA)' },
-  { src: 'assoc-asa-logo.png', w: 80, h: 60, alt: 'American Staffing Association (ASA)' },
+  { src: 'naa-NAA-Logo-MEMBER-LoRes.png', w: 110, h: 56, alt: 'National Apartment Association member (NAA)', min: 1 },
+  { src: 'assoc-aagd-logo.png', w: 115, h: 56, alt: 'Apartment Association of Greater Dallas (AAGD)' },
+  { src: 'fwaa-logo.png', w: 140, h: 56, alt: 'Fort Worth Apartment Association (FWAA)' },
+  { src: 'assoc-aatc-logo.png', w: 151, h: 56, alt: 'Apartment Association of Tarrant County (AATC)' },
+  { src: 'assoc-houston-apartment-association-logo.png', w: 100, h: 56, alt: 'Houston Apartment Association (HAA)' },
+  { src: 'assoc-asa-logo.png', w: 75, h: 56, alt: 'American Staffing Association (ASA)' },
 ];
 const assoc = (P = '', cls = '') => `<div class="assoc ${cls}">
     <p class="assoc__h"${es('Asociaciones de las que somos miembros')}>Member associations</p>
-    <ul class="assoc__list">${ASSOC.map((a) => `<li><!-- Official association logo, exact file from asapdo.com --><span class="assoc__logo"><img src="${P}assets/badges/${a.src}" width="${a.w}" height="${a.h}" alt="${a.alt}" loading="lazy" decoding="async"></span></li>`).join('')}<li class="assoc__txt"><span>National Apartment Association (NAA)</span><span>Fort Worth Apartment Association (FWAA)</span></li></ul>
+    <ul class="assoc__list">${ASSOC.map((a) => `<li><!-- Official association logo, exact file --><span class="assoc__logo${a.min ? ' assoc__logo--naa' : ''}"><img src="${P}assets/badges/${a.src}" width="${a.w}" height="${a.h}" alt="${a.alt}" loading="lazy" decoding="async"></span></li>`).join('')}</ul>
   </div>`;
 const footBadges = (P) => `<ul class="badges badges--foot" aria-label="Credentials" data-es-aria-label="Credenciales">${CREDS.map((c) => badge(c, P)).join('')}</ul>`;
 
