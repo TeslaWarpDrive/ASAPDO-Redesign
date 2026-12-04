@@ -2,7 +2,7 @@
 
 This is the single source of truth for the four round-2 builds. Read it end to end before writing code. Facts come only from [`content/facts.md`](../content/facts.md) plus the "Verified public additions" listed in section 6.
 
-Round 1 (Broadsheet, Blueprint, Front Porch, Dispatch) is retired. Round 2 shares **no** code, palette, fonts, layouts, motion libraries setups or ideas with round 1 or across the four builds. The only thing carried forward is the *calibre* of Blueprint's scroll-build: a scene that assembles itself as you scroll.
+Round 1 (Broadsheet, Blueprint, Front Porch, Dispatch) is retired. Round 2 shares **no** code, palette, fonts, layouts, motion setups or ideas with round 1 or across the four builds. The only thing carried forward is the *calibre* of Blueprint's scroll-build: a scene that assembles itself as you scroll.
 
 ---
 
