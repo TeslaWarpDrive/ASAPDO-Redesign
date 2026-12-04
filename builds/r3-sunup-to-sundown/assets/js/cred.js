@@ -32,16 +32,14 @@
       });
       if (path) path.setAttribute('d', 'M' + (W / 2 - rx).toFixed(1) + ' ' + H + ' A ' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (W / 2 + rx).toFixed(1) + ' ' + H);
     } else {
-      // phones: the BBB seal on top, then two rows of two, then the sun on the horizon
-      var g = 12, c = (W - 12) / 4, y = sz[0][1] / 2;
-      slots.push({ x: W / 2, y: y, w: sz[0][0], h: sz[0][1] });
-      y = sz[0][1] + g;
-      for (var r = 1; r < plates.length; r += 2) {
-        var hh = Math.max(sz[r][1], sz[r + 1] ? sz[r + 1][1] : 0);
-        slots.push({ x: c, y: y + hh / 2, w: sz[r][0], h: sz[r][1] });
-        if (sz[r + 1]) slots.push({ x: W - c, y: y + hh / 2, w: sz[r + 1][0], h: sz[r + 1][1] });
+      // phones: BBB and Woman-Owned side by side, the federal contractor plate full width, then RealPage and ASA
+      var g = 12, c = (W - 12) / 4, y = 0, rows = [[0, 1], [2], [3, 4]];
+      rows.forEach(function (row) {
+        var hh = Math.max.apply(null, row.map(function (i) { return sz[i] ? sz[i][1] : 0; }));
+        if (row.length === 1) slots[row[0]] = { x: W / 2, y: y + hh / 2, w: sz[row[0]][0], h: hh };
+        else row.forEach(function (i, k) { slots[i] = { x: k ? W - c : c, y: y + hh / 2, w: sz[i][0], h: sz[i][1] }; });
         y += hh + g;
-      }
+      });
       H = Math.round(y + R + 18);
       sky.style.height = H + 'px';
       if (path) path.setAttribute('d', 'M6 ' + H + ' A ' + (W / 2 - 6) + ' ' + (H - 8) + ' 0 0 1 ' + (W - 6) + ' ' + H);

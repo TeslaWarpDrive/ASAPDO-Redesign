@@ -31,6 +31,7 @@ const ICON = {
 const NAV = [
   ['job-seekers', 'Job seekers', 'Buscar empleo'],
   ['employers', 'Employers', 'Empleadores'],
+  ['industries', 'Industries', 'Industrias'],
   ['about', 'About', 'Nosotros'],
   ['locations', 'Locations', 'Sucursales'],
   ['current-employees', 'Current employees', 'Empleados actuales'],
@@ -38,7 +39,55 @@ const NAV = [
   ['contact', 'Contact', 'Contacto'],
 ];
 
+// Spanish <title> and meta text, swapped in by the EN/ES toggle (site.js)
+const META_ES = {
+ "ASAP Personnel | Staffing for apartment communities and more": [
+  "ASAP Personnel | Personal para comunidades de apartamentos y más",
+  "ASAP Personnel: personal para comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina en Dallas, Fort Worth, Houston y Atlanta. Desde 2010."
+ ],
+ "Jobs | ASAP Personnel": [
+  "Empleos | ASAP Personnel",
+  "Empleos en comunidades de apartamentos (arrendamiento, oficina, mantenimiento, make-ready, áreas verdes) y en manufactura, centros de llamadas, administración, ventas y almacén. Aplique en la bolsa de trabajo de ASAP Personnel."
+ ],
+ "Request staff | ASAP Personnel": [
+  "Solicitar personal | ASAP Personnel",
+  "Personal para comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas y almacén, además de servicios de nómina. Temporal, temporal a permanente y compra de contrato. Solicite personal a ASAP Personnel."
+ ],
+ "About ASAP Personnel and our team": [
+  "Sobre ASAP Personnel y nuestro equipo",
+  "Evelyn Touchette fundó ASAP Personnel en 2010. Especialistas en personal para apartamentos que también cubren manufactura, centros de llamadas, administración, ventas y almacén, y ofrecen servicios de nómina. Conozca al equipo."
+ ],
+ "Locations | ASAP Personnel": [
+  "Sucursales | ASAP Personnel",
+  "Sucursales de ASAP Personnel en Dallas (Addison), Mid-Cities (Arlington), Houston y Atlanta. De lunes a viernes, de 8 AM a 5 PM."
+ ],
+ "Current employees | ASAP Personnel": [
+  "Empleados actuales | ASAP Personnel",
+  "Hoja de horas, acceso para empleados, talones de pago, la app de ASAP y recomendaciones para asociados de ASAP Personnel."
+ ],
+ "Blog | ASAP Personnel": [
+  "Blog | ASAP Personnel",
+  "Notas sobre carreras en apartamentos, temporadas de arrendamiento y equipos de propiedades, de ASAP Personnel."
+ ],
+ "Starting a New Career in the Apartment Industry | ASAP Personnel": [
+  "Cómo empezar una nueva carrera en la industria de apartamentos | ASAP Personnel",
+  "Los puestos, cómo empezar y la capacitación que ASAP Personnel ofrece a quienes son nuevos en el trabajo de apartamentos."
+ ],
+ "Contact | ASAP Personnel": [
+  "Contacto | ASAP Personnel",
+  "Llame o escriba a ASAP Personnel. Sucursales en Dallas, Arlington, Houston y Atlanta."
+ ],
+ "Privacy and SMS terms | ASAP Personnel": [
+  "Privacidad y términos de SMS | ASAP Personnel",
+  "Privacidad y términos de mensajes SMS de ASAP Personnel."
+ ],
+ "Industries we staff | ASAP Personnel": [
+  "Industrias que atendemos | ASAP Personnel",
+  "ASAP Personnel da personal a comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas y almacén, y ofrece servicios de nómina. Dallas, Fort Worth, Houston y Atlanta."
+ ]
+};
 function head({ title, desc, depth, current }) {
+  const es = META_ES[title] || [title, desc];
   const P = depth ? '../'.repeat(depth) : '';
   return `<!doctype html>
 <html lang="en">
@@ -46,10 +95,12 @@ function head({ title, desc, depth, current }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>${title}</title>
-<meta name="description" content="${desc}">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">
+<title data-es="${esc(es[0])}">${title}</title>
+<meta name="description" content="${desc}" data-es-content="${esc(es[1])}">
+<meta property="og:title" content="${title}" data-es-content="${esc(es[0])}">
+<meta property="og:description" content="${desc}" data-es-content="${esc(es[1])}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
 <meta property="og:image" content="${P}assets/img/og.jpg">
 <meta name="theme-color" content="#092954">
 <link rel="icon" href="${P}assets/img/favicon.png">
@@ -104,6 +155,7 @@ ${T('h2', 'Employers', 'Empleadores')}
 <ul>
 <li><a href="${P}employers/index.html#request" data-es="Solicitar personal">Request staff</a></li>
 <li><a href="${P}employers/index.html" data-es="Cómo trabajamos">How we work</a></li>
+<li><a href="${P}industries/index.html" data-es="Industrias que atendemos">Industries we staff</a></li>
 <li><a href="${P}employers/index.html#government" data-es="Contratos gubernamentales">Government contracts</a></li>
 <li><a href="${P}locations/index.html" data-es="Sucursales">Locations</a></li>
 </ul>
@@ -121,7 +173,7 @@ ${T('h2', 'ASAP Personnel', 'ASAP Personnel')}
 <div class="foot-badges">${badges(P, 'compact')}
 ${assocRow(P, 'foot')}</div>
 <div class="legal">
-<span>© 2026 ASAP Personnel. ${S('ASAP Personnel® is a registered trademark.', 'ASAP Personnel® es una marca registrada.')}</span>
+<span>© 2026 ASAP Personnel®</span>
 <span><a href="${P}privacy/index.html" data-es="Privacidad y términos de SMS">Privacy and SMS terms</a></span>
 <span><a href="${LINKS.facebook}" ${ext}>Facebook</a> · <a href="${LINKS.linkedin}" ${ext}>LinkedIn</a> · <a href="${LINKS.instagram}" ${ext}>Instagram</a> · <a href="${LINKS.x}" ${ext}>X</a></span>
 </div>
@@ -156,7 +208,20 @@ const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/a
 // BBB's own Dynamic Seal for ASAP (hotlinked from BBB so the rating stays current, local copy as fallback),
 // the RealPage logo (dark ink, light plate) and the ASA logo (white artwork, navy plate).
 // Woman-owned uses the WBENC "Women Owned" logo (black artwork, light plate), per Bradley's decision; certifier to be verified before launch.
-// SAM.gov has no seal, so it stays as this build's own clean badge.
+// Registered Federal Contractor: original seal art (r2-assets/marks; no government seal, eagle or flag artwork). Linked to SAM.gov
+// entity information. Designation per BADGES.md updates 7 and 7b; never "WOSB", "Small Business" or "SB".
+const SAM_URL = 'https://sam.gov/entity-information';
+// Final marks (r2-assets/marks, Bradley Dec 4): gold for this golden-hour template, used as supplied via <img>.
+function fedSeal(P, size = 72, lazy = true) {
+  return `<img class="fed-seal" src="${P}assets/img/marks/federal-contractor-seal-gold.svg" alt="Registered Federal Contractor seal" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+}
+const FED = {
+  title: ['Registered Federal Contractor', 'Contratista federal registrado'],
+  desig: ['Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI JMNYVB2WKJH7'],
+};
+// muted data line; the WBENC certificate number slot is deliberately unfilled
+const fedData = (cert = false) => `<span class="fed-data">CAGE 6LMN3 · NAICS 561320${cert ? ` · <span class="fed-cert"><span data-es="N.º de cert.">Cert. No.</span> WBENC #<!-- PLACEHOLDER: Evelyn's actual WBENC certificate number goes here. Never invent one. --><span class="ph-slot" title="Placeholder: certificate number awaiting ASAP">——</span></span>` : ''}</span>`;
+const fedVh = () => T('span', ' (SAM.gov entity information, opens in a new tab)', ' (información de entidades en SAM.gov, se abre en una pestaña nueva)', 'class="vh"');
 const BBB_SEAL = (P, name, w, h, lazy = true) => `<img src="https://seal-dallas.bbb.org/seals/${name}-bbb-90251690.png" onerror="this.onerror=null;this.src='${P}assets/img/marks/${name}-bbb-90251690.png'" alt="ASAP Personnel BBB Business Review" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 const MARK = {
   bbb: (P, dark) => dark ? BBB_SEAL(P, 'blue-seal-160-82-whitetxt', 160, 82) : BBB_SEAL(P, 'blue-seal-120-61', 137, 70),
@@ -167,14 +232,26 @@ const MARK = {
 const BADGES = [
   { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'official BBB Dynamic Seal for ASAP (BBB ID 90251690), hotlinked from seal-dallas.bbb.org' },
   { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'official WBENC "Women Owned" logo (wbenc.org), black artwork on a light plate, used per Bradley; certifier to be verified before launch' },
-  { id: 'sam', icon: 'capitol', en: ['Registered on SAM.gov', 'Government contracts'], es: ['Registrada en SAM.gov', 'Contratos gubernamentales'], seal: 'no seal exists; clean badge stays' },
+  { id: 'sam', icon: null, en: FED.title, es: FED.title, seal: "final gold Registered Federal Contractor seal (r2-assets/marks, original art, no government insignia), linked to SAM.gov entity information" },
   { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'official RealPage logo (realpage.com), on a light plate' },
   { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'official ASA logo (americanstaffing.net), white artwork on a navy plate; the members-only "ASA Member" lockup can replace it' },
-  { id: 'tm', icon: null, en: ['ASAP Personnel®', 'Registered trademark'], es: ['ASAP Personnel®', 'Marca registrada'], seal: 'none needed' },
+  { id: 'tm', icon: null, en: ['Registered Trademark', 'ASAP Personnel®'], es: ['Marca registrada', 'ASAP Personnel®'], seal: "final gold registered-trademark shield (r2-assets/marks, original art), U.S. Reg. No. 8,164,721, linked to USPTO TSDR serial 99065897" },
 ];
+// Trademark badge (UPDATE 7c/7d): original shield art (r2-assets/marks); the ASAP logo itself is never touched.
+// USPTO serial 99065897, registered Mar 10, 2026 (Principal Register, service mark), checked on TSDR Dec 4 (BADGES.md update 7d)
+const TSDR_URL = 'https://tsdr.uspto.gov/#caseNumber=99065897&caseType=SERIAL_NO&searchType=statusSearch';
+const tmShield = (P) => `<img class="tm-shield" src="${P}assets/img/marks/registered-trademark-shield-gold.svg" alt="ASAP Personnel registered trademark, U.S. Reg. No. 8,164,721" width="102" height="120" loading="lazy" decoding="async">`;
+function tmBadge(P) {
+  return `<a class="badge badge-tm" href="${TSDR_URL}" ${ext}><span class="mark-tm">${tmShield(P)}</span><span class="b-txt"><b data-es="Marca registrada">Registered Trademark</b><span class="fed-data tm-data"><span class="nw">ASAP PERSONNEL®</span><span class="sep"> · </span><span class="nw"><span data-es="Reg. EE. UU. N.º">U.S. Reg. No.</span> 8,164,721</span></span></span>${T('span', ' (USPTO trademark records, opens in a new tab)', ' (registros de marcas de la USPTO, se abre en una pestaña nueva)', 'class="vh"')}</a>`;
+}
+function fedBadge(P) {
+  return `<a class="badge badge-fed" href="${SAM_URL}" ${ext}><span class="mark-fed">${fedSeal(P)}</span><span class="b-txt"><b data-es="${esc(FED.title[1])}">${FED.title[0]}</b><span data-es="${esc(FED.desig[1])}">${FED.desig[0]}</span>${fedData(true)}</span>${fedVh()}</a>`;
+}
 function badges(P, mode = '') {
   const dark = mode === 'compact';
   return `<ul class="badges${mode ? ' badges-' + mode : ''}">${BADGES.map((b) => {
+    if (b.id === 'tm') return `<li class="b-tm"><!-- MARK tm: ${b.seal}. -->${tmBadge(P)}</li>`;
+    if (b.id === 'sam') return `<li class="b-fed"><!-- MARK sam: ${b.seal}. -->${fedBadge(P)}</li>`;
     const m = MARK[b.id];
     const seal = m ? `<span class="mark mark-${b.id}">${m(P, dark)}</span>`
       : `<span class="seal seal-${b.id}" aria-hidden="true">${b.icon ? ICON[b.icon] : '<span class="reg">®</span>'}</span>`;
@@ -183,7 +260,7 @@ function badges(P, mode = '') {
       ? `<span class="b-txt"><b data-es="${esc(b.es[1])}">${b.en[1]}</b></span>`
       : `<span class="b-txt"><b data-es="${esc(b.es[0])}">${b.en[0]}</b><span data-es="${esc(b.es[1])}">${b.en[1]}</span></span>`;
     const inner = b.href ? `<a class="badge" href="${b.href}" ${ext}>${seal}${txt}${T('span',' (BBB profile, opens in a new tab)',' (perfil en el BBB, se abre en una pestaña nueva)','class="vh"')}</a>` : `<span class="badge">${seal}${txt}</span>`;
-    return `<li><!-- MARK ${b.id}: ${b.seal}. Confirm usage with ASAP and the organization's brand rules before launch. -->${inner}</li>`;
+    return `<li class="b-${b.id}"><!-- MARK ${b.id}: ${b.seal}. Confirm usage with ASAP and the organization's brand rules before launch. -->${inner}</li>`;
   }).join('')}</ul>`;
 }
 // Member associations: seven official logos, each used exactly as supplied, on even-height white plates in
@@ -213,9 +290,9 @@ ${ASSOC.map((a) => `<li${a.cls ? ` class="${a.cls}"` : ''} style="--w:${a.dw}px"
 const CREDS = [
   { id: 'bbb', at: 90, en: ['BBB Accredited Business, A+', 'Accredited by the Better Business Bureau since 2014 and rated A+.'], es: ['Negocio acreditado por el BBB, A+', 'Acreditado por el Better Business Bureau desde 2014, con calificación A+.'] },
   { id: 'wob', at: 140, en: ['Certified Woman-Owned Business', 'Woman-owned and certified for over 10 years.'], es: ['Empresa certificada propiedad de una mujer', 'Propiedad de una mujer y certificada por más de 10 años.'] },
-  { id: 'sam', at: 40, en: ['Registered on SAM.gov', 'Open to government contracts: call center, manufacturing, engineering, quality control and automotive.'], es: ['Registrada en SAM.gov', 'Disponible para contratos gubernamentales: centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.'] },
+  { id: 'sam', at: 54, en: ['Registered Federal Contractor', 'Open to government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling.'], es: ['Contratista federal registrado', 'Disponible para contratos gubernamentales: manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.'] },
   { id: 'realpage', at: 165, en: ['RealPage Credentialed Vendor', 'A credentialed vendor with RealPage.'], es: ['Proveedor acreditado de RealPage', 'Proveedor acreditado con RealPage.'] },
-  { id: 'asa', at: 15, en: ['American Staffing Association', 'A member of the national staffing industry association.'], es: ['American Staffing Association', 'Miembro de la asociación nacional de la industria de personal.'] },
+  { id: 'asa', at: 5, en: ['American Staffing Association', 'A member of the national staffing industry association.'], es: ['American Staffing Association', 'Miembro de la asociación nacional de la industria de personal.'] },
 ];
 function credPlate(P, c) {
   const note = (id, extra) => `<!-- MARK ${id}: ${extra}. Confirm usage with ASAP and the organization's brand rules before launch. -->`;
@@ -223,9 +300,7 @@ function credPlate(P, c) {
   if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33" loading="lazy">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
   if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87" loading="lazy">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
   if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56" loading="lazy">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
-  const ic = ICON.capitol;
-  const lines = [['Registered on SAM.gov', 'Registrada en SAM.gov'], ['Government contracts', 'Contratos gubernamentales']];
-  return `${note(c.id, 'no seal exists')}<div class="cp cp-own" data-cred="${c.id}" data-at="${c.at}"><span class="seal" aria-hidden="true">${ic}</span><span class="cp-t">${T('b', lines[0][0], lines[0][1])}${T('span', lines[1][0], lines[1][1])}</span></div>`;
+  return `<!-- MARK sam: final gold Registered Federal Contractor seal (r2-assets/marks), linked to SAM.gov entity information --><a class="cp cp-own cp-fed" href="${SAM_URL}" ${ext} data-cred="${c.id}" data-at="${c.at}">${fedSeal(P, 140)}<span class="cp-t">${T('b', FED.title[0], FED.title[1])}${T('span', FED.desig[0], FED.desig[1])}${fedData(true)}</span>${fedVh()}</a>`;
 }
 function credSection(P) {
   return `<section class="cred" id="credentials" aria-labelledby="cred-h">
@@ -340,7 +415,7 @@ function founderBlock(P, long) {
   return `<div class="founder">
 <div class="portrait"><img src="${P}assets/img/team/evelyn-touchette.jpg" alt="Evelyn Touchette, CEO and President of ASAP Personnel" width="341" height="376" loading="lazy" decoding="async" data-zoom="${long ? 1.12 : 1.08}"></div>
 <div class="plate">
-${T('h2', 'Evelyn Touchette built ASAP for one industry, and grew it.', 'Evelyn Touchette fundó ASAP para una sola industria, y la hizo crecer.')}
+${T('h2', 'Evelyn Touchette built ASAP around apartments, and grew it.', 'Evelyn Touchette fundó ASAP en torno a los apartamentos, y la hizo crecer.')}
 ${T('p', 'CEO &amp; President. Evelyn founded ASAP Personnel in 2010 to staff apartment communities. She brings over 30 years of recruiting experience, and ASAP is a woman minority business owned company.', 'Directora general y presidenta. Evelyn fundó ASAP Personnel en 2010 para dar personal a comunidades de apartamentos. Aporta más de 30 años de experiencia en reclutamiento, y ASAP es una empresa propiedad de una mujer de una minoría.', 'class="lead"')}
 <blockquote class="founder-quote">“Specializing in the Apartment Industry, helping managers find great quality personnel.”</blockquote>
 ${T('p', 'Evelyn Touchette, on LinkedIn', 'Evelyn Touchette, en LinkedIn', 'class="cite"')}
@@ -431,10 +506,53 @@ ${T('p', 'Whether you need a shift covered or you are looking for your next job,
 </section>`;
 }
 
+// Industries (ROUND3-BRIEF updates 8, 9, 9b): multifamily leads; plain factual lines only, no stats or claims.
+const IND_ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M8 11h1M15 11h1"/></svg>',
+  factory: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 18h2M12 18h2"/></svg>',
+  headset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>',
+  clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+  payroll: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+};
+const INDUSTRIES = [
+  { id: 'multifamily', icon: 'home', lead: true, en: ['Multifamily', 'Leasing, maintenance, make-ready, grounds and office roles at apartment communities. Our lead specialty since 2010.'], es: ['Multifamiliar', 'Puestos de arrendamiento, mantenimiento, make-ready, áreas verdes y oficina en comunidades de apartamentos. Nuestra especialidad principal desde 2010.'] },
+  { id: 'manufacturing', icon: 'factory', en: ['Manufacturing', 'Staff for manufacturing employers.'], es: ['Manufactura', 'Personal para empresas de manufactura.'] },
+  { id: 'call-centers', icon: 'headset', en: ['Call centers', 'Staff for call center teams.'], es: ['Centros de llamadas', 'Personal para equipos de centros de llamadas.'] },
+  { id: 'administrative', icon: 'clipboard', en: ['Administrative', 'Administrative and office support staff.'], es: ['Administración', 'Personal administrativo y de apoyo de oficina.'] },
+  { id: 'sales', icon: 'tag', en: ['Sales', 'Staff for sales teams.'], es: ['Ventas', 'Personal para equipos de ventas.'] },
+  { id: 'warehouse', icon: 'box', en: ['Warehouse', 'Staff for warehouse operations.'], es: ['Almacén', 'Personal para operaciones de almacén.'] },
+  { id: 'payrolling', icon: 'payroll', en: ['Payrolling services', 'Already chosen your workers? ASAP handles their payroll.'], es: ['Servicios de nómina', '¿Ya eligió a sus trabajadores? ASAP se encarga de su nómina.'] },
+];
+function industryList(P, { page = false } = {}) {
+  return `<ul class="ind-grid${page ? ' ind-page' : ''}">
+${INDUSTRIES.map((x) => {
+    const more = x.lead
+      ? `<span class="ind-links"><a href="${P}job-seekers/index.html">${S('Apartment jobs', 'Empleos en apartamentos')}</a><a href="${P}employers/index.html">${S('Apartment staffing', 'Personal para apartamentos')}</a></span>`
+      : (page ? `<span class="ind-links"><a href="${P}employers/index.html#request">${S('Request staff', 'Solicitar personal')}</a></span>` : '');
+    const title = page ? T('h2', x.en[0], x.es[0]) : T('h3', x.en[0], x.es[0]);
+    return `<li class="ind${x.lead ? ' ind-lead' : ''}" id="${page ? x.id : 'ind-' + x.id}"><span class="ind-ic" aria-hidden="true">${IND_ICON[x.icon]}</span><div>${title}${T('p', x.en[1], x.es[1])}${more}</div></li>`;
+  }).join('\n')}
+</ul>`;
+}
+function industriesSection(P) {
+  return `<section class="section section-dawn industries" id="industries" aria-labelledby="ind-h">
+<div class="wrap">
+<div class="sec-head">
+${T('h2', 'Industries we staff', 'Industrias que atendemos', 'id="ind-h"')}
+${T('p', 'Apartment communities come first. Staff are placed temporary, temp-to-hire or buy out, and every candidate is personally interviewed and evaluated first.', 'Las comunidades de apartamentos van primero. El personal se coloca de forma temporal, temporal a permanente o con compra de contrato, y cada candidato es entrevistado y evaluado personalmente primero.', 'class="lead"')}
+</div>
+${industryList(P)}
+<p class="ind-more"><a class="btn btn-line" href="${P}industries/index.html">${S('All industries', 'Todas las industrias')}</a></p>
+</div>
+</section>`;
+}
+
 // ---------- pages ----------
 const pages = {};
 
-pages['index.html'] = (P = '') => head({ title: 'ASAP Personnel | Staffing for apartment communities', desc: 'ASAP Personnel staffs apartment communities only: leasing, office, maintenance, make-ready and grounds roles in Dallas, Fort Worth, Houston and The Woodlands since 2010.', depth: 0, current: '' }) + `
+pages['index.html'] = (P = '') => head({ title: 'ASAP Personnel | Staffing for apartment communities and more', desc: 'ASAP Personnel: staffing for apartment communities, manufacturing, call centers, admin, sales, warehouse and payrolling in Dallas, Fort Worth, Houston and Atlanta. Since 2010.', depth: 0, current: '' }) + `
 ${theDay(P)}
 ${proofBand(P, { id: 'after-day' })}
 <section class="section">
@@ -451,11 +569,12 @@ ${T('h2', 'Short-handed at your property?', '¿Le falta personal en su propiedad
 ${T('p', 'Tell us the role, the start date and the property. Temporary, temp-to-hire or buy out. Every candidate is personally interviewed and evaluated first.', 'Díganos el puesto, la fecha de inicio y la propiedad. Temporal, temporal a permanente o compra de contrato. Cada candidato es entrevistado y evaluado en persona primero.')}
 ${T('p', '4-hour minimum billed per assignment. Cancel by 6 PM the day before.', 'Mínimo de 4 horas facturadas por asignación. Cancelaciones antes de las 6 PM del día anterior.', 'class="small"')}
 <div class="btn-row">${btnReq(P)}${btnCall()}</div>
-<p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: call center, manufacturing, engineering, quality control, automotive.', 'También atendemos contratos gubernamentales: centros de llamadas, manufactura, ingeniería, control de calidad, automotriz.')} <a href="${P}employers/index.html#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>
+<p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse, payrolling.', 'También atendemos contratos gubernamentales: manufactura, centros de llamadas, administración, ventas, almacén, servicios de nómina.')} <a href="${P}employers/index.html#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>
 </div>
 </div>
 </div>
 </section>
+${industriesSection(P)}
 <section class="section section-mist" id="jobs" tabindex="-1">
 <div class="wrap">
 <div class="sec-head">
@@ -481,8 +600,8 @@ ${utilityDoor(P)}
 <section class="section section-sand">
 <div class="wrap">${founderBlock(P, false)}
 <div class="gov-note">
-<span class="seal" aria-hidden="true">${ICON.capitol}</span>
-<p>${S('Also: ASAP is registered on SAM.gov for government contracts, staffing call center, manufacturing, engineering, quality control and automotive roles.', 'Además: ASAP está registrada en SAM.gov para contratos gubernamentales, con personal de centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.')} <a href="${P}employers/index.html#government">${S('About government contracts', 'Sobre contratos gubernamentales')}</a></p>
+<span class="mark-fed">${fedSeal(P)}</span>
+<p>${S('Also: ASAP is a registered federal contractor on SAM.gov, staffing manufacturing, call center, administrative, sales, warehouse and payrolling roles.', 'Además: ASAP es contratista federal registrado en SAM.gov, con personal de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.')} <a href="${P}employers/index.html#government">${S('About government contracts', 'Sobre contratos gubernamentales')}</a></p>
 </div>
 </div>
 </section>
@@ -500,8 +619,8 @@ ${credSection(P)}
 ${reviewsSection()}
 ` + foot(0, `<script defer src="${P}assets/js/day.js"></script><script defer src="${P}assets/js/cred.js"></script>`);
 
-pages['job-seekers/index.html'] = (P = '../') => head({ title: 'Apartment jobs | ASAP Personnel', desc: 'Leasing, office, maintenance, make-ready and grounds jobs at apartment communities. Apply on ASAP Personnel’s job board.', depth: 1, current: 'job-seekers' }) + `
-${pageHead({ tone: 'dawn', strip: P + 'assets/img/photo/groundskeeper.jpg', h1en: 'Find work at apartment communities near home.', h1es: 'Encuentre trabajo en comunidades de apartamentos cerca de casa.', leaden: 'ASAP Personnel staffs apartment communities only. Pick a role, apply on our job board, and a recruiter interviews you before placement.', leades: 'ASAP Personnel da personal solo a comunidades de apartamentos. Elija un puesto, aplique en nuestra bolsa de trabajo y un reclutador le entrevista antes de colocarle.', buttons: `<div class="btn-row">${btnFind()}${btnCall()}</div>` })}
+pages['job-seekers/index.html'] = (P = '../') => head({ title: 'Jobs | ASAP Personnel', desc: 'Jobs at apartment communities (leasing, office, maintenance, make-ready, grounds) and in manufacturing, call centers, admin, sales and warehouse. Apply on ASAP Personnel’s job board.', depth: 1, current: 'job-seekers' }) + `
+${pageHead({ tone: 'dawn', strip: P + 'assets/img/photo/groundskeeper.jpg', h1en: 'Find work at apartment communities near home.', h1es: 'Encuentre trabajo en comunidades de apartamentos cerca de casa.', leaden: 'ASAP Personnel staffs apartment communities, and more. Pick a role, apply on our job board, and a recruiter interviews you before placement.', leades: 'ASAP Personnel da personal a comunidades de apartamentos, y más. Elija un puesto, aplique en nuestra bolsa de trabajo y un reclutador le entrevista antes de colocarle.', buttons: `<div class="btn-row">${btnFind()}${btnCall()}</div>` })}
 <section class="section">
 <div class="wrap">
 <div class="sec-head">${T('h2', 'How it works', 'Cómo funciona')}</div>
@@ -575,8 +694,8 @@ ${T('p', 'This preview does not send anything, so nothing was sent. For staff to
 <div class="btn-row">${btnCall('btn-navy')}<button class="btn btn-line" type="button" data-reset="req-form">${S('Start a new request', 'Nueva solicitud')}</button></div>
 </div>`;
 
-pages['employers/index.html'] = (P = '../') => head({ title: 'Request apartment staff | ASAP Personnel', desc: 'Leasing, office and maintenance staff for apartment communities. Temporary, temp-to-hire and buy out. Request staff from ASAP Personnel.', depth: 1, current: 'employers' }) + `
-${pageHead({ tone: 'sky', strip: P + 'assets/img/photo/leasing-office.jpg', h1en: 'Staff your apartment community with people who know apartments.', h1es: 'Dé personal a su comunidad con gente que conoce los apartamentos.', leaden: 'Since 2010, ASAP Personnel has placed leasing, office and maintenance staff at apartment communities. It is our specialty and the heart of the business.', leades: 'Desde 2010, ASAP Personnel coloca personal de arrendamiento, oficina y mantenimiento en comunidades de apartamentos. Es nuestra especialidad y el corazón del negocio.', buttons: `<div class="btn-row">${btnReq(P)}${btnCall()}</div><p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: call center, manufacturing, engineering, quality control, automotive.', 'También atendemos contratos gubernamentales: centros de llamadas, manufactura, ingeniería, control de calidad, automotriz.')} <a href="#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>` })}
+pages['employers/index.html'] = (P = '../') => head({ title: 'Request staff | ASAP Personnel', desc: 'Staff for apartment communities, manufacturing, call centers, admin, sales and warehouse, plus payrolling services. Temporary, temp-to-hire and buy out. Request staff from ASAP Personnel.', depth: 1, current: 'employers' }) + `
+${pageHead({ tone: 'sky', strip: P + 'assets/img/photo/leasing-office.jpg', h1en: 'Staff your apartment community with people who know apartments.', h1es: 'Dé personal a su comunidad con gente que conoce los apartamentos.', leaden: 'Since 2010, ASAP Personnel has placed leasing, office and maintenance staff at apartment communities. It is our specialty and the heart of the business.', leades: 'Desde 2010, ASAP Personnel coloca personal de arrendamiento, oficina y mantenimiento en comunidades de apartamentos. Es nuestra especialidad y el corazón del negocio.', buttons: `<div class="btn-row">${btnReq(P)}${btnCall()}</div><p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse, payrolling.', 'También atendemos contratos gubernamentales: manufactura, centros de llamadas, administración, ventas, almacén, servicios de nómina.')} <a href="#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>` })}
 ${proofBand(P)}
 <section class="section">
 <div class="wrap">
@@ -602,14 +721,25 @@ ${T('p', 'Terms: 4-hour minimum billed per assignment. Cancellations by 6 PM the
 <section class="section gov" id="government" tabindex="-1">
 <div class="wrap gov-grid">
 <div>
-<span class="seal seal-lg" aria-hidden="true">${ICON.capitol}</span>
-${T('h2', 'Government contracts', 'Contratos gubernamentales')}
-${T('p', 'ASAP Personnel is registered on SAM.gov for government contracts. Alongside our apartment work, we staff a small set of roles for government buyers.', 'ASAP Personnel está registrada en SAM.gov para contratos gubernamentales. Además de nuestro trabajo con apartamentos, cubrimos un conjunto de puestos para compradores gubernamentales.', 'class="lead"')}
+<div class="gov-head">${fedSeal(P, 140)}<div>${T('h2', 'Government contracts', 'Contratos gubernamentales')}${T('p', 'Registered Federal Contractor', 'Contratista federal registrado', 'class="gov-kicker"')}</div></div>
+${T('p', 'Registered on SAM.gov. Alongside our apartment work, we staff a small set of roles for government buyers.', 'Registrada en SAM.gov. Además de nuestro trabajo con apartamentos, cubrimos un conjunto de puestos para compradores gubernamentales.', 'class="lead"')}
+<div class="gov-factbox">
+<!-- SAM.gov registration facts (BADGES.md updates 6, 7, 7b). Verified public record; confirm with ASAP before launch. -->
+<dl class="gov-facts">
+<div class="gf-2"><dt data-es="Razón social">Legal name</dt><dd>ASAP PERSONNEL, INC.</dd></div>
+<div><dt>UEI</dt><dd>JMNYVB2WKJH7</dd></div>
+<div><dt>CAGE</dt><dd>6LMN3</dd></div>
+<div><dt data-es="Registrada">Registered</dt><dd data-es="Desde 2011">Since 2011</dd></div>
+<div><dt data-es="Activa hasta">Active through</dt><dd data-es="Septiembre de 2027">September 2027</dd></div>
+<div class="gf-3"><dt>NAICS</dt><dd>561320 · <span data-es="Servicios de personal temporal">Temporary Help Services</span></dd></div>
+</dl>
+<p class="gov-sam"><a href="${SAM_URL}" ${ext}>${S('SAM.gov entity information', 'Información de entidades en SAM.gov')}</a>${fedVh()}</p>
+</div>
 </div>
 <div class="gov-roles">
 ${T('h3', 'Roles we staff on government contracts', 'Puestos que cubrimos en contratos gubernamentales')}
 <ul>
-${T('li', 'Call center', 'Centro de llamadas')}${T('li', 'Manufacturing', 'Manufactura')}${T('li', 'Engineering', 'Ingeniería')}${T('li', 'Quality control', 'Control de calidad')}${T('li', 'Automotive', 'Automotriz')}
+${T('li', 'Manufacturing', 'Manufactura')}${T('li', 'Call center', 'Centro de llamadas')}${T('li', 'Administrative', 'Administración')}${T('li', 'Sales', 'Ventas')}${T('li', 'Warehouse', 'Almacén')}${T('li', 'Payrolling', 'Servicios de nómina')}
 </ul>
 <p>${S('To discuss a contract, call the Dallas corporate office.', 'Para hablar de un contrato, llame a la oficina corporativa de Dallas.')}</p>
 ${btnCall('btn-navy')}
@@ -625,8 +755,8 @@ ${reqForm(P)}
 </section>
 ` + foot(1);
 
-pages['about/index.html'] = (P = '../') => head({ title: 'About ASAP Personnel and our team', desc: 'ASAP Personnel was founded in 2010 by Evelyn Touchette to staff apartment communities only. Meet the team.', depth: 1, current: 'about' }) + `
-${pageHead({ tone: 'amber', strip: P + 'assets/img/photo/pool-community.jpg', h1en: 'Apartment staffing since 2010, built by people who love it.', h1es: 'Personal para apartamentos desde 2010, creado por gente a la que le apasiona.', leaden: 'ASAP Personnel has one specialty: staffing for the apartment and multifamily industry, from Dallas, Arlington, Houston and Atlanta.', leades: 'ASAP Personnel tiene una especialidad: personal para la industria de apartamentos y multifamiliar, desde Dallas, Arlington, Houston y Atlanta.' })}
+pages['about/index.html'] = (P = '../') => head({ title: 'About ASAP Personnel and our team', desc: 'ASAP Personnel was founded in 2010 by Evelyn Touchette. Apartment staffing specialists who also staff manufacturing, call centers, admin, sales and warehouse, and provide payrolling. Meet the team.', depth: 1, current: 'about' }) + `
+${pageHead({ tone: 'amber', strip: P + 'assets/img/photo/pool-community.jpg', h1en: 'Apartment staffing since 2010, built by people who love it.', h1es: 'Personal para apartamentos desde 2010, creado por gente a la que le apasiona.', leaden: 'ASAP Personnel’s lead specialty is staffing for the apartment and multifamily industry, from Dallas, Arlington, Houston and Atlanta.', leades: 'La especialidad principal de ASAP Personnel es el personal para la industria de apartamentos y multifamiliar, desde Dallas, Arlington, Houston y Atlanta.' })}
 <section class="section section-dawn founder-long" data-zoom-track>
 <div class="wrap">${founderBlock(P, true)}</div>
 </section>
@@ -634,7 +764,7 @@ ${pageHead({ tone: 'amber', strip: P + 'assets/img/photo/pool-community.jpg', h1
 <div class="wrap">
 <div class="sec-head">${T('h2', 'What ASAP stands on', 'En qué se basa ASAP')}</div>
 <ul class="cards3">
-<li class="card">${T('h3', 'One industry', 'Una industria')}${T('p', 'Leasing, office, maintenance, make-ready and grounds roles for apartment communities: the specialty since day one. Registered on SAM.gov, ASAP also staffs call center, manufacturing, engineering, quality control and automotive roles on government contracts.', 'Puestos de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes para comunidades de apartamentos: la especialidad desde el primer día. Registrada en SAM.gov, ASAP también cubre puestos de centros de llamadas, manufactura, ingeniería, control de calidad y automotriz en contratos gubernamentales.')}</li>
+<li class="card">${T('h3', 'Apartments first', 'Primero, los apartamentos')}${T('p', 'Leasing, office, maintenance, make-ready and grounds roles for apartment communities: the specialty since day one. Registered on SAM.gov, ASAP also staffs manufacturing, call center, administrative, sales, warehouse and payrolling roles on government contracts.', 'Puestos de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes para comunidades de apartamentos: la especialidad desde el primer día. Registrada en SAM.gov, ASAP también cubre puestos de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina en contratos gubernamentales.')}</li>
 <li class="card">${T('h3', 'Training that listens', 'Capacitación que escucha')}${T('p', 'Training classes in leasing and management, built on real-time feedback from the properties we serve.', 'Clases de arrendamiento y administración basadas en comentarios en tiempo real de las propiedades que atendemos.')}</li>
 <li class="card">${T('h3', 'Growing', 'En crecimiento')}${T('p', 'Expanding beyond DFW and Houston, across the rest of Texas and into Georgia.', 'Creciendo más allá de DFW y Houston, por el resto de Texas y hacia Georgia.')}</li>
 </ul>
@@ -647,7 +777,7 @@ ${badges(P)}
 <dl class="story-list">
 <div><dt data-es="Negocio acreditado por el BBB, A+">BBB Accredited Business, A+</dt><dd>${S('Accredited by the Better Business Bureau since August 2014 and rated A+.', 'Acreditada por el Better Business Bureau desde agosto de 2014, con calificación A+.')} <a href="${BBB_URL}" ${ext}>${S('See the BBB profile', 'Ver el perfil del BBB')}</a></dd></div>
 <div><dt data-es="Empresa certificada propiedad de una mujer">Certified Woman-Owned Business</dt><dd>${S('Evelyn Touchette founded ASAP in 2010, and the company has held its woman-owned certification for over 10 years.', 'Evelyn Touchette fundó ASAP en 2010, y la empresa tiene su certificación de propiedad femenina desde hace más de 10 años.')}</dd></div>
-<div><dt data-es="Registrada en SAM.gov">Registered on SAM.gov</dt><dd>${S('Registered for government contracts in call center, manufacturing, engineering, quality control and automotive roles.', 'Registrada para contratos gubernamentales en centros de llamadas, manufactura, ingeniería, control de calidad y automotriz.')}</dd></div>
+<div><dt data-es="Contratista federal registrado">Registered Federal Contractor</dt><dd>${S('Registered on SAM.gov for government contracts in manufacturing, call center, administrative, sales, warehouse and payrolling roles.', 'Registrada en SAM.gov para contratos gubernamentales en manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.')}</dd></div>
 <div><dt data-es="RealPage, proveedor acreditado">RealPage Credentialed Vendor</dt><dd>${S('Credentialed as a vendor for properties that manage suppliers through RealPage.', 'Acreditada como proveedor para propiedades que gestionan proveedores con RealPage.')}</dd></div>
 <div><dt data-es="American Staffing Association">American Staffing Association</dt><dd>${S('A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria de personal.')}</dd></div>
 <div><dt data-es="Marca registrada">ASAP Personnel®</dt><dd>${S('ASAP Personnel® is a registered trademark.', 'ASAP Personnel® es una marca registrada.')}</dd></div>
@@ -723,6 +853,16 @@ ${T('p', 'Apply on ASAP’s job board. Every candidate is personally interviewed
 </div>
 </section>
 ` + foot(2);
+
+pages['industries/index.html'] = (P = '../') => head({ title: 'Industries we staff | ASAP Personnel', desc: 'ASAP Personnel staffs apartment communities, manufacturing, call centers, admin, sales and warehouse, and provides payrolling services. Dallas, Fort Worth, Houston and Atlanta.', depth: 1, current: 'industries' }) + `
+${pageHead({ tone: 'sky', h1en: 'Industries we staff.', h1es: 'Industrias que atendemos.', leaden: 'Apartment communities have been ASAP’s lead specialty since 2010. ASAP also staffs manufacturing, call centers, administrative, sales and warehouse roles, and provides payrolling services.', leades: 'Las comunidades de apartamentos son la especialidad principal de ASAP desde 2010. ASAP también cubre puestos de manufactura, centros de llamadas, administración, ventas y almacén, y ofrece servicios de nómina.', buttons: `<div class="btn-row">${btnReq(P)}${btnCall()}</div>` })}
+<section class="section">
+<div class="wrap">
+${industryList(P, { page: true })}
+<p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse, payrolling.', 'También atendemos contratos gubernamentales: manufactura, centros de llamadas, administración, ventas, almacén, servicios de nómina.')} <a href="${P}employers/index.html#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>
+</div>
+</section>
+` + foot(1);
 
 pages['contact/index.html'] = (P = '../') => head({ title: 'Contact | ASAP Personnel', desc: 'Call or write to ASAP Personnel. Branches in Dallas, Arlington, Houston and Atlanta.', depth: 1, current: 'contact' }) + `
 ${pageHead({ tone: 'sky', h1en: 'Talk to a person at ASAP.', h1es: 'Hable con una persona de ASAP.', leaden: 'The fastest way is a phone call: 972-432-6667, Monday to Friday, 8:00 AM to 5:00 PM.', leades: 'Lo más rápido es una llamada: 972-432-6667, de lunes a viernes, de 8:00 AM a 5:00 PM.', buttons: `<div class="btn-row">${btnCall('btn-navy')}${btnReq(P)}</div>` })}

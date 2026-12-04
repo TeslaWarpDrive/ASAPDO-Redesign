@@ -18,6 +18,10 @@
         if (!n.hasAttribute('data-en-label')) n.setAttribute('data-en-label', n.getAttribute('aria-label') || '');
         n.setAttribute('aria-label', lang === 'es' ? n.getAttribute('data-es-label') : n.getAttribute('data-en-label'));
       });
+      $$('[data-es-content]').forEach(function (n) {
+        if (!n.hasAttribute('data-en-content')) n.setAttribute('data-en-content', n.getAttribute('content') || '');
+        n.setAttribute('content', lang === 'es' ? n.getAttribute('data-es-content') : n.getAttribute('data-en-content'));
+      });
       $$('[data-es-placeholder]').forEach(function (n) {
         if (!n.hasAttribute('data-en-placeholder')) n.setAttribute('data-en-placeholder', n.getAttribute('placeholder') || '');
         n.setAttribute('placeholder', lang === 'es' ? n.getAttribute('data-es-placeholder') : n.getAttribute('data-en-placeholder'));

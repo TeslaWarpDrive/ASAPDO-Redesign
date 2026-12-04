@@ -23,7 +23,7 @@ An honest record of every tool the brief asked for, what it made, and where its 
 | design-arsenal resources | GSAP 3.12.5 + ScrollTrigger (vendored); Fontshare (Gambetta); Google Fonts (Figtree); Motion Primitives text-effect idea for the word-by-word review reveal (now faster and quieter); 60fps.design for motion pacing | `assets/js/gsap.min.js`, `assets/js/ScrollTrigger.min.js`, `assets/fonts/*` | Fonts self-hosted woff2. |
 | Claude Design System artifact (round 3) | Quiet Daylight tokens, type, badges, plates, buttons, usage rules | https://claude.ai/artifact/RJsHVTSkhA8gax6JNirUKR | Design canvas type. |
 | Claude Design canvas artifact (round 3) | Homepage mock, desktop 1440 and phone 390 artboards | https://claude.ai/artifact/Vncn9zdVsoVpPf8PJmzW5u | Uses the round 3 design system. |
-| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*.jpg` (49 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
+| Built-in browser QA | Local QA at 1440x900 and 390x844: the day forward and back (dawn, 7:00, 9:00, 11:00, 2:00, 4:00, dusk), trust row, reviews, team gather, all 10 pages, reduced motion (matchMedia forced in a temporary copy, since deleted), EN/ES toggle, request form confirmation | `_qa/*` (58 shots) | Fixed during QA: hero text could stay hidden when animation frames were paused (hero text is now never hidden), the hero photo pushed the H1 below the fold in reduced motion (photo now last), six-across badges were cramped (now three columns, two on phones), a faint sun dial, an untranslated screen-reader note on the BBB badge. |
 
 ## Update 4: official marks and "Credentials, earned one day at a time"
 
@@ -71,6 +71,38 @@ The pinned day story is now a photoreal "day film", scrubbed by scroll in both d
 - QA: `_qa/46` to `_qa/49` (showcase and footer, at 1440 and 390).
 - As with every mark here: confirm usage with ASAP and each association before launch.
 
+## Update 7: Registered Federal Contractor, trademark, "not apartments-only" and Industries (one commit)
+
+- **Final credential marks (gold):** the "Registered Federal Contractor" seal and the registered-trademark shield come from `r2-assets/marks` (original vector art, no government insignia). This template uses the gold versions because they suit the golden-hour palette. Both are used as supplied, via `<img>`, with no recolour or crop. Sizes:
+  - Seal: 72px in rows; 140px in the credentials showcase and the Government section.
+  - Shield: 120px tall everywhere, so its lettering reads.
+  - A light sheen plays on hover only, and is off under reduced motion.
+- **Federal Contractor badge** (replaces the SAM.gov badge in the trust row, credentials showcase, footer, About and the Government section). It links to https://sam.gov/entity-information (opens in a new tab, with screen-reader text). Lines:
+  - "Registered Federal Contractor"
+  - "Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7"
+  - Muted: "CAGE 6LMN3 · NAICS 561320 · Cert. No. WBENC #——". The certificate number is a visibly unfilled slot with an HTML comment; Evelyn's number goes there and is never invented.
+  - Never "WOSB", "Small Business" or "SB".
+  - Full Spanish.
+- **Trademark badge:** "Registered Trademark", "ASAP PERSONNEL® · U.S. Reg. No. 8,164,721", linked to USPTO TSDR serial 99065897 (registered Mar 10, 2026). The footer's separate trademark sentence was absorbed into it.
+- **Government section facts:**
+  - Legal name ASAP PERSONNEL, INC.
+  - UEI and CAGE
+  - NAICS 561320 Temporary Help Services
+  - Registered since 2011; active through September 2027
+  - Link to SAM.gov entity information
+- **Government roles** (UPDATE 9b), everywhere: manufacturing, call center, administrative, sales, warehouse, payrolling. Engineering, quality control and automotive are removed in EN and ES.
+- **Not apartments-only** (UPDATE 8): every exclusivity claim is removed in EN and ES (meta, OG, hero sublines, About, founder heading, Job seekers). Apartments stay the lead specialty.
+- **Industries** (UPDATE 9):
+  - New "Industries we staff" section on Home, after the apartment story.
+  - New `industries/index.html`, linked from the main nav, the footer and the home section. There is no separate site-map file in this build.
+  - Seven industries in order: Multifamily first, then Manufacturing, Call centers, Administrative, Sales, Warehouse and Payrolling services. Each has one plain factual line, type and icons only, no new imagery.
+  - Titles, meta descriptions and OG text were rewritten, with Spanish versions swapped in by the EN/ES toggle (`data-es-content`).
+- **Rebalanced so the bigger marks do not add length:**
+  - Desktop: the badge grid is two rows, with the shield spanning both rows and the seal spanning two columns.
+  - Phones: badges are compact full-width rows, with RealPage and ASA paired; footer link columns sit side by side.
+  - Desktop nav is slightly tighter, with the header phone as an icon button above 1360px, so eight items fit in EN and ES.
+- **QA:** `_qa/50` to `_qa/59`.
+
 ## Badges and official seal files
 
 Superseded in part by update 4 above: BBB, WBENC Women Owned, RealPage, ASA and the association logos now use their official files (supplied in `r2-assets/badges/`, nothing pulled from the web by this build). SAM.gov and the trademark stay as this build's own badges. Each badge and credential plate has an HTML comment (`MARK ...`) naming its source and the launch check.
@@ -78,6 +110,8 @@ Superseded in part by update 4 above: BBB, WBENC Women Owned, RealPage, ASA and 
 Before going live, the official seal files must come from ASAP's own member logins: the BBB Dynamic Seal (from ASAP's BBB business login; BBB treats copied seals as fraudulent), the American Staffing Association member logo (members-only download), and the woman-owned certifier's mark once the certifying body is confirmed. RealPage publishes no credentialed-vendor badge, so that one stays as text.
 
 ## Placeholders, visibly marked on the page
+
+- WBENC certificate number in the Registered Federal Contractor block ("Cert. No. WBENC #——", dashed slot plus an HTML comment). It awaits Evelyn's number.
 
 - Online booking link (Employers, Contact)
 - Atlanta recruiter name and direct line (Locations)
