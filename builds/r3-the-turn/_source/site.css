@@ -568,25 +568,29 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
   .sc-eyebrow { margin-bottom: 6px; }
 }
 
-/* ---------- member associations row (round 3, rev 2): association logos exactly as supplied, on white plates. */
-.mem-h { margin: 0 0 14px; font: 650 17px/1.3 var(--sans); color: var(--moon); }
-.mem-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.as-plate { display: flex; align-items: center; justify-content: center; height: 76px; padding: 0 16px; border-radius: 14px; background: #fff; }
-.as-plate img { display: block; width: auto; max-width: none; height: 50px; }
-.as-taa img { height: 46px; } .as-asa img { height: 70px; }
-.as-text span { font: 700 14px/1.15 var(--sans); color: #0A1230; max-width: 13ch; text-align: center; letter-spacing: .01em; }
-.sc-mem { padding-bottom: clamp(64px, 8vw, 110px); }
-.sc:not(.live) .sc-mem { padding-top: 0; }
-.sc.live .sc-mem { padding-top: 40px; }
-.mem-foot { margin-top: 26px; }
-.mem-foot .as-plate { height: 64px; padding: 0 12px; border-radius: 12px; }
-.mem-foot .as-plate img { height: 42px; } .mem-foot .as-taa img { height: 38px; } .mem-foot .as-asa img { height: 58px; }
+/* ---------- member associations (round 3, rev 3): one compact, centred row of seven even tiles that wraps
+   3 + 3 + 1 on phones. Logos exactly as supplied, contained inside white plates (never stretched). */
+.mem { text-align: center; }
+.mem-h { max-width: none; margin: 0 0 14px; font: 650 16px/1.3 var(--sans); color: var(--moon); }
+.mem-list { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.as-plate { flex: none; box-sizing: border-box; width: 148px; height: 76px; padding: 10px 12px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #fff; }
+.as-plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.as-naa img { min-width: 100px; max-height: none; }
+.as-naa, .mem-foot .as-naa { padding-top: 2px; padding-bottom: 2px; }
+.as-asa { padding: 4px 12px; }
+.sc-mem { padding-top: 8px; padding-bottom: clamp(56px, 6vw, 88px); }
+.mem-foot { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--night-line); }
+.mem-foot .as-plate { width: 132px; height: 66px; padding: 8px 10px; border-radius: 12px; }
+.mem-foot .as-asa { padding: 3px 10px; }
 @media (max-width: 640px) {
-  .mem-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .as-plate, .mem-foot .as-plate { height: 60px; padding: 0 6px; border-radius: 10px; }
-  .as-plate img, .mem-foot .as-plate img { height: auto; max-height: 40px; max-width: 100%; }
-  .as-asa img, .mem-foot .as-asa img { max-height: 54px; }
-  .as-text span { font-size: 12px; }
+  .mem-h { margin-bottom: 10px; font-size: 15px; }
+  .mem-list { gap: 6px; }
+  .as-plate, .mem-foot .as-plate { width: calc((100% - 12px) / 3); height: 54px; padding: 5px 6px; border-radius: 10px; }
+  .sc-mem { padding-bottom: 44px; }
+  .mem-foot { margin-top: 20px; padding-top: 18px; }
+  .as-naa, .mem-foot .as-naa { padding: 1px 2px; } .as-naa img { width: 100px; max-width: none; }
+  .as-asa, .mem-foot .as-asa { padding: 2px 6px; }
+}
 }
 .creds-story .cred-in { flex-direction: column; align-items: flex-start; gap: 14px; }
 .creds-story .seal, .creds-foot .seal { width: 52px; height: 52px; }

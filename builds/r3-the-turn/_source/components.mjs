@@ -391,18 +391,20 @@ export function showcase(root) {
 </section>`;
 }
 
-// ---------- member associations (round 3, rev 2): the exact logo files ASAP shows on asapdo.com, unaltered,
-// on white plates at or below native size. NAA has no file there, so it is set as text.
+// ---------- member associations (round 3, rev 3): one compact, centred row of seven even tiles.
+// Exact logo files, unaltered, on white plates: TAA, AAGD, AATC, HAA (as shown on asapdo.com), FWAA (livefw.org),
+// NAA member logo (naahq.org: colour, light plate, never under 100px wide) and the full-colour ASA lockup.
 const ASSOC = [
   ['assoc-TAA-logo.png', 142, 56, 'Texas Apartment Association', 'taa'],
   ['assoc-aagd-logo.png', 123, 60, 'Apartment Association of Greater Dallas', 'aagd'],
   ['assoc-aatc-logo.png', 162, 60, 'Apartment Association of Tarrant County', 'aatc'],
   ['assoc-houston-apartment-association-logo.png', 107, 60, 'Houston Apartment Association', 'haa'],
+  ['fwaa-logo.png', 500, 200, 'Fort Worth Apartment Association', 'fwaa'],
+  ['naa-NAA-Logo-MEMBER-LoRes.png', 257, 131, 'National Apartment Association member', 'naa'],
   ['assoc-asa-logo.png', 464, 348, 'American Staffing Association', 'asa'],
 ];
 export function associations(root, { variant = 'sc' } = {}) {
-  const items = ASSOC.map(([src, w, h, alt, k]) => `<li class="as-plate as-${k}"><img src="${root}assets/badges/${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></li>`).join('')
-    + `<li class="as-plate as-naa as-text"><span>National Apartment Association</span></li>`;
+  const items = ASSOC.map(([src, w, h, alt, k]) => `<li class="as-plate as-${k}"><img src="${root}assets/badges/${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></li>`).join('');
   const hid = 'mem-h-' + variant;
   return `<div class="mem mem-${variant}" role="group" aria-labelledby="${hid}">
     <p class="mem-h" id="${hid}">${t('Member associations', 'Asociaciones de las que somos miembros')}</p>
