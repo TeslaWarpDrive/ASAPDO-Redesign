@@ -3,6 +3,7 @@
 Writes every page as <folder>/index.html under builds/r3-since-2010/, with relative links.
 Run: python3 _source/build.py
 """
+import math
 import os, html, time
 V = str(int(time.time()))
 
@@ -133,6 +134,48 @@ def assoc_row(P, cls=""):
     return (f'<!-- Member associations: official logo files as used on asapdo.com, unaltered. NAA has no file, so it is text. Confirm usage with ASAP before launch. -->'
             f'<div class="assoc {cls}"><h3>{t("Member associations", "Asociaciones de las que somos miembros")}</h3><ul>{"".join(lis)}</ul></div>')
 
+def reel(P):
+    """The reel: a scroll-driven film strip through a projector gate. Real dated facts on the strip edge,
+    illustrative footage plays only in the gate, and the strip slows to land on the credentials seal.
+    Default markup is a still contact sheet (reduced motion and no JS)."""
+    frames = [
+        ("still", "vacant-unit", "img", "2010", "2010", "ASAP Personnel opens", "Abre ASAP Personnel", "An empty apartment ready for its next resident", "Un apartamento vacío listo para su próximo residente"),
+        ("video", "leasing", "reel", "2014", "2014", "BBB Accredited, A+", "Acreditada por el BBB, A+", "A leasing professional showing an apartment", "Una profesional de arrendamiento mostrando un apartamento"),
+        ("video", "makeready", "reel", "2020", "2020", "AAGD supplier member", "Proveedor miembro de AAGD", "A make-ready painter finishing a vacant unit", "Un pintor de make ready terminando una unidad vacía"),
+        ("video", "grounds", "reel", "Today", "Hoy", "Four branches, Dallas to Atlanta", "Cuatro oficinas, de Dallas a Atlanta", "A groundskeeper trimming a lawn at sunrise", "Un jardinero recortando el césped al amanecer"),
+        ("still", "hvac-still", "reel", "Today", "Hoy", "Partners across Texas", "Socios en todo Texas", "An open air conditioning unit ready for service", "Una unidad de aire acondicionado abierta para servicio"),
+        ("still", "leasing-office", "img", "Today", "Hoy", "Leasing classes every first Thursday", "Clases de arrendamiento cada primer jueves", "A leasing office ready for the day", "Una oficina de arrendamiento lista para el día"),
+    ]
+    lis = []
+    n = len(frames) + 1
+    for i, (kind, name, folder, y_en, y_es, f_en, f_es, alt_en, alt_es) in enumerate(frames):
+        year = y_en if y_en == y_es else t(y_en, y_es)
+        src = f"{P}assets/{folder}/{name}.jpg"
+        vid = ""
+        cap = t("Illustrative scene", "Escena ilustrativa")
+        if kind == "video":
+            vid = (f'<video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" '
+                   f'data-src="{P}assets/reel/{name}-960.mp4" data-src-sm="{P}assets/reel/{name}-640.mp4"></video>')
+            cap = t("Illustrative footage", "Video ilustrativo")
+        lis.append(f'''<li class="fr fr--{kind}">
+<div class="fr-edge fr-edge--top"><span class="fr-year">{year}</span><span class="fr-fact">{t(f_en, f_es)}</span></div>
+<figure class="fr-pic"><img src="{src}" width="960" height="540" alt="{alt_en}" data-es-alt="{alt_es}" loading="lazy">{vid}</figure>
+<div class="fr-edge fr-edge--bot"><span>{cap}</span><span class="fr-no" aria-hidden="true">ASAP {i+1:02d}</span></div></li>''')
+    seal_svg = ('<svg class="fr-seal-art" viewBox="0 0 400 400" aria-hidden="true">'
+        '<circle cx="200" cy="200" r="186" class="s1"/><circle cx="200" cy="200" r="150" class="s2"/><circle cx="200" cy="200" r="104" class="s3"/>'
+        + "".join(f'<circle cx="{200+150*math.cos(math.radians(a)):.1f}" cy="{200+150*math.sin(math.radians(a)):.1f}" r="13" class="s4"/>' for a in (-90, -18, 54, 126, 198))
+        + '</svg>')
+    lis.append(f'''<li class="fr fr--seal">
+<div class="fr-edge fr-edge--top"><span class="fr-year">{t("Today", "Hoy")}</span><span class="fr-fact">{t("Credentials", "Credenciales")}</span></div>
+<div class="fr-pic fr-seal">{seal_svg}<p class="fr-seal-core"><span>{t("Since", "Desde")}</span><b>2010</b><span>{t("Apartments only", "Solo apartamentos")}</span></p></div>
+<div class="fr-edge fr-edge--bot"><span>{t("Seal drawn for this site", "Sello dibujado para este sitio")}</span><span class="fr-no" aria-hidden="true">ASAP {n:02d}</span></div></li>''')
+    return f'''<section class="reel" id="reel" aria-labelledby="reel-h">
+<div class="reel-scroll"><div class="reel-stage">
+<div class="wrap reel-head"><p class="reel-kicker">{t("The reel", "La película")}</p><h2 id="reel-h">{t("From 2010 to today, on one reel", "De 2010 a hoy, en una sola película")}</h2></div>
+<div class="reel-window"><ol class="reel-track">{"".join(lis)}</ol><div class="reel-gate" aria-hidden="true"></div></div>
+<p class="wrap reel-note">{t("Footage and scenes are illustrative. They do not show ASAP staff or clients.", "El video y las escenas son ilustrativos. No muestran personal ni clientes de ASAP.")}</p>
+</div></div></section>'''
+
 def credentials(P):
     """Homepage showcase: five credentials spin in and lock into one aubergine-and-brass seal."""
     meds = [
@@ -204,6 +247,36 @@ def footer(P):
 </div></footer>
 <div class="actionbar" aria-label="Quick actions"><a class="btn btn--solid" href="{tel(MAIN_TEL)}">{t("Call", "Llamar")}&nbsp;{MAIN_TEL}</a><a class="btn btn--line" href="{P}employers/index.html#request">{t("Request staff", "Solicitar personal")}</a></div>'''
 
+TOKENS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'css', 'tokens.css')).read().strip()
+
+import re
+from PIL import Image as _Img
+_IMGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "img")
+
+def add_srcset(doc):
+    """Phones get the 720px copy of each photo; larger screens keep the full file."""
+    def rep(m):
+        pre, base, name = m.group(1), m.group(2), m.group(3)
+        if "srcset" in pre or not os.path.exists(os.path.join(_IMGDIR, name + "-720.jpg")):
+            return m.group(0)
+        w = _Img.open(os.path.join(_IMGDIR, name + ".jpg")).width
+        return (f'<img {pre}src="{base}{name}.jpg" srcset="{base}{name}-720.jpg 720w, {base}{name}.jpg {w}w" '
+                f'sizes="(max-width: 700px) 92vw, 56vw"')
+    return re.sub(r'<img ([^>]*?)src="([^"]*assets/img/)([\w-]+)\.jpg"', rep, doc)
+
+GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+
+def defer_imgs(doc):
+    """Timeline photos past the first stop load only when the timeline is near (site.js).
+    Without JS a noscript copy shows instead."""
+    def rep(m):
+        tag = m.group(0)
+        real = tag.replace(" data-defer", "")
+        lazy = re.sub(r' src="([^"]+)"', lambda k: f' src="{GIF}" data-src="{k.group(1)}"', real, count=1)
+        lazy = lazy.replace(' srcset="', ' data-srcset="').replace("<img ", "<img data-defer ", 1)
+        return lazy + "<noscript>" + real + "</noscript>"
+    return re.sub(r'<img class="back" data-defer [^>]*>', rep, doc)
+
 def page(slug, title_en, title_es, desc, body, cur=None):
     depth = 0 if slug == "" else slug.count("/") + 1
     P = "../" * depth
@@ -222,8 +295,9 @@ def page(slug, title_en, title_es, desc, body, cur=None):
 <link rel="icon" href="{P}assets/brand/favicon.png">
 <link rel="preload" href="{P}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{P}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{P}assets/css/tokens.css?v={V}">
+<style>{TOKENS}</style>
 <link rel="stylesheet" href="{P}assets/css/site.css?v={V}">
+<noscript><style>img[data-defer]{{display:none}}</style></noscript>
 <script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('asap-lang')==='es')document.documentElement.lang='es'}}catch(e){{}}</script>
 </head>
 <body>
@@ -238,6 +312,7 @@ def page(slug, title_en, title_es, desc, body, cur=None):
 '''
     folder = os.path.join(OUT, slug)
     os.makedirs(folder, exist_ok=True)
+    doc = defer_imgs(add_srcset(doc))
     with open(os.path.join(folder, "index.html"), "w") as f:
         f.write(doc)
 
@@ -327,7 +402,7 @@ def record(P):
         if front:
             fr = f'<img class="front" src="{P}assets/team/evelyn-touchette.jpg" width="341" height="376" alt="Evelyn Touchette, CEO and President" data-es-alt="Evelyn Touchette, directora general y presidenta" loading="lazy">'
         return f'''<li class="rec">
-<figure class="rec-media{' has-front' if front else ''}"><img class="back" src="{P}assets/img/{img_back}" alt="{alt_en}" data-es-alt="{alt_es}" loading="lazy" width="956" height="537">{fr}<figcaption>{t(cap_en, cap_es)}</figcaption></figure>
+<figure class="rec-media{' has-front' if front else ''}"><img class="back"{'' if front else ' data-defer'} src="{P}assets/img/{img_back}" alt="{alt_en}" data-es-alt="{alt_es}" loading="lazy" width="956" height="537">{fr}<figcaption>{t(cap_en, cap_es)}</figcaption></figure>
 <div class="rec-cap"><span class="{cls}" aria-hidden="true">{ytxt}</span><h3><span class="vh">{ytxt}: </span>{t(h_en, h_es)}</h3>{tb(body_en, body_es)}{src}</div></li>'''
     P_ = []
     P_.append(panel("2010", "2010", False, "vacant-unit.jpg", "An empty apartment waiting for its next resident", "Un apartamento vacío esperando a su próximo residente",
@@ -408,13 +483,14 @@ def home(P):
 <div class="btns"><a class="btn btn--solid" href="{P}job-seekers/index.html">{t("Find work", "Buscar trabajo")}</a><a class="btn btn--line" href="{P}employers/index.html#request">{t("Request staff", "Solicitar personal")}</a><a class="tel" href="{tel(MAIN_TEL)}">{t("Call", "Llame al")}&nbsp;{MAIN_TEL}</a></div>
 {gov_line(P)}
 </div>
-<figure class="print"><img src="{P}assets/img/pool-community.jpg" width="956" height="537" alt="An apartment community courtyard and pool on a clear day" data-es-alt="Patio y piscina de una comunidad de apartamentos en un día despejado" fetchpriority="high"><figcaption>{t("Illustrative scene", "Escena ilustrativa")}</figcaption></figure>
+<figure class="print"><img src="{P}assets/img/pool-community.jpg" width="956" height="537" alt="An apartment community courtyard and pool on a clear day" data-es-alt="Patio y piscina de una comunidad de apartamentos en un día despejado" decoding="async"><figcaption>{t("Illustrative scene", "Escena ilustrativa")}</figcaption></figure>
 </div></section>
 {trust_row(P, "hero")}
 <div style="height:clamp(56px,7vw,96px)"></div>
 {record(P)}
-<section class="section"><div class="wrap">{jobs_block(P)}</div></section>
+{reel(P)}
 {credentials(P)}
+<section class="section"><div class="wrap">{jobs_block(P)}</div></section>
 <section class="section section--mist"><div class="wrap">{founder_block(P)}</div></section>
 <section class="section"><div class="wrap">
 <h2 style="max-width:22ch;margin-bottom:40px">{t("What property teams get", "Lo que reciben los equipos de propiedad")}</h2>

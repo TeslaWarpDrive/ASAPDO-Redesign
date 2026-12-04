@@ -209,13 +209,65 @@
     reduce.addEventListener && reduce.addEventListener('change', setupCreds);
   }
 
+  /* ---------- the reel: film strip scrubbed by scroll, footage plays only in the gate ---------- */
+  var rl=doc.querySelector('.reel'), RL=null;
+  function setupReel(){
+    if(!rl) return;
+    var live=!reduce.matches;
+    rl.classList.toggle('is-live', live);
+    var sc=rl.querySelector('.reel-scroll'), tr=rl.querySelector('.reel-track'), frs=[].slice.call(rl.querySelectorAll('.fr'));
+    if(!live){ sc.style.height=''; tr.style.transform=''; frs.forEach(function(f){ f.style.removeProperty('--dim'); var v=f.querySelector('video'); if(v){ v.pause(); v.classList.remove('is-on'); } }); RL=null; return; }
+    var n=frs.length;
+    sc.style.height=Math.round(window.innerHeight*(1+(n-1)*0.62))+'px';
+    var pitch=frs[0].offsetWidth, pic=frs[0].querySelector('.fr-pic').offsetWidth;
+    rl.querySelector('.reel-gate').style.setProperty('--gw', pic+'px');
+    RL={sc:sc,tr:tr,frs:frs,n:n,pitch:pitch,off:(rl.querySelector('.reel-window').clientWidth-pitch)/2,active:-1,small:window.innerWidth<700};
+    tickReel();
+  }
+  function land(p){ /* steady travel, then the strip slows and lands on the seal */
+    var k=0.8, a=0.86; if(p<k) return p/k*a; var u=(p-k)/(1-k); return a+(1-a)*(1-(1-u)*(1-u));
+  }
+  function tickReel(){
+    if(!RL) return;
+    var r=RL.sc.getBoundingClientRect(), span=RL.sc.offsetHeight-window.innerHeight;
+    var p=clamp(-r.top/span,0,1), pos=land(p)*(RL.n-1);
+    RL.tr.style.transform='translate3d('+(RL.off-pos*RL.pitch).toFixed(1)+'px,0,0)';
+    var near=r.top<window.innerHeight && r.bottom>0, act=-1;
+    RL.frs.forEach(function(f,i){
+      var d=Math.abs(i-pos);
+      f.style.setProperty('--dim', (Math.min(d*0.85,1)*0.62).toFixed(3));
+      var v=f.querySelector('video'); if(!v) return;
+      if(near && d<1.6 && !v.getAttribute('src')){ v.src=RL.small?v.getAttribute('data-src-sm'):v.getAttribute('data-src'); }
+      if(near && d<0.42) act=i;
+    });
+    if(act!==RL.active){
+      RL.frs.forEach(function(f,i){ var v=f.querySelector('video'); if(!v) return;
+        if(i===act){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); v.classList.add('is-on'); }
+        else { v.pause(); v.classList.remove('is-on'); } });
+      RL.active=act;
+    }
+  }
+  if(rl){ setupReel(); reduce.addEventListener && reduce.addEventListener('change', setupReel); }
+
+  /* timeline photos past the first stop load as the timeline approaches */
+  (function(){
+    var imgs=[].slice.call(doc.querySelectorAll('img[data-defer]')); if(!imgs.length) return;
+    var go=function(){ imgs.forEach(function(im){ if(im.dataset.srcset){ im.srcset=im.dataset.srcset; } im.src=im.dataset.src; im.removeAttribute('data-defer'); }); imgs=[]; };
+    var rec=doc.querySelector('.record');
+    if(!('IntersectionObserver' in window) || !rec){ go(); return; }
+    /* after first paint: once the page has loaded and gone idle, or sooner if the timeline is close */
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); go(); } },{rootMargin:'0px 0px 40% 0px'});
+    var arm=function(){ setTimeout(function(){ io.observe(rec); (window.requestIdleCallback||function(f){setTimeout(f,1200);})(function(){ io.disconnect(); go(); },{timeout:2500}); }, 600); };
+    if(doc.readyState==='complete') arm(); else window.addEventListener('load', arm);
+  })();
+
   var raf=0;
-  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; onScrollChrome(); if(!reduce.matches){ onScrollDepth(); tickRecord(); tickCreds(); } }); }
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; onScrollChrome(); if(!reduce.matches){ onScrollDepth(); tickRecord(); tickCreds(); tickReel(); } }); }
   window.addEventListener('scroll', onScroll, {passive:true});
   var rt, lastW=window.innerWidth, lastH=window.innerHeight;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){
     var w=window.innerWidth, h=window.innerHeight;
-    if(w!==lastW || Math.abs(h-lastH)>140 || !R){ lastW=w; lastH=h; setupRecord(); setupCreds(); }
+    if(w!==lastW || Math.abs(h-lastH)>140 || !R){ lastW=w; lastH=h; setupRecord(); setupCreds(); setupReel(); }
     onScroll(); },120); });
   onScroll();
 })();

@@ -93,5 +93,5 @@ if mode == 'all':
                 shot(f'{slug}-{w}-{"rm" if red else "motion"}', pg, w, hgt, red)
 for spec in EXTRA:
     name, pg, frac, w, red = spec.split('|')
-    shot(name, pg, int(w), 844 if int(w) < 800 else 900, red == '1', float(frac.lstrip('c')) if frac != '-' else None, sel='.creds-scroll' if frac.startswith('c') else '.rec-scroll')
+    shot(name, pg, int(w), 844 if int(w) < 800 else 900, red == '1', float(frac.lstrip('cr')) if frac != '-' else None, sel={'c':'.creds-scroll','r':'.reel-scroll'}.get(frac[0],'.rec-scroll'))
 chrome.terminate()
