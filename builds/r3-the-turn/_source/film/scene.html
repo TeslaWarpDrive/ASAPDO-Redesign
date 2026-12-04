@@ -1,0 +1,394 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Turn - film renderer</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 900);
+const FORMAT = q.get('fmt') || 'land';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envTex;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(FORMAT === 'land' ? 50 : 66, W / H, 0.05, 60);
+if (FORMAT === 'land') { camera.position.set(1.25, 1.48, 0.25); camera.lookAt(-0.75, 1.0, -5.2); }
+else { camera.position.set(1.0, 1.45, 0.55); camera.lookAt(-0.35, 1.02, -5); }
+
+// ---------- helpers
+const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpC = (c1, c2, t) => new THREE.Color(c1).lerp(new THREE.Color(c2), t);
+function std(color, rough = .8, metal = 0, extra = {}) { return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra }); }
+function box(w, h, d, mat, x, y, z, parent = scene, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+}
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d'); draw && draw(ctx, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return { c, ctx, t };
+}
+
+// ---------- room dims
+const RX0 = -3.5, RX1 = 3.5, RZ0 = -6, RZ1 = 0.6, RH = 2.7;
+
+// ---------- floor (oak planks)
+const floorTex = canvasTex(2048, 2048, (ctx, w, h) => {
+  const rows = 22; const ph = h / rows;
+  for (let r = 0; r < rows; r++) {
+    let x = -rand() * 600;
+    while (x < w) {
+      const len = 500 + rand() * 700;
+      const base = [196 + rand() * 18, 160 + rand() * 16, 118 + rand() * 14];
+      ctx.fillStyle = `rgb(${base[0]|0},${base[1]|0},${base[2]|0})`;
+      ctx.fillRect(x, r * ph, len, ph);
+      for (let g = 0; g < 26; g++) { // grain
+        ctx.strokeStyle = `rgba(120,86,54,${0.05 + rand() * 0.08})`;
+        ctx.lineWidth = 1 + rand() * 2; ctx.beginPath();
+        const yy = r * ph + rand() * ph; ctx.moveTo(x, yy);
+        ctx.bezierCurveTo(x + len * .3, yy + (rand() - .5) * 8, x + len * .6, yy + (rand() - .5) * 8, x + len, yy + (rand() - .5) * 6); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(70,48,30,.55)'; ctx.fillRect(x, r * ph, 2, ph);
+      x += len;
+    }
+    ctx.fillStyle = 'rgba(70,48,30,.45)'; ctx.fillRect(0, r * ph, w, 2);
+  }
+});
+floorTex.t.wrapS = floorTex.t.wrapT = THREE.RepeatWrapping; floorTex.t.repeat.set(1.6, 1.6);
+const floorMat = std(0xffffff, 0.85, 0, { map: floorTex.t, envMapIntensity: 1 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(RX1 - RX0, RZ1 - RZ0), floorMat);
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, (RZ0 + RZ1) / 2); floor.receiveShadow = true; scene.add(floor);
+
+// grime overlay on floor (cleaning wipe)
+const grime = canvasTex(1024, 1024);
+const grimeBase = document.createElement('canvas'); grimeBase.width = grimeBase.height = 1024;
+{ const g = grimeBase.getContext('2d');
+  for (let i = 0; i < 70; i++) { const x = rand() * 1024, y = rand() * 1024, r = 30 + rand() * 120;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(60,50,40,.30)'); gr.addColorStop(1, 'rgba(60,50,40,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(50,42,34,${.25 + rand() * .5})`; g.beginPath(); g.arc(rand() * 1024, rand() * 1024, .6 + rand() * 1.8, 0, 7); g.fill(); }
+  for (let i = 0; i < 9; i++) { g.save(); g.translate(rand() * 1024, rand() * 1024); g.rotate(rand() * 3);
+    g.fillStyle = 'rgba(214,196,150,.95)'; g.fillRect(-26, -7, 52 + rand() * 30, 13); g.restore(); } // tape scraps
+  for (let i = 0; i < 14; i++) { g.strokeStyle = 'rgba(40,34,28,.35)'; g.lineWidth = 2 + rand() * 3; g.beginPath();
+    const x = rand() * 1024, y = rand() * 1024; g.moveTo(x, y); g.lineTo(x + (rand() - .5) * 140, y + (rand() - .5) * 40); g.stroke(); } // scuffs
+}
+const grimeMat = new THREE.MeshBasicMaterial({ map: grime.t, transparent: true, depthWrite: false });
+const grimeMesh = new THREE.Mesh(new THREE.PlaneGeometry(RX1 - RX0, RZ1 - RZ0), grimeMat);
+grimeMesh.rotation.x = -Math.PI / 2; grimeMesh.position.set(0, 0.002, (RZ0 + RZ1) / 2); scene.add(grimeMesh);
+function drawGrime(p) { // p: 0 dirty -> 1 clean, sweep from back (top of texture) to front
+  const ctx = grime.ctx; ctx.clearRect(0, 0, 1024, 1024); ctx.drawImage(grimeBase, 0, 0);
+  ctx.globalCompositeOperation = 'destination-out';
+  const edge = p * 1300 - 150; const gr = ctx.createLinearGradient(0, edge - 150, 0, edge + 150);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, 1024, 1024); ctx.globalCompositeOperation = 'source-over'; grime.t.needsUpdate = true;
+}
+
+// ---------- walls with paint canvas
+function makeWallCanvas(w, h, seed) {
+  const dingy = document.createElement('canvas'); dingy.width = w; dingy.height = h; const d = dingy.getContext('2d');
+  d.fillStyle = '#c9c1b2'; d.fillRect(0, 0, w, h);
+  for (let i = 0; i < 40; i++) { const x = rand() * w, y = rand() * h, r = 40 + rand() * 160; const gr = d.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, 'rgba(120,108,90,.18)'); gr.addColorStop(1, 'rgba(120,108,90,0)'); d.fillStyle = gr; d.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 7; i++) { // ghost frames where pictures hung
+    const x = rand() * (w - 220), y = h * .25 + rand() * h * .3, fw = 90 + rand() * 140, fh = 70 + rand() * 120;
+    d.fillStyle = 'rgba(226,220,206,.55)'; d.fillRect(x, y, fw, fh); d.fillStyle = 'rgba(70,60,50,.8)'; d.beginPath(); d.arc(x + fw / 2, y - 6, 2.6, 0, 7); d.fill(); }
+  for (let i = 0; i < 40; i++) { d.fillStyle = 'rgba(60,52,44,.75)'; d.beginPath(); d.arc(rand() * w, h * .2 + rand() * h * .55, 1.6 + rand() * 1.6, 0, 7); d.fill(); }
+  for (let i = 0; i < 26; i++) { d.strokeStyle = `rgba(80,70,60,${.2 + rand() * .3})`; d.lineWidth = 2 + rand() * 5; d.beginPath();
+    const x = rand() * w, y = h * .72 + rand() * h * .25; d.moveTo(x, y); d.lineTo(x + (rand() - .5) * 120, y + (rand() - .5) * 16); d.stroke(); }
+  const ct = canvasTex(w, h); return { dingy, ...ct };
+}
+const FRESH = '#f1eee7';
+const freshCanvas = document.createElement('canvas'); freshCanvas.width = 1536; freshCanvas.height = 600;
+{ const f = freshCanvas.getContext('2d'); f.fillStyle = FRESH; f.fillRect(0, 0, 1536, 600);
+  for (let i = 0; i < 9000; i++) { f.fillStyle = `rgba(${rand() > .5 ? '255,255,255' : '180,170,150'},${rand() * .05})`; f.fillRect(rand() * 1536, rand() * 600, 3, 3); } }
+function paintWall(wc, p) { // roller wipe left->right with soft wet edge
+  const { ctx, c, dingy, t } = wc; const w = c.width, h = c.height;
+  ctx.drawImage(freshCanvas, 0, 0, w, h);
+  if (p < 1) {
+    const edge = lerp(-0.12, 1.12, p) * w;
+    ctx.save(); ctx.beginPath(); ctx.rect(edge, 0, w - edge + 2, h); ctx.clip(); ctx.drawImage(dingy, 0, 0); ctx.restore();
+    const gr = ctx.createLinearGradient(edge - 70, 0, edge + 10, 0); gr.addColorStop(0, 'rgba(241,238,231,0)'); gr.addColorStop(.75, 'rgba(250,248,243,.9)'); gr.addColorStop(1, 'rgba(250,248,243,0)');
+    ctx.fillStyle = gr; ctx.fillRect(edge - 70, 0, 80, h);
+  }
+  t.needsUpdate = true;
+}
+const wallL = makeWallCanvas(1536, 600), wallB = makeWallCanvas(1536, 600), wallR = makeWallCanvas(1536, 600);
+const wallMat = (wc) => std(0xffffff, .92, 0, { map: wc.t, envMapIntensity: .6 });
+const mL = wallMat(wallL), mB = wallMat(wallB), mR = wallMat(wallR);
+
+// left wall with window opening (z from -4.3 to -1.7, y 0.55 to 2.25)
+const WZ0 = -4.35, WZ1 = -1.65, WY0 = 0.55, WY1 = 2.3, T = 0.16;
+function wallPiece(mat, x, y, z, w, h, d, uv) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m);
+  if (uv) { // map uvs on the inner face into the shared wall canvas
+    const pos = g.attributes.position, uva = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) { const wx = pos.getX(i) + x, wy = pos.getY(i) + y, wz = pos.getZ(i) + z; uva.setXY(i, ...uv(wx, wy, wz)); }
+    uva.needsUpdate = true;
+  }
+  return m;
+}
+const uvL = (x, y, z) => [(z - RZ0) / (RZ1 - RZ0), y / RH];
+const uvB = (x, y, z) => [(x - RX0) / (RX1 - RX0), y / RH];
+const uvR = (x, y, z) => [1 - (z - RZ0) / (RZ1 - RZ0), y / RH];
+const LX = RX0 - T / 2;
+wallPiece(mL, LX, RH / 2, (RZ0 + WZ0) / 2, T, RH, WZ0 - RZ0, uvL);
+wallPiece(mL, LX, RH / 2, (WZ1 + RZ1) / 2, T, RH, RZ1 - WZ1, uvL);
+wallPiece(mL, LX, WY0 / 2, (WZ0 + WZ1) / 2, T, WY0, WZ1 - WZ0, uvL);
+wallPiece(mL, LX, (WY1 + RH) / 2, (WZ0 + WZ1) / 2, T, RH - WY1, WZ1 - WZ0, uvL);
+// back wall with hallway opening (x -0.95..0.0, y 0..2.15)
+const HX0 = -1.05, HX1 = -0.1, HY = 2.15, BZ = RZ0 - T / 2;
+wallPiece(mB, (RX0 + HX0) / 2, RH / 2, BZ, HX0 - RX0, RH, T, uvB);
+wallPiece(mB, (HX1 + RX1) / 2, RH / 2, BZ, RX1 - HX1, RH, T, uvB);
+wallPiece(mB, (HX0 + HX1) / 2, (HY + RH) / 2, BZ, HX1 - HX0, RH - HY, T, uvB);
+wallPiece(mR, RX1 + T / 2, RH / 2, (RZ0 + RZ1) / 2, T, RH, RZ1 - RZ0, uvR);
+// front wall behind camera + ceiling
+box(RX1 - RX0, RH, T, std(0xe9e5dc, .95), 0, RH / 2, RZ1 + T / 2);
+const ceilMat = std(0xf3f1ec, .95);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RX1 - RX0 + .4, RZ1 - RZ0 + .4), ceilMat); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, RH, (RZ0 + RZ1) / 2); ceil.receiveShadow = true; scene.add(ceil);
+// baseboards
+const baseMat = std(0xf4f2ec, .6);
+box(.02, .11, RZ1 - RZ0, baseMat, RX0 + .01, .055, (RZ0 + RZ1) / 2);
+box(HX0 - RX0, .11, .02, baseMat, (RX0 + HX0) / 2, .055, RZ0 + .01);
+box(RX1 - HX1, .11, .02, baseMat, (HX1 + RX1) / 2, .055, RZ0 + .01);
+// hallway beyond + front door
+const hallMat = std(0x8f8a80, .95);
+box(1.4, .02, 3, std(0xb39a78, .8), (HX0 + HX1) / 2, 0.0, RZ0 - 1.6);
+box(.05, 2.4, 3, hallMat, HX0 - .05, 1.2, RZ0 - 1.6); box(.05, 2.4, 3, hallMat, HX1 + .05, 1.2, RZ0 - 1.6);
+box(1.4, .05, 3, hallMat, (HX0 + HX1) / 2, 2.4, RZ0 - 1.6);
+const frontDoor = box(.9, 2.1, .05, std(0x2f3b55, .5), (HX0 + HX1) / 2, 1.05, RZ0 - 3.0);
+box(.05, .05, .1, std(0xc9b48a, .3, 1), (HX0 + HX1) / 2 + .32, 1.0, RZ0 - 2.96);
+// door casing
+const casing = std(0xf4f2ec, .6);
+box(.07, HY, .04, casing, HX0 - .035, HY / 2, RZ0 + .01); box(.07, HY, .04, casing, HX1 + .035, HY / 2, RZ0 + .01); box(HX1 - HX0 + .14, .07, .04, casing, (HX0 + HX1) / 2, HY + .035, RZ0 + .01);
+
+// window frame, sill, glass, sky
+const frameMat = std(0xf6f5f1, .5);
+box(.08, .05, WZ1 - WZ0 + .1, frameMat, RX0 + .02, WY0, (WZ0 + WZ1) / 2); // sill
+box(.08, .05, WZ1 - WZ0, frameMat, RX0 - .05, WY1, (WZ0 + WZ1) / 2);
+box(.06, WY1 - WY0, .05, frameMat, RX0 - .05, (WY0 + WY1) / 2, WZ0); box(.06, WY1 - WY0, .05, frameMat, RX0 - .05, (WY0 + WY1) / 2, WZ1);
+box(.05, WY1 - WY0, .04, frameMat, RX0 - .06, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2);
+const skyTex = canvasTex(512, 512);
+function drawSky(day, gold) {
+  const ctx = skyTex.ctx; const g = ctx.createLinearGradient(0, 0, 0, 512);
+  const top = lerpC(lerpC('#7d8590', '#8fb6e0', day), '#f1a35c', gold), mid = lerpC(lerpC('#9ca2a8', '#cfe2f2', day), '#ffd59a', gold), bot = lerpC(lerpC('#8c8f8f', '#d9e6ea', day), '#f6c27e', gold);
+  g.addColorStop(0, '#' + top.getHexString()); g.addColorStop(.55, '#' + mid.getHexString()); g.addColorStop(1, '#' + bot.getHexString());
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+  // distant buildings & trees (no signage)
+  ctx.fillStyle = 'rgba(' + [110 - 40 * gold, 116 - 50 * gold, 120 - 70 * gold].map(v => v | 0).join(',') + ',.55)';
+  for (let i = 0; i < 6; i++) { const x = i * 90 + 10, hh = 120 + (i * 53 % 70); ctx.fillRect(x, 512 - hh, 70, hh); }
+  ctx.fillStyle = 'rgba(' + [70, 92 - 20 * gold, 70 - 30 * gold].map(v => v | 0).join(',') + ',.7)';
+  for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(i * 40, 500, 40 + (i * 37 % 25), 0, 7); ctx.fill(); }
+  skyTex.t.needsUpdate = true;
+}
+const sky = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), new THREE.MeshBasicMaterial({ map: skyTex.t, toneMapped: false }));
+sky.rotation.y = Math.PI / 2; sky.position.set(RX0 - 3.2, 1.2, -3); scene.add(sky);
+// blinds: slats in window
+const slats = []; const slatMat = std(0xf2f0ea, .55);
+for (let i = 0; i < 26; i++) { const s = box(.035, .006, WZ1 - WZ0 - .06, slatMat, RX0 - .02, WY1 - .04 - i * .065, (WZ0 + WZ1) / 2); s.userData.i = i; slats.push(s); }
+const blindHead = box(.07, .06, WZ1 - WZ0, slatMat, RX0 - .02, WY1 - .02, (WZ0 + WZ1) / 2);
+
+// ---------- kitchen (back wall right) + island
+const cabMat = std(0x2b3550, .55), counterMat = std(0xf2f1ed, .25, 0, { envMapIntensity: 1 }), upperMat = std(0xf1efea, .6);
+const KX0 = 0.55, KX1 = RX1;
+box(KX1 - KX0, .88, .62, cabMat, (KX0 + KX1) / 2, .44, RZ0 + .31);
+box(KX1 - KX0 + .02, .04, .66, counterMat, (KX0 + KX1) / 2, .9, RZ0 + .33);
+// backsplash tile canvas
+const tile = canvasTex(1024, 256, (ctx, w, h) => { ctx.fillStyle = '#e9e7e1'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = 'rgba(160,156,148,.6)'; ctx.lineWidth = 2;
+  for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); for (let x = (y / 32 % 2) * 32; x < w; x += 64) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 32); ctx.stroke(); } } });
+const splash = new THREE.Mesh(new THREE.PlaneGeometry(KX1 - KX0, .55), std(0xffffff, .3, 0, { map: tile.t })); splash.position.set((KX0 + KX1) / 2, 1.2, RZ0 + .005); scene.add(splash);
+// upper cabinets (one door crooked)
+const uppers = []; const UW = (KX1 - KX0) / 5;
+for (let i = 0; i < 5; i++) {
+  const hinge = new THREE.Group(); hinge.position.set(KX0 + i * UW + .01, 1.95, RZ0 + .36); scene.add(hinge);
+  box(UW - .02, .78, .03, upperMat, (UW - .02) / 2, 0, 0, hinge);
+  box(.012, .16, .02, std(0x9aa0aa, .3, 1), UW - .08, -.28, .025, hinge);
+  uppers.push(hinge);
+}
+box(KX1 - KX0, .8, .34, upperMat, (KX0 + KX1) / 2, 1.95, RZ0 + .18);
+// fridge
+box(.86, 1.95, .7, std(0xc9ccd1, .25, .8), KX1 - .45, .975, RZ0 + .9);
+// sink + faucet
+box(.6, .02, .38, std(0x9aa0a8, .2, 1), 1.6, .925, RZ0 + .33);
+const faucet = new THREE.Mesh(new THREE.TorusGeometry(.12, .012, 8, 24, Math.PI), std(0x1b1d22, .3, .6)); faucet.position.set(1.6, 1.04, RZ0 + .12); scene.add(faucet);
+// island
+const IX0 = 0.75, IX1 = 2.45, IZ = -3.95;
+box(IX1 - IX0, .9, .9, std(0xf0eee9, .6), (IX0 + IX1) / 2, .45, IZ);
+const islandTop = box(IX1 - IX0 + .08, .05, 1.0, counterMat, (IX0 + IX1) / 2, .925, IZ);
+// pendants
+const pendants = []; const bulbMats = [];
+for (const px of [1.18, 2.02]) {
+  box(.008, .75, .008, std(0x111111, .5), px, RH - .375, IZ, scene, false);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.09, .16, .22, 32, 1, true), std(0x1d2433, .35, .5, { side: THREE.DoubleSide }));
+  shade.position.set(px, RH - .86, IZ); shade.castShadow = true; scene.add(shade);
+  const bm = new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffc98a, emissiveIntensity: 0 }); bulbMats.push(bm);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), bm); bulb.position.set(px, RH - .94, IZ); scene.add(bulb);
+  const pl = new THREE.PointLight(0xffc98a, 0, 6, 1.6); pl.position.set(px, RH - 1.0, IZ); scene.add(pl); pendants.push(pl);
+}
+// recessed cans
+const canMats = []; const cans = [];
+for (const [x, z] of [[-2, -4.4], [-2, -1.8], [0.2, -2.2], [1.5, -5.2]]) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xf5f1e8, emissive: 0xfff0d8, emissiveIntensity: 0 }); canMats.push(m);
+  const d = new THREE.Mesh(new THREE.CircleGeometry(.07, 24), m); d.rotation.x = Math.PI / 2; d.position.set(x, RH - .002, z); scene.add(d);
+  const s = new THREE.SpotLight(0xffe2b8, 0, 7, .9, .7, 1.4); s.position.set(x, RH - .02, z); s.target.position.set(x, 0, z); scene.add(s); scene.add(s.target); cans.push(s);
+}
+
+// ---------- staging (items arrive one by one)
+const staged = [];
+function stage(group, order) { group.userData.order = order; group.userData.home = group.position.clone(); scene.add(group);
+  group.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.userData.baseOpacity = 1; } }); staged.push(group); return group; }
+// rug
+const rugTex = canvasTex(512, 512, (ctx, w, h) => { ctx.fillStyle = '#d8d3c8'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#b9b1a2'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, w - 48, h - 48);
+  for (let i = 0; i < 4000; i++) { ctx.fillStyle = `rgba(150,140,125,${rand() * .12})`; ctx.fillRect(rand() * w, rand() * h, 2, 2); } });
+{ const g = new THREE.Group(); const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.9), std(0xffffff, .98, 0, { map: rugTex.t })); rug.rotation.x = -Math.PI / 2; rug.receiveShadow = true; g.add(rug);
+  g.position.set(-2.05, .006, -4.25); stage(g, 0); }
+// sofa against back wall, facing +z
+{ const g = new THREE.Group(); const fab = std(0x8d93a3, .95), leg = std(0x5a3d26, .5);
+  box(2.2, .22, .9, fab, 0, .3, 0, g); box(2.2, .5, .2, fab, 0, .6, -.35, g); box(.18, .38, .9, fab, -1.0, .5, 0, g); box(.18, .38, .9, fab, 1.0, .5, 0, g);
+  box(.9, .14, .66, std(0x969cab, .95), -.46, .48, .08, g); box(.9, .14, .66, std(0x969cab, .95), .46, .48, .08, g);
+  box(.42, .36, .12, std(0x4054b2, .9), -.7, .62, -.15, g).rotation.z = .12; box(.42, .36, .12, std(0xd7c9a8, .95), .72, .62, -.15, g).rotation.z = -.1;
+  for (const [x, z] of [[-1, -.38], [1, -.38], [-1, .38], [1, .38]]) box(.05, .19, .05, leg, x, .095, z, g);
+  g.position.set(-2.05, 0, -5.42); stage(g, 1); }
+// coffee table
+{ const g = new THREE.Group(); const top = new THREE.Mesh(new THREE.CylinderGeometry(.48, .48, .05, 48), std(0x8a5f3c, .45)); top.position.y = .42; top.castShadow = top.receiveShadow = true; g.add(top);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.08, .2, .4, 24), std(0x22283a, .5)); base.position.y = .2; base.castShadow = true; g.add(base);
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 12, 0, 7, 0, 1.6), std(0xe8e2d4, .6)); bowl.position.set(.12, .45, .05); bowl.rotation.x = Math.PI; g.add(bowl);
+  box(.28, .04, .2, std(0x4054b2, .6), -.16, .465, -.05, g);
+  g.position.set(-2.05, 0, -4.25); stage(g, 2); }
+// floor lamp
+let lampBulb, lampLight;
+{ const g = new THREE.Group(); box(.3, .03, .3, std(0x1b1f2a, .4, .6), 0, .015, 0, g); box(.025, 1.5, .025, std(0x1b1f2a, .4, .6), 0, .76, 0, g);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.2, .24, .3, 32, 1, true), std(0xf3ead8, .9, 0, { side: THREE.DoubleSide, emissive: 0xffd9a0, emissiveIntensity: 0 })); shade.position.y = 1.55; shade.castShadow = true; g.add(shade); lampBulb = shade;
+  lampLight = new THREE.PointLight(0xffcf8f, 0, 5, 1.5); lampLight.position.y = 1.5; g.add(lampLight);
+  g.position.set(-3.25, 0, -5.4); stage(g, 3); }
+// plant
+{ const g = new THREE.Group(); const pot = new THREE.Mesh(new THREE.CylinderGeometry(.2, .16, .38, 32), std(0xefede8, .7)); pot.position.y = .19; pot.castShadow = true; g.add(pot);
+  const leafMat = std(0x35603a, .7); const stemMat = std(0x4b3a28, .8);
+  box(.025, 1.0, .025, stemMat, 0, .85, 0, g);
+  for (let i = 0; i < 26; i++) { const leaf = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8), leafMat); leaf.scale.set(1, .45, .7);
+    const a = i * 2.4, r = .1 + rand() * .22, y = .55 + i * .035; leaf.position.set(Math.cos(a) * r, y, Math.sin(a) * r); leaf.rotation.set(rand(), a, rand() * .8); leaf.castShadow = true; g.add(leaf); }
+  g.position.set(-3.15, 0, -1.25); stage(g, 4); }
+// art above sofa (abstract, no text)
+{ const g = new THREE.Group(); const artTex = canvasTex(512, 384, (ctx, w, h) => { ctx.fillStyle = '#efe9dc'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#4054b2'; ctx.beginPath(); ctx.arc(w * .38, h * .55, 110, 0, 7); ctx.fill(); ctx.fillStyle = '#e6a85b'; ctx.fillRect(w * .52, h * .2, 150, 200); ctx.fillStyle = '#0d1838'; ctx.fillRect(w * .2, h * .78, 300, 18); });
+  box(1.24, .94, .04, std(0x1b1f2a, .5), 0, 0, 0, g); const p = new THREE.Mesh(new THREE.PlaneGeometry(1.14, .84), std(0xffffff, .9, 0, { map: artTex.t })); p.position.z = .021; g.add(p);
+  g.position.set(-2.05, 1.62, RZ0 + .03); stage(g, 5); }
+// stools at island (camera side)
+for (const [i, x] of [[0, 1.15], [1, 2.0]]) { const g = new THREE.Group(); const seat = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, .05, 32), std(0x8a5f3c, .5)); seat.position.y = .66; seat.castShadow = true; g.add(seat);
+  for (const [dx, dz] of [[-.12, -.12], [.12, -.12], [-.12, .12], [.12, .12]]) { const l = box(.022, .66, .022, std(0x1b1f2a, .4, .6), dx, .33, dz, g); }
+  g.position.set(x, 0, IZ + .78); stage(g, 6 + i); }
+// island styling: bowl of lemons + vase
+{ const g = new THREE.Group(); const bowl = new THREE.Mesh(new THREE.SphereGeometry(.15, 24, 12, 0, 7, Math.PI / 2, Math.PI / 2), std(0x22283a, .4)); bowl.position.y = .15; g.add(bowl);
+  for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), std(0xe8c547, .5)); l.scale.set(1.2, 1, 1); l.position.set(Math.cos(i * 1.3) * .07, .1 + (i % 2) * .03, Math.sin(i * 1.3) * .07); l.castShadow = true; g.add(l); }
+  g.position.set(2.0, .95, IZ - .1); stage(g, 8); }
+
+// ---------- keys (final chapter)
+const keys = new THREE.Group();
+{ const metal = std(0xd9dde3, .18, 1, { envMapIntensity: 1.4 }), brass = std(0xd6a957, .25, 1);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.035, .004, 12, 40), metal); ring.rotation.x = Math.PI / 2; keys.add(ring);
+  for (const [a, mat] of [[.35, metal], [-.5, brass]]) { const k = new THREE.Group(); const head = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .004, 24), mat); head.position.x = .06; k.add(head);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(.075, .003, .012), mat); blade.position.x = .12; k.add(blade);
+    for (let t = 0; t < 4; t++) { const tooth = new THREE.Mesh(new THREE.BoxGeometry(.008, .003, .006), mat); tooth.position.set(.1 + t * .013, 0, .008); k.add(tooth); }
+    k.rotation.y = a; k.traverse(o => { if (o.isMesh) o.castShadow = true; }); keys.add(k); }
+  const tag = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .003, 24), std(0x4054b2, .4, .2)); tag.position.set(-.05, 0, .02); keys.add(tag);
+  keys.position.set(1.0, .955, IZ + .33); keys.rotation.y = .5; keys.scale.setScalar(3.2); scene.add(keys); }
+const glint = new THREE.PointLight(0xffe6b0, 0, .6, 2); glint.position.set(1.0, 1.08, IZ + .45); scene.add(glint);
+
+// ---------- lights
+const hemi = new THREE.HemisphereLight(0xdfe7f2, 0x6b5a48, .5); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); sun.shadow.bias = -0.0004; sun.shadow.radius = 3; sun.shadow.normalBias = .02;
+scene.add(sun); sun.target.position.set(0, 0, -3); scene.add(sun.target);
+const windowFill = new THREE.RectAreaLight ? null : null;
+const fill = new THREE.PointLight(0xdfe8f5, 1, 9, 1.2); fill.position.set(RX0 + .6, 1.6, -3); scene.add(fill);
+
+// ---------- post
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, W, H); gtao.blendIntensity = 1.0;
+gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.5, scale: 1.2, samples: 16 });
+composer.addPass(gtao);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.28, 0.5, 1.5); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- timeline
+const CH = [0, .10, .28, .44, .60, .78, .88, 1];
+window.renderAt = function (t) {
+  const paint = ease(seg(t, CH[1], CH[2]));
+  const repair = ease(seg(t, CH[2], CH[3]));
+  const clean = ease(seg(t, CH[3], CH[4]));
+  const stg = seg(t, CH[4], CH[5]);
+  const lights = ease(seg(t, CH[5], CH[6]));
+  const gold = ease(seg(t, CH[6], 1));
+  const renewed = ease(seg(t, .08, .62));
+
+  paintWall(wallL, clamp(paint * 1.25)); paintWall(wallB, clamp(paint * 1.25 - .12)); paintWall(wallR, clamp(paint * 1.25 - .25));
+  drawGrime(clean);
+  floorMat.roughness = lerp(.88, .32, clean); floorMat.envMapIntensity = lerp(.4, 1.25, clean);
+  // repairs: cabinet door + blinds
+  uppers.forEach((h, i) => { h.rotation.y = i === 3 ? lerp(-.42, 0, repair) : 0; h.rotation.z = i === 3 ? lerp(.05, 0, repair) : 0; });
+  slats.forEach((s, i) => { const lift = lerp(0, 1, repair); const raised = i < 18; const dy = raised ? lift * (i * .065 - i * .012) : 0;
+    s.position.y = WY1 - .04 - i * .065 + dy; s.rotation.x = lerp((i % 5 === 2 ? .06 : 0) + (i > 18 ? .04 : 0), 0, repair); s.rotation.z = lerp(i % 3 === 0 ? .15 : .55, .75, repair); });
+  // hidden repair flicker on pendant 2 bulb at end of repair chapter
+  const flick = (t > .38 && t < .44) ? (Math.sin(t * 900) > .3 ? .6 : 0) : 0;
+  // staging
+  staged.forEach(g => { const o = g.userData.order; const k = ease(seg(stg, o / 10.5, o / 10.5 + .22));
+    g.position.y = g.userData.home.y + (1 - k) * .35; g.visible = k > 0.001;
+    g.traverse(m => { if (m.isMesh) { m.material.opacity = k; m.material.transparent = k < 1; m.material.depthWrite = k > .5; m.castShadow = k > .5; } }); });
+  // lights
+  bulbMats.forEach((m, i) => m.emissiveIntensity = lights * 6 + (i === 1 ? flick * 3 : 0));
+  pendants.forEach((p, i) => p.intensity = lights * 1.4 + (i === 1 ? flick * 2 : 0));
+  canMats.forEach(m => m.emissiveIntensity = lights * 4); cans.forEach(s => s.intensity = lights * 2.6);
+  lampBulb.material.emissiveIntensity = lights * 1.1; lampLight.intensity = lights * 1.4;
+  // daylight + golden hour
+  const day = renewed;
+  drawSky(day, gold);
+  sun.color.copy(lerpC(lerpC('#c9d3e0', '#fff4e6', day), '#ffb25c', gold));
+  sun.intensity = lerp(lerp(.5, 3.2, day) * (1 - .45 * lights), 14, gold);
+  sun.position.set(-9, lerp(lerp(7, 5.2, day), 2.2, gold), lerp(lerp(-3.6, -2.4, day), -1.0, gold));
+  sun.target.position.set(0, 0, lerp(-3, -3.6, gold));
+  hemi.intensity = lerp(lerp(.16, .42, day), .07, gold) - lights * .08 * (1 - gold); hemi.color.copy(lerpC('#c4ccd8', '#e6eef8', day).lerp(new THREE.Color('#ffd9b0'), gold));
+  fill.intensity = lerp(lerp(.3, 1.3, day) * (1 - .4 * lights), .15, gold); fill.color.copy(lerpC('#c8d2e0', '#ffb877', gold));
+  scene.environmentIntensity = lerp(lerp(.15, .42, day), .12, gold);
+  renderer.toneMappingExposure = lerp(lerp(.6, 1.0, day), .8, gold) - lights * .08;
+  // keys
+  const kk = ease(seg(t, .9, .97)); keys.visible = kk > 0; keys.scale.setScalar(3.2 * (.7 + .3 * kk)); keys.position.y = .955 + (1 - kk) * .08;
+  glint.intensity = kk * (.25 + .15 * Math.sin(t * 60));
+  composer.render();
+  return true;
+};
+window.renderAt(0);
+window.ready = true;
+</script>
+</body>
+</html>
