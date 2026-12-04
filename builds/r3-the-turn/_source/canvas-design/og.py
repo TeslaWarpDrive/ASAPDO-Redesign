@@ -21,7 +21,7 @@ im.paste(plate,(M,M-6),pm); im.paste(logo,(M+20,M+8),logo)
 # headline
 f1=font(FD,64,720); d.text((M,170),'Staffing for apartment',font=f1,fill=(255,255,255)); d.text((M,236),'communities. Only apartments.',font=f1,fill=(255,255,255))
 # round 3: contact strip of four B-roll frames, one per role
-idx=[24,70,112,170]; fw=250; gap=(W-2*M-4*fw)//3; fh=round(fw*9/16); y=340
+idx=[24,62,98,150]; fw=250; gap=(W-2*M-4*fw)//3; fh=round(fw*9/16); y=340
 for i,k in enumerate(idx):
     fr=Image.open(B+f'assets/film/land/f{k:03d}.webp').convert('RGB').resize((fw,fh),Image.LANCZOS)
     x=M+i*(fw+gap); m=Image.new('L',(fw,fh),0); ImageDraw.Draw(m).rounded_rectangle((0,0,fw-1,fh-1),radius=8,fill=255); im.paste(fr,(x,y),m)

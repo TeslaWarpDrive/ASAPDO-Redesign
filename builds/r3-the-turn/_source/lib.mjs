@@ -1,4 +1,4 @@
-import { credentials } from './components.mjs';
+import { credentials, associations } from './components.mjs';
 // Shared build helpers: i18n registry, header, footer, page shell.
 export const LINKS = {
   apply: 'https://hire.myavionte.com/sonar/v2/careers/integrations/standalone/general?bId=KAUX5Mf_j8U&jbId=LD4ZPoy5IdU&rpid=general',
@@ -135,7 +135,7 @@ export function footer(root) {
       </ul>
     </div>
   </div>
-  <div class="wrap foot-creds">${credentials({ variant: 'foot' })}</div>
+  <div class="wrap foot-creds">${credentials({ variant: 'foot', root })}${associations(root, { variant: 'foot' })}</div>
   <div class="wrap foot-base"><p>© 2026 ASAP Personnel. ${t('All rights reserved.', 'Todos los derechos reservados.')}</p><p class="foot-tm">${t('ASAP Personnel® is a registered trademark.', 'ASAP Personnel® es una marca registrada.')}</p></div>
 </footer>`;
 }

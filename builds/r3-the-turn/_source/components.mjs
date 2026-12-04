@@ -54,13 +54,14 @@ export function bento() {
 }
 
 // ---------- the film (round 3): scroll-scrubbed B-roll, one chapter per role.
-// Frames come from four AI video clips (see _source/broll). 187 frames at 10 fps, 0.5 s crossfades.
-export const FILM_N = 187;
+// Frames come from four AI video clips (see _source/broll). 169 frames at 10 fps, 0.5 s crossfades.
+// No blur anywhere: the HVAC chapter uses only the open-panel frames (no drill, no lettering).
+export const FILM_N = 169;
 export const CHAPTERS = [
   { t0: 0, role: 'Make Ready', chip: ['Paint', 'Pintura'], h: ['Patch, prime, paint.', 'Resanar, sellar, pintar.'], p: ['A Make Ready tech takes a vacant unit back to fresh, one wall at a time.', 'Un técnico de Make Ready deja una unidad vacía como nueva, pared por pared.'], frame: 24 },
-  { t0: .257, role: 'General Maintenance', chip: ['HVAC', 'HVAC'], h: ['Keep every system running.', 'Que todo siga funcionando.'], p: ['Maintenance techs with HVAC and EPA skills service the equipment residents count on.', 'Técnicos de mantenimiento con habilidades de HVAC y EPA dan servicio a los equipos de los que dependen los residentes.'], frame: 70 },
-  { t0: .50, role: 'Porter / Groundskeeper', chip: ['Grounds', 'Áreas verdes'], h: ['First impressions start at the curb.', 'La primera impresión empieza en la entrada.'], p: ['Porters and groundskeepers keep the lawns, walkways and common areas sharp.', 'Porters y jardineros mantienen impecables el césped, las banquetas y las áreas comunes.'], frame: 112 },
-  { t0: .745, role: 'Leasing Agent', chip: ['Tour', 'Recorrido'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. That is a turn, done by people who know apartments.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Eso es una preparación hecha por gente que conoce los apartamentos.'], frame: 170 },
+  { t0: .285, role: 'General Maintenance', chip: ['HVAC', 'HVAC'], h: ['Keep every system running.', 'Que todo siga funcionando.'], p: ['Maintenance techs with HVAC and EPA skills service the equipment residents count on.', 'Técnicos de mantenimiento con habilidades de HVAC y EPA dan servicio a los equipos de los que dependen los residentes.'], frame: 62 },
+  { t0: .45, role: 'Porter / Groundskeeper', chip: ['Grounds', 'Áreas verdes'], h: ['First impressions start at the curb.', 'La primera impresión empieza en la entrada.'], p: ['Porters and groundskeepers keep the lawns, walkways and common areas sharp.', 'Porters y jardineros mantienen impecables el césped, las banquetas y las áreas comunes.'], frame: 98 },
+  { t0: .72, role: 'Leasing Agent', chip: ['Tour', 'Recorrido'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. That is a turn, done by people who know apartments.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Eso es una preparación hecha por gente que conoce los apartamentos.'], frame: 150 },
 ];
 const fr = i => String(i).padStart(3, '0');
 export function film(root) {
@@ -290,10 +291,12 @@ export const BLOG = [
   ['standing-out-august', 'Standing Out This August', 'Destaca este agosto'],
 ];
 
-// ---------- credentials (round 3): six badges in The Turn's own system.
-// These are NOT the official seals and do not imitate them. Each badge carries an HTML comment and
-// span.seal[data-seal-slot] marking where the official file swaps in before go-live (BBB Dynamic Seal
-// from ASAP's BBB login, ASA member logo from the members area, the certifier's mark once known).
+// ---------- credentials (round 3, rev 2): official marks where they exist, The Turn's own badges where they don't.
+// BBB Dynamic Seal (ASAP's own, business ID 90251690), RealPage logo and ASA logo are used exactly as supplied
+// (assets/badges, copied unaltered from r2-assets/badges): no recolor, redraw, crop or distortion.
+// Woman-owned uses the WBENC "Women Owned" logo (Bradley's decision; certifier to be verified before launch).
+// SAM.gov has no seal, so it keeps the clean line badge.
+// Concept mockup: usage of every mark must be confirmed with ASAP and each organization before launch.
 export const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/asap-personnel-0875-90251690';
 const G = {
   bbb: `<path d="M20 4.5l3.9 3 4.9-.3 1.6 4.6 4.1 2.7-1.4 4.7 1.4 4.7-4.1 2.7-1.6 4.6-4.9-.3L20 35.5l-3.9-3-4.9.3-1.6-4.6-4.1-2.7 1.4-4.7-1.4-4.7 4.1-2.7 1.6-4.6 4.9.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><text x="20" y="24.6" text-anchor="middle" font-family="Funnel Display, Arial, sans-serif" font-weight="760" font-size="12.5" fill="currentColor" letter-spacing="-.4">A+</text>`,
@@ -304,31 +307,33 @@ const G = {
   tm: `<circle cx="20" cy="20" r="14.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 27.5v-15h5.6a4.3 4.3 0 0 1 0 8.6h-5.6M20.5 21.1l5 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 export const CREDS = [
-  { slot: 'bbb', g: 'bbb', href: BBB_URL, h: ['BBB Accredited Business · A+', 'Empresa acreditada por el BBB · A+'], s: ['Since 2014', 'Desde 2014'], d: ['Accredited by the Better Business Bureau on 8/11/2014 and rated A+. The profile is public.', 'Acreditada por el Better Business Bureau el 11/8/2014, con calificación A+. El perfil es público.'] },
-  { slot: 'woman-owned', g: 'wob', h: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], s: ['Led by Evelyn Touchette', 'Dirigida por Evelyn Touchette'], d: ['ASAP is a certified woman-owned business, founded and led by a woman minority business owner.', 'ASAP es una empresa certificada propiedad de una mujer, fundada y dirigida por una empresaria de una minoría.'] },
+  { slot: 'bbb', g: 'bbb', href: BBB_URL, mark: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70, plate: 'light' }, h: ['BBB Accredited Business · A+', 'Empresa acreditada por el BBB · A+'], s: ['Since 2014', 'Desde 2014'], d: ['Accredited by the Better Business Bureau on 8/11/2014 and rated A+. The profile is public.', 'Acreditada por el Better Business Bureau el 11/8/2014, con calificación A+. El perfil es público.'] },
+  { slot: 'woman-owned', g: 'wob', mark: { src: 'wbenc-women-owned.png', w: 1013, h: 450, plate: 'light' }, h: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], s: ['Led by Evelyn Touchette', 'Dirigida por Evelyn Touchette'], d: ['ASAP is a certified woman-owned business, founded and led by a woman minority business owner.', 'ASAP es una empresa certificada propiedad de una mujer, fundada y dirigida por una empresaria de una minoría.'] },
   { slot: 'sam-gov', g: 'sam', h: ['SAM.gov Registered', 'Registrada en SAM.gov'], s: ['Government contracts', 'Contratos de gobierno'], d: ['Registered in the federal System for Award Management, so government buyers can contract with ASAP.', 'Registrada en el sistema federal SAM, para que compradores de gobierno puedan contratar a ASAP.'] },
-  { slot: 'realpage', g: 'rp', h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through the vendor program many apartment operators already use.', 'Acreditada en el programa de proveedores que muchos operadores de apartamentos ya usan.'] },
-  { slot: 'asa', g: 'asa', h: ['American Staffing Association', 'American Staffing Association'], s: ['Member', 'Miembro'], d: ['A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria del personal.'] },
+  { slot: 'realpage', g: 'rp', mark: { src: 'realpage-logo.svg', w: 1348, h: 296, plate: 'light' }, h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through the vendor program many apartment operators already use.', 'Acreditada en el programa de proveedores que muchos operadores de apartamentos ya usan.'] },
+  { slot: 'asa', g: 'asa', mark: { src: 'asa-logo.svg', w: 333, h: 81, plate: 'dark' }, h: ['American Staffing Association', 'American Staffing Association'], s: ['Member', 'Miembro'], d: ['A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria del personal.'] },
   { slot: 'trademark', g: 'tm', h: ['ASAP Personnel®', 'ASAP Personnel®'], s: ['Registered trademark', 'Marca registrada'], d: ['The ASAP Personnel name and logo are a registered trademark.', 'El nombre y el logotipo de ASAP Personnel son una marca registrada.'] },
 ];
-function badge(c, { story = false } = {}) {
+function badge(c, { story = false, root = './' } = {}) {
   const tag = c.href ? 'a' : 'div';
   const href = c.href ? ` href="${c.href}" rel="noopener" target="_blank"` : '';
+  const vis = c.mark
+    ? `<span class="mark mark-${c.mark.plate} mark-${c.slot}"><img src="${root}assets/badges/${c.mark.src}" width="${c.mark.w}" height="${c.mark.h}" alt="" loading="lazy" decoding="async"></span>`
+    : `<span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${G[c.g]}</svg></span>`;
   return `<li class="cred">
-      <!-- Official seal swap-in point "${c.slot}": replace the glyph in span.seal with ASAP's official file before go-live -->
       <${tag} class="cred-in"${href}>
-        <span class="seal" data-seal-slot="${c.slot}" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${G[c.g]}</svg></span>
+        ${vis}
         <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.href ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
       </${tag}>
       ${story ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
     </li>`;
 }
 // variant: 'band' (under a hero, on night), 'foot' (compact, footer), 'story' (paper, with a line of story each)
-export function credentials({ variant = 'band', heading = true, extra = '' } = {}) {
-  const items = CREDS.map(c => badge(c, { story: variant === 'story' })).join('');
+export function credentials({ variant = 'band', heading = true, extra = '', root = './' } = {}) {
+  const items = CREDS.map(c => badge(c, { story: variant === 'story', root })).join('');
   const hid = 'cred-h-' + variant;
   const h = variant === 'story'
-    ? `<h2 id="${hid}" class="h-sec">${t('The credentials behind the name.', 'Las credenciales detrás del nombre.')}</h2>`
+    ? `<h2 id="${hid}" class="h-sec">${t('What each credential means.', 'Qué significa cada credencial.')}</h2>`
     : `<h2 id="${hid}" class="cred-title">${t('Accredited, certified and registered', 'Acreditada, certificada y registrada')}</h2>`;
   if (variant === 'foot') return `<div class="creds creds-foot" role="group" aria-label="Credentials"${tattr('aria-label', 'Credentials', 'Credenciales')}><ul class="cred-list">${items}</ul></div>`;
   return `<section class="creds creds-${variant} ${variant === 'story' ? 'paper sec' : 'night'}" aria-labelledby="${hid}">
@@ -339,6 +344,70 @@ export function credentials({ variant = 'band', heading = true, extra = '' } = {
     ${extra}
   </div>
 </section>`;
+}
+
+// ---------- credentials showcase (round 3, rev 2): pinned, scroll-scrubbed. Five marks orbit in and lock
+// into one seal ring around "Since 2010 · Apartments only"; the legend lights in step. Runs backward on
+// scroll up. Reduced motion or no JS: the finished seal, no pin.
+const SC = [
+  { k: 'bbb', href: BBB_URL, img: ['blue-seal-153-100-bbb-90251690.png', 153, 100, 'ASAP Personnel BBB Business Review: BBB Accredited Business, rating A+'], plate: 'light', n: ['BBB Accredited Business, A+', 'Empresa acreditada por el BBB, A+'], l: ['Accredited since 2014 and rated A+.', 'Acreditada desde 2014, con calificación A+.'] },
+  { k: 'rp', img: ['realpage-logo.svg', 1348, 296, 'RealPage'], plate: 'light', cap: ['Credentialed Vendor', 'Proveedor acreditado'], n: ['RealPage Credentialed Vendor', 'Proveedor acreditado de RealPage'], l: ['Vetted through the vendor program many operators already use.', 'Verificada en el programa de proveedores que muchos operadores ya usan.'] },
+  { k: 'asa', img: ['asa-logo.svg', 333, 81, 'American Staffing Association'], plate: 'dark', cap: ['Member', 'Miembro'], n: ['American Staffing Association member', 'Miembro de la American Staffing Association'], l: ['Part of the national association for staffing firms.', 'Parte de la asociación nacional de empresas de personal.'] },
+  { k: 'wob', img: ['wbenc-women-owned.png', 1013, 450, 'Women Owned (WBENC)'], plate: 'light', cap: ['Certified', 'Certificada'], n: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], l: ['Founded and led by Evelyn Touchette.', 'Fundada y dirigida por Evelyn Touchette.'] },
+  { k: 'sam', g: 'sam', plate: 'glass', t: ['SAM.gov', 'SAM.gov'], cap: ['Registered', 'Registrada'], n: ['SAM.gov Registered', 'Registrada en SAM.gov'], l: ['Ready for government contracts.', 'Lista para contratos de gobierno.'] },
+];
+export function showcase(root) {
+  const A = [-90, -18, 54, 126, 198];
+  const marks = SC.map((m, i) => {
+    let inner;
+    if (m.img) inner = `<img src="${root}assets/badges/${m.img[0]}" width="${m.img[1]}" height="${m.img[2]}" alt="${m.img[3]}" loading="lazy" decoding="async">${m.cap ? `<span class="sc-cap">${t(m.cap[0], m.cap[1])}</span>` : ''}`;
+    else inner = `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${G[m.g]}</svg><span class="sc-gl"><strong>${t(m.t[0], m.t[1])}</strong><span class="sc-cap">${t(m.cap[0], m.cap[1])}</span></span>`;
+    const tag = m.href ? 'a' : 'span';
+    const href = m.href ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : '';
+    return `<li class="sc-mark sc-${m.k}" style="--a:${A[i]}deg"><${tag} class="sc-plate sc-plate-${m.plate}"${href}>${inner}</${tag}></li>`;
+  }).join('');
+  const legend = SC.map((m, i) => `<li><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span></span></li>`).join('');
+  return `<section class="sc night" id="credentials" aria-labelledby="sc-h" data-sc>
+  <div class="sc-track" data-sc-track>
+    <div class="sc-pin">
+      <div class="wrap sc-grid">
+        <div class="sc-head">
+          <p class="eyebrow sc-eyebrow">${t('Credentials', 'Credenciales')}</p>
+          <h2 id="sc-h" class="h-sec">${t('The credentials behind the name.', 'Las credenciales detrás del nombre.')}</h2>
+        </div>
+        <div class="sc-copy">
+          <ol class="sc-legend">${legend}</ol>
+          <p class="sc-more"><a href="${BBB_URL}" rel="noopener" target="_blank">${t('See the BBB profile', 'Ver el perfil del BBB')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></a> · <a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></p>
+        </div>
+        <div class="sc-stage">
+          <svg class="sc-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="sc-ring-bg" cx="100" cy="100" r="78"/><circle class="sc-ring-draw" cx="100" cy="100" r="78" pathLength="1" data-sc-draw/></svg>
+          <p class="sc-core"><span class="sc-year">${t('Since 2010', 'Desde 2010')}</span><span class="sc-only">${t('Apartments only', 'Solo apartamentos')}</span></p>
+          <ul class="sc-marks">${marks}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sc-mem">${associations(root)}</div>
+</section>`;
+}
+
+// ---------- member associations (round 3, rev 2): the exact logo files ASAP shows on asapdo.com, unaltered,
+// on white plates at or below native size. NAA has no file there, so it is set as text.
+const ASSOC = [
+  ['assoc-TAA-logo.png', 142, 56, 'Texas Apartment Association', 'taa'],
+  ['assoc-aagd-logo.png', 123, 60, 'Apartment Association of Greater Dallas', 'aagd'],
+  ['assoc-aatc-logo.png', 162, 60, 'Apartment Association of Tarrant County', 'aatc'],
+  ['assoc-houston-apartment-association-logo.png', 107, 60, 'Houston Apartment Association', 'haa'],
+  ['assoc-asa-logo.png', 464, 348, 'American Staffing Association', 'asa'],
+];
+export function associations(root, { variant = 'sc' } = {}) {
+  const items = ASSOC.map(([src, w, h, alt, k]) => `<li class="as-plate as-${k}"><img src="${root}assets/badges/${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></li>`).join('')
+    + `<li class="as-plate as-naa as-text"><span>National Apartment Association</span></li>`;
+  const hid = 'mem-h-' + variant;
+  return `<div class="mem mem-${variant}" role="group" aria-labelledby="${hid}">
+    <p class="mem-h" id="${hid}">${t('Member associations', 'Asociaciones de las que somos miembros')}</p>
+    <ul class="mem-list">${items}</ul>
+  </div>`;
 }
 
 // ---------- government contracts (round 3): calm, secondary line of business

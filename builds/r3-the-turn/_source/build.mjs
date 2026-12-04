@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { t, tattr, page, resetI18n, LINKS, PHONE, tel, BRANCHES, ROLES, REVIEWS } from './lib.mjs';
-import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, credentials, govSection, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
+import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, credentials, showcase, govSection, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
 
 const OUT = path.resolve(import.meta.dirname, '..');
 function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('wrote', rel, (html.length / 1024).toFixed(1) + 'k'); }
@@ -32,10 +32,11 @@ resetI18n();
     </aside>
   </div>
 </section>
-${credentials({ variant: 'band' })}
+${credentials({ variant: 'band', root })}
 ${bento()}
 ${film(root)}
 ${statement('Apartments are all we do. So the people we send already know the work, the residents and the pace of a busy property.', 'Los apartamentos son todo lo que hacemos. Por eso la gente que enviamos ya conoce el trabajo, a los residentes y el ritmo de una propiedad con mucho movimiento.')}
+${showcase(root)}
 ${twoDoors(root)}
 ${jobs(root)}
 ${founderTeaser(root)}
@@ -115,8 +116,9 @@ resetI18n();
     </figure>
   </div>
 </section>
-${credentials({ variant: 'band' })}
+${credentials({ variant: 'band', root })}
 ${bento()}
+${showcase(root)}
 <section class="paper sec" aria-labelledby="roles-h">
   <div class="wrap">
     <h2 id="roles-h" class="h-sec">${t('Roles you can request', 'Puestos que puedes solicitar')}</h2>
@@ -195,7 +197,7 @@ resetI18n();
     </div>
   </div>
 </section>
-${credentials({ variant: 'story', extra: govNote(root) })}
+${credentials({ variant: 'story', extra: govNote(root), root })}
 <section class="paper sec" aria-labelledby="team-h">
   <div class="wrap">
     <h2 id="team-h" class="h-sec">${t('The team behind every placement', 'El equipo detrás de cada asignación')}</h2>
@@ -231,7 +233,7 @@ resetI18n();
     </div>
   </div>
 </section>
-${credentials({ variant: 'band' })}
+${credentials({ variant: 'band', root })}
 <section class="paper sec" aria-labelledby="gr-h">
   <div class="wrap">
     <h2 id="gr-h" class="h-sec">${t('Roles we staff for government contracts', 'Puestos que cubrimos para contratos de gobierno')}</h2>

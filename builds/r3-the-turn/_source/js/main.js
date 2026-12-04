@@ -72,6 +72,48 @@ const I18N = (() => {
   else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); lists.forEach(l => io.observe(l)); }
 }
 
+// ---------- credentials showcase (round 3, rev 2): pinned and scroll-scrubbed, so it rewinds on scroll up.
+// Each mark orbits in from wide of the ring and locks in place; its legend line lights as it locks; the
+// ring draws closed as the last one lands. Reduced motion (or a switch to it): the finished seal, no pin.
+{
+  const sc = $('[data-sc]');
+  if (sc) {
+    const track = $('[data-sc-track]', sc), marks = $$('.sc-mark', sc), legend = $$('.sc-legend li', sc), draw = $('[data-sc-draw]', sc);
+    const n = marks.length, S0 = .05, STEP = .15, DUR = .2, END = S0 + (n - 1) * STEP + DUR;
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    let raf = 0, on = false;
+    marks.forEach(m => { m.dataset.a = m.style.getPropertyValue('--a'); });
+    const finish = () => {
+      on = false; sc.classList.remove('live', 'sealed');
+      marks.forEach(m => { m.removeAttribute('style'); m.style.setProperty('--a', m.dataset.a); m.classList.add('locked'); });
+      legend.forEach(l => l.classList.add('on')); draw.style.strokeDashoffset = '0';
+    };
+    const upd = () => {
+      raf = 0; if (!on) return;
+      const r = track.getBoundingClientRect(); const span = Math.max(1, r.height - innerHeight);
+      const p = clamp(-r.top / span);
+      marks.forEach((m, i) => {
+        const q = clamp((p - (S0 + i * STEP)) / DUR), e = ease(q);
+        m.style.setProperty('--k', (1 + (1 - e) * (innerWidth < 640 ? .4 : .9)).toFixed(4));
+        m.style.setProperty('--spin', ((1 - e) * -140).toFixed(2) + 'deg');
+        m.style.setProperty('--s', (.55 + .45 * e).toFixed(4));
+        m.style.opacity = Math.min(1, q * 1.8).toFixed(3);
+        m.classList.toggle('locked', q >= 1);
+        legend[i]?.classList.toggle('on', q >= 1);
+      });
+      draw.style.strokeDashoffset = (1 - clamp((p - S0) / (END - S0))).toFixed(4);
+      sc.classList.toggle('sealed', p >= END);
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    if (RM.matches) finish();
+    else {
+      on = true; sc.classList.add('live'); upd();
+      addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+      RM.addEventListener?.('change', e => { if (e.matches) finish(); });
+    }
+  }
+}
+
 // ---------- magnetic buttons (desktop pointer only)
 if (FINE.matches && !RM.matches) {
   $$('.magnetic').forEach(b => {
