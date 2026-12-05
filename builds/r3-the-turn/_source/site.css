@@ -156,7 +156,7 @@ body.home .site-header, body.employers .site-header { margin-bottom: -84px; }
 /* ---------- the turn (signature) */
 .turn { padding-top: var(--sec); position: relative; }
 .turn-intro { margin-bottom: 40px; }
-.turn-track { position: relative; height: 560vh; }
+.turn-track { position: relative; height: 650vh; } /* round 4: 196 frames (was 560vh for 169) */
 .turn-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0f1c; }
 .turn-canvas, .turn-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .turn-poster { transition: opacity .6s; }
@@ -173,6 +173,8 @@ body.home .site-header, body.employers .site-header { margin-bottom: -84px; }
 .chip-role { background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; padding: 4px 12px; border-radius: 999px; }
 .chip-quiet { background: #2A3561; }
 .chip-step { color: var(--moon); font-size: 16px; font-weight: 560; }
+.cap .cap-src { margin-top: 12px; font-size: 13px; line-height: 1.35; color: #98A2CC; letter-spacing: .01em; }
+.turn-credit { white-space: nowrap; color: #AEB6D6; }
 .turn-rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); z-index: 2; list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 4px; background: rgba(6,13,34,.82); border-radius: 20px; }
 .turn-rail li { display: flex; align-items: center; gap: 10px; color: #AEB6D6; font-size: 15px; font-weight: 560; min-height: 30px; }
 .rail-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #6F7AA8; transition: background .3s, border-color .3s, transform .3s; }
@@ -194,7 +196,7 @@ html:not(.js) .turn-stack { display: grid; }
   .turn-caps { bottom: 18px; }
   .cap { padding: 18px 18px; }
   .cap h3 { font-size: 24px; }
-  .turn-track { height: 480vh; }
+  .turn-track { height: 560vh; }
 }
 
 /* ---------- statement fill */

@@ -57,28 +57,25 @@ export function bento() {
 </section>`;
 }
 
-// ---------- the film (round 3, reframed round 4): scroll-scrubbed B-roll, one chapter per role.
-// Round 4: the film is ONE industry chapter (apartment communities) of a multi-industry company.
-// Everything is data-driven from FILM_N and CHAPTERS:
+// ---------- the film (round 3, rebuilt round 4): "The turn", from open role to working shift.
+// One scroll-scrubbed chapter per industry: Manufacturing -> Warehouse -> Call center -> Office -> Sales ->
+// Apartment communities. Everything is data-driven from FILM_N and CHAPTERS:
 //  - frames live in assets/film/land/fNNN.webp (1280x720) and assets/film/port/fNNN.webp (480x720), one
 //    continuous sequence f000..f(FILM_N-1), zero-padded to 3 digits;
-//  - each chapter starts at frame `start`; its scroll threshold t0 = start / (FILM_N - 1) is computed below;
-//  - `ind` groups chapters by industry (keys of INDUSTRIES); `frame` is the still used in the no-JS /
-//    reduced-motion stack and in the OG strip.
-// To add another industry: append its frames after the last one (f169, f170, ...), raise FILM_N, and push
-// chapters with their own `start`, `ind`, `role`, `chip`, `h`, `p` and `frame`. The rail, captions, static stack
-// and data-chapters attribute all follow. See TOOL-LOG "Round 4".
-// Frames come from four AI video clips (see _source/broll). 169 frames at 10 fps, 0.5 s crossfades.
-// No blur anywhere: the HVAC chapter uses only the open-panel frames (no drill, no lettering).
-export const FILM_N = 169;
-export const FILM_INDUSTRIES = {
-  multi: { h: ['Apartment communities', 'Comunidades de apartamentos'] },
-};
+//  - each chapter starts at frame `start` (the middle of its 5-frame crossfade); t0 = start / (FILM_N - 1);
+//  - `ind` is an INDUSTRIES key; `src` is 'stock' (Pexels) or 'ai' (round-3 AI B-roll) and sets the caption's
+//    source line; `frame` is the still used in the no-JS / reduced-motion stack.
+// Frames: _source/broll/make-frames-r4.sh + join-r4.py (5 Pexels clips, 3.5 s each, plus the round-3 leasing-tour
+// frames), 196 frames at 10 fps, 0.5 s crossfades, light shared grade. See TOOL-LOG "Round 4".
+export const FILM_N = 196;
+const SRC = { stock: ['Stock footage, not ASAP staff or clients', 'Video de archivo, no son personal ni clientes de ASAP'], ai: ['Illustrative AI-generated footage, not ASAP staff, residents or clients', 'Video ilustrativo generado con IA, no son personal, residentes ni clientes de ASAP'] };
 export const CHAPTERS = [
-  { start: 0, ind: 'multi', role: ['Make Ready', 'Make Ready'], chip: ['Paint', 'Pintura'], h: ['Patch, prime, paint.', 'Resanar, sellar, pintar.'], p: ['A Make Ready tech takes a vacant unit back to fresh, one wall at a time.', 'Un técnico de Make Ready deja una unidad vacía como nueva, pared por pared.'], frame: 24 },
-  { start: 48, ind: 'multi', role: ['Maintenance Technician', 'Técnico de mantenimiento'], chip: ['HVAC', 'HVAC'], h: ['Keep every system running.', 'Que todo siga funcionando.'], p: ['Maintenance techs with HVAC and EPA skills service the equipment residents count on.', 'Técnicos de mantenimiento con habilidades de HVAC y EPA dan servicio a los equipos de los que dependen los residentes.'], frame: 62 },
-  { start: 76, ind: 'multi', role: ['Porter / Groundskeeper', 'Portero / Jardinero'], chip: ['Grounds', 'Áreas verdes'], h: ['First impressions start at the curb.', 'La primera impresión empieza en la entrada.'], p: ['Porters and groundskeepers keep the lawns, walkways and common areas sharp.', 'Porteros y jardineros mantienen impecables el césped, las banquetas y las áreas comunes.'], frame: 98 },
-  { start: 121, ind: 'multi', role: ['Leasing Agent', 'Agente de arrendamiento'], chip: ['Tour', 'Recorrido'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. Four roles, one turn, each one a placement ASAP makes.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Cuatro puestos, una preparación, y cada uno es una asignación de ASAP.'], frame: 150 },
+  { start: 0, ind: 'mfg', src: 'stock', role: ['Machine Operator', 'Operador de máquinas'], chip: ['Manufacturing', 'Manufactura'], h: ['Set the part. Check the cut.', 'Colocar la pieza. Revisar el corte.'], p: ['A Machine Operator keeps the machine fed, the parts in spec and the line moving.', 'Un operador de máquinas mantiene la máquina abastecida, las piezas dentro de especificación y la línea en movimiento.'], frame: 16 },
+  { start: 32, ind: 'wh', src: 'stock', role: ['Warehouse Associate', 'Asociado de almacén'], chip: ['Warehouse', 'Almacén'], h: ['Find it, scan it, ship it.', 'Ubicarlo, escanearlo, enviarlo.'], p: ['Warehouse Associates pick, pack and ship, and keep every aisle and every count right.', 'Los asociados de almacén surten, empacan y envían, y mantienen en orden cada pasillo y cada conteo.'], frame: 45 },
+  { start: 62, ind: 'call', src: 'stock', role: ['Call Center Representative', 'Representante de centro de llamadas'], chip: ['Call center', 'Centro de llamadas'], h: ['Every caller, helped.', 'Cada llamada, atendida.'], p: ['Call Center Representatives handle customer service and phone support with patience and a friendly voice.', 'Los representantes de centro de llamadas atienden servicio al cliente y soporte telefónico con paciencia y amabilidad.'], frame: 78 },
+  { start: 92, ind: 'admin', src: 'stock', role: ['Administrative Assistant', 'Asistente administrativo'], chip: ['Office', 'Oficina'], h: ['The front office, handled.', 'La oficina, en orden.'], p: ['Administrative Assistants and receptionists keep the phones, the calendar and the paperwork on track.', 'Asistentes administrativos y recepcionistas mantienen al día los teléfonos, la agenda y el papeleo.'], frame: 112 },
+  { start: 122, ind: 'sales', src: 'stock', role: ['Sales Representative', 'Representante de ventas'], chip: ['Sales', 'Ventas'], h: ['Listen first. Then shake on it.', 'Primero escuchar. Luego, cerrar el trato.'], p: ['Sales Representatives meet the customer, answer the questions and close the deal.', 'Los representantes de ventas se reúnen con el cliente, resuelven sus dudas y cierran el trato.'], frame: 148 },
+  { start: 153, ind: 'multi', src: 'ai', role: ['Leasing Agent', 'Agente de arrendamiento'], chip: ['Apartment communities', 'Comunidades de apartamentos'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. Six industries, one turn: every scene is a role ASAP fills.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Seis industrias, un mismo cambio: cada escena es un puesto que ASAP cubre.'], frame: 182 },
 ].map(c => ({ ...c, t0: +(c.start / (FILM_N - 1)).toFixed(4) }));
 const fr = i => String(i).padStart(3, '0');
 export function film(root) {
@@ -89,6 +86,7 @@ export function film(root) {
       ${chip(c, i)}
       <h3>${t(c.h[0], c.h[1])}</h3>
       <p>${t(c.p[0], c.p[1])}</p>
+      <p class="cap-src">${t(SRC[c.src][0], SRC[c.src][1])}</p>
     </div>`).join('');
   const stack = CHAPTERS.map((c, i) => `<li class="stack-item">
       <picture>
@@ -99,14 +97,14 @@ export function film(root) {
         ${chip(c, i)}
         <h3>${t(c.h[0], c.h[1])}</h3>
         <p>${t(c.p[0], c.p[1])}</p>
+        <p class="cap-src">${t(SRC[c.src][0], SRC[c.src][1])}</p>
       </div>
     </li>`).join('');
-  const inds = [...new Set(CHAPTERS.map(c => c.ind))].map(k => FILM_INDUSTRIES[k].h);
   return `<section class="turn night" id="the-turn" aria-labelledby="turn-h" data-film data-root="${root}" data-frames="${FILM_N}" data-chapters="${CHAPTERS.map(c => c.t0).join(',')}">
   <div class="wrap turn-intro">
-    <p class="eyebrow turn-eyebrow">${t('Industry chapter', 'Capítulo de industria')} · ${inds.map(h => t(h[0], h[1])).join(' · ')}</p>
-    <h2 id="turn-h" class="h-sec">${t('One turn, four roles: how an apartment community gets ready.', 'Una preparación, cuatro puestos: así se alista una comunidad de apartamentos.')}</h2>
-    <p class="lede">${t('Apartment communities are one of the six industries we staff, and where ASAP started. Scroll to play this chapter, scroll back to rewind. Each scene is a role ASAP places.', 'Las comunidades de apartamentos son una de las seis industrias que atendemos, y donde ASAP empezó. Desplázate para ver este capítulo y regresa para rebobinar. Cada escena es un puesto que ASAP cubre.')}</p>
+    <p class="eyebrow turn-eyebrow">${t('The film · Six industries, six roles', 'La película · Seis industrias, seis puestos')}</p>
+    <h2 id="turn-h" class="h-sec">${t('The turn: from open role to working shift.', 'El cambio: de vacante abierta a turno cubierto.')}</h2>
+    <p class="lede">${t('Every placement is a turn: a business has an open role, ASAP sends someone we have personally interviewed, and the shift gets worked. Scroll to play, scroll back to rewind. Each scene is a role we fill in one of the six industries we staff.', 'Cada asignación es un cambio: una empresa tiene una vacante, ASAP envía a alguien que entrevistamos en persona y el turno se trabaja. Desplázate para ver la película y regresa para rebobinar. Cada escena es un puesto que cubrimos en una de las seis industrias que atendemos.')}</p>
   </div>
   <div class="turn-track" data-track>
     <div class="turn-pin" aria-hidden="true">
@@ -117,8 +115,8 @@ export function film(root) {
       <div class="turn-progress"><span data-progress></span></div>
     </div>
   </div>
-  <ol class="turn-stack" aria-label="Apartment communities chapter, role by role"${tattr('aria-label', 'Apartment communities chapter, role by role', 'Capítulo de comunidades de apartamentos, puesto por puesto')}>${stack}</ol>
-  <p class="wrap turn-note">${t('Illustrative AI-generated footage of typical apartment work, created for this site. The people shown are not ASAP staff, residents or clients, and the setting is not a specific property.', 'Video ilustrativo generado con IA sobre trabajo típico en apartamentos, creado para este sitio. Las personas no son personal, residentes ni clientes de ASAP, y el lugar no es una propiedad específica.')}</p>
+  <ol class="turn-stack" aria-label="The turn, industry by industry"${tattr('aria-label', 'The turn, industry by industry', 'El cambio, industria por industria')}>${stack}</ol>
+  <p class="wrap turn-note">${t('Manufacturing, warehouse, call center, office and sales scenes: stock footage. The apartment scene: illustrative AI-generated footage created for this site, not a specific property. The people shown are not ASAP staff, residents or clients.', 'Escenas de manufactura, almacén, centro de llamadas, oficina y ventas: video de archivo. La escena de apartamentos: video ilustrativo generado con IA para este sitio, no es una propiedad específica. Las personas no son personal, residentes ni clientes de ASAP.')} <span class="turn-credit">${t('Stock footage: Pexels.', 'Video de archivo: Pexels.')}</span></p>
 </section>`;
 }
 

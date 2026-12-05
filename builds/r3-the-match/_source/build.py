@@ -348,10 +348,11 @@ def jobs_board(pre, heading=True):
 
 # ---------- signature ----------
 PAIRS = [  # Round 4: four pairs across industries; values are the brief's role values (form preselect + job filter)
- dict(role='forklift-operator', skills=['Forklift certified'], atype=('Temporary','Temporal')),
- dict(role='call-center-rep', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación')),
- dict(role='leasing-agent', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación')),
- dict(role='admin-assistant', skills=['Microsoft Office'], atype=('Temporary','Temporal')),
+ # img: 956x537 webp in assets/img/ (frames from the matching stock clips, see TOOL-LOG); pos: object-position; stock: Pexels footage
+ dict(role='forklift-operator', skills=['Forklift certified'], atype=('Temporary','Temporal'), img='pair-forklift', pos='50% 34%', stock=True),
+ dict(role='call-center-rep', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación'), img='pair-callcenter', pos='50% 38%', stock=True),
+ dict(role='leasing-agent', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación'), img='leasing-office', pos='50% 46%', stock=False),
+ dict(role='admin-assistant', skills=['Microsoft Office'], atype=('Temporary','Temporal'), img='pair-office', pos='50% 58%', stock=True),
 ]
 ROLE_IND = {r[0]: r[3] for r in ROLES}
 def pair_label(p, lang):
@@ -360,12 +361,15 @@ def pair_label(p, lang):
     return ROLE_ES[p['role']] + ', ' + ' + '.join(SKILL_ES[s] for s in p['skills'])
 
 def need_visual(p, pre):
-    """Scene panel above 'Your team needs'. Graphic (industry mark + name) until industry photos arrive;
-    set p['img'] to a file in assets/img/ (956x537 webp) to show a photo instead."""
+    """Scene panel above 'Your team needs': a still from the matching stock clip (p['img'], 956x537 webp in assets/img/).
+    Without img it falls back to the graphic panel (industry mark + name)."""
+    ind = ROLE_IND[p['role']]
+    ic, nm, _ = IND_BY[ind]
     if p.get('img'):
-        return f'<div class="need-photo"><img src="{pre}assets/img/{p["img"]}.webp" alt="" loading="lazy" width="956" height="537"></div>'
-    ic, nm, _ = IND_BY[ROLE_IND[p['role']]]
-    return f'<div class="need-photo need-graphic need-graphic--{ROLE_IND[p["role"]]}"><span class="ng-ic">{ic}</span><span class="ng-t">{t(*nm)}</span></div>'
+        tag = t("Stock footage","Video de archivo") if p.get('stock') else t("Illustrative","Ilustrativa")
+        return (f'<div class="need-photo need-photo--scene"><img src="{pre}assets/img/{p["img"]}.webp" alt="" loading="lazy" decoding="async" width="956" height="537" style="object-position:{p.get("pos","50% 50%")}">'
+                f'<span class="np-ind"><span class="np-ic">{ic}</span>{t(*nm)}</span><span class="np-tag">{tag}</span></div>')
+    return f'<div class="need-photo need-graphic need-graphic--{ind}"><span class="ng-ic">{ic}</span><span class="ng-t">{t(*nm)}</span></div>'
 
 def pair_html(p, pre, live):
     chips = ''.join(f'<li class="chip">{t(s,SKILL_ES[s])}</li>' for s in p['skills']) + f'<li class="chip chip--plain">{t(*p["atype"])}</li>'
@@ -404,7 +408,7 @@ def signature(pre):
     return f'''<section class="match" data-match aria-labelledby="match-h">
 <div class="match-intro wrap"><div class="sec-head"><div><h2 id="match-h">{t("How a match comes together","Así se forma un emparejamiento")}</h2></div>
 <div><p class="lede">{t("An employer's need on one side: a forklift operator, a call center rep, a leasing agent, an administrative assistant. A candidate on the other, built through ASAP's real steps: application, personal interview, skills check. Scroll, and they meet.","La necesidad de un empleador de un lado: un operador de montacargas, un representante de centro de llamadas, un agente de arrendamiento, un asistente administrativo. Del otro, un candidato que pasa por los pasos reales de ASAP: solicitud, entrevista personal y verificación de habilidades. Desplázate y se encuentran.")}</p>
-<p class="note">{t("An illustration of our process. No real names, photos, pay or stats are shown. Scene photos are illustrative.","Una ilustración de nuestro proceso. No se muestran nombres, fotos, salarios ni cifras reales. Las fotos de escenas son ilustrativas.")}</p></div></div>
+<p class="note">{t("An illustration of our process. No real names, pay or stats are shown. Scene photos are stock footage, not ASAP staff or clients; the leasing scene is illustrative.","Una ilustración de nuestro proceso. No se muestran nombres, salarios ni cifras reales. Las fotos de escenas son video de archivo, no son personal ni clientes de ASAP; la escena de arrendamiento es ilustrativa.")} <span class="credit">{t("Stock footage: Pexels","Video de archivo: Pexels")}</span></p></div></div>
 <ol class="sr-only">{sr}</ol></div>
 <div class="match-track"><div class="match-stage">
 <div class="match-progress live-only" aria-label="Pairs">{prog}</div>
@@ -496,38 +500,50 @@ def credentials(pre):
 <div class="creds-foot">{fed_badge(pre, "fed-inline", 144)}</div></div>
 </div></div><div class="wrap">{assoc_row(pre, "assoc-panel--creds")}</div></section>'''
 
-# Split-screen film. Round 4: the apartment footage is presented as ONE example chapter ("Apartment communities"),
-# not as the company's identity. A later step can add a chapter per industry: drop files named
-# assets/film/<slug>/film-{left,right}-{lg,sm}.mp4 and {left,right}-{first,last}-{lg,sm}.webp and add an entry here.
+# Split-screen film. Round 4 (multi-industry): the workplace (left/top) and the person doing the work (right/bottom)
+# cut through five industries on the same cut times, so the seam matches each workplace to its worker.
+# Footage: assets/film/industries/ built by _source/film-encode.sh (Pexels stock + the illustrative apartment clips kept
+# in assets/film/apartments/). Chapters below must follow the clip order in that script.
 FILM = dict(
- base='assets/film/',            # the current apartment clips live at the top of assets/film/ (no slug folder)
- ind='multifamily',
- left=(("An apartment community","Una comunidad de apartamentos"), [("The community","La comunidad"),("The leasing office","La oficina de arrendamiento"),("The tour","El recorrido")], [0,1.3,2.75]),
- right=(("The people","Las personas"), [("Make-ready","Make ready"),("HVAC","Climatización (HVAC)"),("Grounds","Áreas verdes")], [0,3.2,4.1]),
- sr=("Illustrative film from apartment communities, one of the six industries ASAP staffs. Workplace side (an apartment community): the community from above, a leasing office, a leasing tour. People side: make-ready painting, HVAC work, grounds care. The two sides join at one seam.",
-     "Película ilustrativa de comunidades de apartamentos, una de las seis industrias que atiende ASAP. Lado del lugar de trabajo: una comunidad de apartamentos desde arriba, una oficina de arrendamiento, un recorrido. Lado de las personas: pintura de preparación, trabajo de climatización, cuidado de áreas verdes. Los dos lados se unen en una sola costura."),
+ base='assets/film/industries/',
+ left=("The workplace","El lugar de trabajo"),
+ right=("The right person","La persona indicada"),
+ cuts=[0, 1.6, 3.1, 4.6, 6.1],   # chapter starts in seconds (middle of each 0.25 s crossfade), same on both sides
+ chapters=[  # industry key, workplace (en, es), person (en, es)
+  ('manufacturing', ("A plant floor","Una planta"), ("Machine operator","Operador de máquinas")),
+  ('call-centers',  ("A call center","Un centro de llamadas"), ("Call center representative","Representante de centro de llamadas")),
+  ('multifamily',   ("An apartment community","Una comunidad de apartamentos"), ("Make-ready technician","Técnico de make ready")),
+  ('administrative',("An office","Una oficina"), ("Administrative assistant","Asistente administrativo")),
+  ('warehouse',     ("A warehouse","Un almacén"), ("Forklift operator","Operador de montacargas")),
+ ],
+ sr=("Film in five chapters. Each workplace is matched with the person doing the work: a plant floor and a machine operator, a call center and a call center representative, an apartment community and a make-ready technician, an office and an administrative assistant, a warehouse and a forklift operator. The two sides join at one seam. Stock footage, not ASAP staff or clients; the apartment scenes are illustrative.",
+     "Película en cinco capítulos. Cada lugar de trabajo se empareja con la persona que hace el trabajo: una planta y un operador de máquinas, un centro de llamadas y un representante, una comunidad de apartamentos y un técnico de make ready, una oficina y un asistente administrativo, un almacén y un operador de montacargas. Los dos lados se unen en una sola costura. Video de archivo, no son personal ni clientes de ASAP; las escenas de apartamentos son ilustrativas."),
 )
 def film(pre):
-    """Split-screen film: workplace side (left/top) and people side (right/bottom) scrub with scroll,
-    then slide onto the brass seam and join into one frame as the Placed card locks. Static joined frame by default."""
+    """Split-screen film: workplace side (left/top) and people side (right/bottom) scrub with scroll through five industries,
+    then slide onto the brass seam and join into one frame as the Placed card locks. Static joined frame (last chapter) by default."""
     base = pre + FILM['base']
+    cuts = ",".join(str(c) for c in FILM['cuts'])
+    last = len(FILM['chapters']) - 1
     def half(side, cls):
-        label, chapters, cuts = FILM[side]
-        ch = ''.join(f'<li data-ch="{i}"{" class=on" if i==len(chapters)-1 else ""}>{t(*c)}</li>' for i,c in enumerate(chapters))
-        return (f'<div class="film-half film-half--{cls}" data-side="{side}" data-cuts="{",".join(str(c) for c in cuts)}">'
+        k = 1 if side == 'left' else 2
+        ch = ''.join(f'<li data-ch="{i}"{" class=on" if i==last else ""}>{t(*c[k])}</li>' for i,c in enumerate(FILM['chapters']))
+        return (f'<div class="film-half film-half--{cls}" data-side="{side}" data-cuts="{cuts}">'
                 f'<img class="film-still" src="{base}{side}-last-lg.webp" data-first="{base}{side}-first-" width="648" height="720" alt="" loading="lazy" decoding="async">'
                 f'<video class="film-vid" muted playsinline preload="none" tabindex="-1" data-src="{base}film-{side}-"></video>'
-                f'<div class="film-tag"><b>{t(*label)}</b><ol class="film-ch">{ch}</ol></div></div>')
-    ic, nm, _ = IND_BY[FILM['ind']]
+                f'<div class="film-tag"><span class="film-k">{t(*FILM[side])}</span><ol class="film-ch">{ch}</ol></div></div>')
+    ind = ''.join(f'<li{" class=on" if i==last else ""}><span class="fi-ic">{IND_BY[c[0]][0]}</span>{t(*IND_BY[c[0]][2])}</li>' for i,c in enumerate(FILM['chapters']))
+    ticks = ''.join(f'<i{" class=on" if i==last else ""}></i>' for i in range(len(FILM['chapters'])))
     return f'''<section class="film" data-film aria-labelledby="film-h">
-<div class="wrap"><div class="sec-head"><div><p class="film-eyebrow"><span class="fe-ic">{ic}</span>{t("Industry example: apartment communities","Ejemplo de una industria: comunidades de apartamentos")}</p>
-<h2 id="film-h">{t("One example: an apartment community and the people who keep it running","Un ejemplo: una comunidad de apartamentos y las personas que la mantienen en marcha")}</h2></div>
-<p class="lede">{t("Apartment communities are where ASAP started, and one of the six industries we staff today. The same match happens on a plant floor, in a warehouse, a call center or an office. Scroll, and watch the two sides meet.","Las comunidades de apartamentos son donde ASAP comenzó, y una de las seis industrias que atendemos hoy. El mismo emparejamiento sucede en una planta, un almacén, un centro de llamadas o una oficina. Desplázate y mira cómo se encuentran los dos lados.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div></div>
+<div class="wrap"><div class="sec-head"><div><p class="film-eyebrow">{t("Two sides, one seam","Dos lados, una costura")}</p>
+<h2 id="film-h">{t("Every workplace, matched to the right person.","Cada lugar de trabajo, con la persona indicada.")}</h2></div>
+<p class="lede">{t("On one side, the workplace: a plant floor, a call center, an apartment community, an office, a warehouse. On the other, the person who does the work. Scroll, and each side finds its match on the seam.","De un lado, el lugar de trabajo: una planta, un centro de llamadas, una comunidad de apartamentos, una oficina, un almacén. Del otro, la persona que hace el trabajo. Desplázate y cada lado encuentra su pareja en la costura.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div></div>
 <div class="film-track"><div class="film-stage wrap">
 <div class="film-frame" aria-hidden="true">{half('left','prop')}<span class="film-seam"></span>{half('right','cand')}
+<div class="film-ind"><ol>{ind}</ol><span class="film-ticks">{ticks}</span></div>
 <div class="film-placed"><span class="film-placed-k">{t("Placed","Colocado")}</span><b>{t("The right person, in the right place","La persona indicada, en el lugar indicado")}</b><span class="film-placed-n">{t("Illustration","Ilustración")}</span></div></div>
 <p class="sr-only">{t(*FILM['sr'])}</p>
-<p class="caption film-cap">{t("Illustrative footage, not ASAP staff, clients or properties. Example from apartment communities.","Imágenes ilustrativas, no son personal, clientes ni propiedades de ASAP. Ejemplo de comunidades de apartamentos.")}</p>
+<p class="caption film-cap">{t("Stock footage from Pexels, not ASAP staff or clients. The apartment community scenes are illustrative.","Video de archivo de Pexels, no son personal ni clientes de ASAP. Las escenas de comunidades de apartamentos son ilustrativas.")}</p>
 </div></div></section>'''
 
 # ================= PAGES =================

@@ -169,7 +169,7 @@ ${NAV.map(([slug, en, es]) => `<a href="${P}${slug}/index.html"${current === slu
 `;
 }
 
-function foot(depth, extraScripts = '') {
+function foot(depth, extraScripts = '', credit = false) {
   const P = depth ? '../'.repeat(depth) : '';
   return `</main>
 <footer class="foot">
@@ -214,7 +214,7 @@ ${T('h2', 'ASAP Personnel', 'ASAP Personnel')}
 ${assocRow(P, 'foot')}</div>
 <div class="legal">
 <span>© 2026 ASAP Personnel®</span>
-<span><a href="${P}privacy/index.html" data-es="Privacidad y términos de SMS">Privacy and SMS terms</a></span>
+${credit ? `<span class="media-credit">${S('Stock footage:', 'Video de archivo:')} <a href="https://www.pexels.com/" ${ext}>Pexels</a></span>\n` : ''}<span><a href="${P}privacy/index.html" data-es="Privacidad y términos de SMS">Privacy and SMS terms</a></span>
 <span><a href="${LINKS.facebook}" ${ext}>Facebook</a> · <a href="${LINKS.linkedin}" ${ext}>LinkedIn</a> · <a href="${LINKS.instagram}" ${ext}>Instagram</a> · <a href="${LINKS.x}" ${ext}>X</a></span>
 </div>
 </div>
@@ -472,7 +472,7 @@ ${long ? '' : `<p style="margin-top:20px"><a class="btn btn-navy" href="${P}abou
 
 // ---------- the day (homepage signature) ----------
 // Round 4: a day across every industry ASAP staffs, driven by DAY (content.mjs). Hours with `clip` show scrubbed
-// footage with an "Illustrative footage" caption; hours without show a typographic window (hour + industry +
+// footage ("Stock footage" caption for Pexels clips, "Illustrative footage" for the apartment B-roll); hours without show a typographic window (hour + industry +
 // roles + line icon). The apartment aerial shows only around the `apartment: true` hours; the rest of the day
 // plays over a neutral sky with the sun on its arc. Frame folders for future footage: see the DAY comment.
 const roleById = (id) => ROLES.find((r) => r.id === id);
@@ -491,7 +491,7 @@ ${T('p', rolesEn, rolesEs, 'class="hc-r"')}
 }
 function theDay(P) {
   const beats = DAY;
-  const roleCap = (b) => { const r = roleById(b.roles[0]); return `${S('Illustrative footage', 'Video ilustrativo')}<b data-es="${esc(r.es)}">${r.en}</b>`; };
+  const roleCap = (b) => { const r = roleById(b.roles[0]); return `${b.stock ? S('Stock footage', 'Video de archivo') : S('Illustrative footage', 'Video ilustrativo')}<b data-es="${esc(r.es)}">${r.en}</b>`; };
   const still = (b) => b.clip
     ? `<figure class="beat-photo"><img data-src="${P}assets/film/${b.clip}/d/${String(Math.floor(b.n / 2)).padStart(2, '0')}.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><figcaption>${roleCap(b)}</figcaption></figure>`
     : `<figure class="beat-photo beat-card" aria-hidden="true">${hourCard(b)}</figure>`;
@@ -522,9 +522,10 @@ ${T('p', b.p[0], b.p[1])}
 <div class="photos"${apt.length ? ` data-apt-from="${apt[0].at}" data-apt-to="${apt[apt.length - 1].at}"` : ''}>
 <div class="shot base" data-at="0"><img data-src="${P}assets/img/photo/aerial.webp" data-srcset="${P}assets/img/photo/aerial-480.webp 480w, ${P}assets/img/photo/aerial-640.webp 640w, ${P}assets/img/photo/aerial.webp 803w" sizes="(max-width: 760px) calc(100vw - 24px), min(56vw, 860px)" alt="" width="803" height="450" decoding="async"></div>
 <div class="sweep"></div>
-${beats.filter((b) => b.clip).map((b) => `<div class="film" data-at="${b.at}" data-clip="${b.clip}" data-n="${b.n}"><canvas></canvas></div>`).join('\n')}
+${beats.filter((b) => b.clip && b.apartment).map((b) => `<div class="film" data-at="${b.at}" data-clip="${b.clip}" data-n="${b.n}"><canvas></canvas></div>`).join('\n')}
 </div>
 <div class="grade grade-warm"></div><div class="grade grade-dark"></div>
+${beats.filter((b) => b.clip && !b.apartment).map((b) => `<div class="film film-stock" data-at="${b.at}" data-clip="${b.clip}" data-n="${b.n}"${b.fx ? ` data-fx="${b.fx}"` : ''}><canvas></canvas></div>`).join('\n')}
 ${beats.filter((b) => !b.clip).map((b) => `<div class="film film-card" data-at="${b.at}">${hourCard(b)}</div>`).join('\n')}
 ${beats.filter((b) => b.clip).map((b) => `<p class="film-cap" data-at="${b.at}">${roleCap(b)}</p>`).join('\n')}
 <p class="frame-cap">${S('Illustrative scene', 'Escena ilustrativa')}</p>
@@ -556,6 +557,7 @@ ${T('p', 'Whether you need a shift covered or you are looking for your next job,
 <a class="skip-day" href="#after-day">${ICON.arrowDown}${S('Skip the day story', 'Saltar la historia del día')}</a>
 <div class="day-progress" aria-hidden="true"><i></i></div>
 </div>
+${beats.some((b) => b.stock) ? T('p', 'Footage in the day story is stock footage and illustrative scenes. The people shown are not ASAP staff or clients.', 'Los videos de la historia del día son video de archivo y escenas ilustrativas. Las personas que aparecen no son personal ni clientes de ASAP.', 'class="day-note"') : ''}
 </section>`;
 }
 
@@ -682,7 +684,7 @@ ${teamGroup(P)}
 </section>
 ${credSection(P)}
 ${reviewsSection()}
-` + foot(0, `<script defer src="${P}assets/js/day.js"></script><script defer src="${P}assets/js/cred.js"></script>`);
+` + foot(0, `<script defer src="${P}assets/js/day.js"></script><script defer src="${P}assets/js/cred.js"></script>`, true);
 
 pages['job-seekers/index.html'] = (P = '../') => head({ title: 'Jobs | ASAP Personnel', desc: 'Find jobs in manufacturing, warehouses, call centers, offices, sales and apartment communities in Dallas, Fort Worth, Houston and Atlanta. Apply on ASAP Personnel’s job board.', depth: 1, current: 'job-seekers' }) + `
 ${pageHead({ tone: 'dawn', strip: 'industries', h1en: 'Find work near home, on the shift that fits.', h1es: 'Encuentre trabajo cerca de casa, en el turno que le acomode.', leaden: 'ASAP Personnel places people in manufacturing, warehouses, call centers, offices, sales and apartment communities. Pick a role, apply on our job board, and a recruiter interviews you before placement.', leades: 'ASAP Personnel coloca personas en manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos. Elija un puesto, aplique en nuestra bolsa de trabajo y un reclutador le entrevista antes de colocarle.', buttons: `<div class="btn-row">${btnFind()}${btnCall()}</div>` })}

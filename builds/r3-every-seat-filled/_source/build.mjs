@@ -297,7 +297,10 @@ const footBadges = (P) => `<ul class="badges badges--foot" aria-label="Credentia
 //        p-01.webp ... p-NN.webp  portrait frames, 432x768 (phones; same count as l-)
 //      Frames are numbered from 01 with two digits; NN is counted from the l- files (about 10 to 21 frames
 //      sampled across a 5 s clip works well). Optional caption.json in the folder:
-//        { "alt": "...", "es": "...", "illustrative": true }  (illustrative adds the "Illustrative footage" tag).
+//        { "alt": "...", "es": "...", "illustrative": true }  (illustrative adds the "Illustrative footage" tag;
+//        "stock": true adds "Stock footage" / "Video de archivo" instead; "source" records the clip URL;
+//        "focus": "20%" sets the horizontal crop focus of landscape frames in the smaller seat cells).
+//      Round 4b: the six plant, warehouse, office, phones and sales seats use Pexels stock clips (see TOOL-LOG).
 //   3. Otherwise a typographic placeholder window (navy panel, line icon, role name, industry), no footage claim.
 const WALKIN_DIR = join(OUT, 'assets', 'walkin');
 const WALK_MEDIA = {
@@ -322,7 +325,7 @@ function walkMedia(v) {
     const n = readdirSync(dir).filter((f) => /^l-\d\d\.webp$/.test(f)).length;
     let cap = {};
     try { cap = JSON.parse(readFileSync(join(dir, 'caption.json'), 'utf8')); } catch (e) { /* optional */ }
-    return { kind: 'film', src: v, n, illustrative: !!cap.illustrative, alt: cap.alt || `${ROLE[v].en} at work`, es: cap.es || `${ROLE[v].es} trabajando` };
+    return { kind: 'film', src: v, n, stock: !!cap.stock, fx: cap.focus || '', illustrative: !!cap.illustrative, alt: cap.alt || `${ROLE[v].en} at work`, es: cap.es || `${ROLE[v].es} trabajando` };
   }
   return { kind: 'panel' };
 }
@@ -343,8 +346,8 @@ function walkin(P) {
     }
     const poster = w.kind === 'film' ? `${w.src}/l-${pad(w.n)}` : w.src;
     const data = w.kind === 'film' ? ` data-film="${P}assets/walkin/${w.src}/" data-n="${w.n}"` : ` data-still="${P}assets/walkin/${w.src}"`;
-    const kind = w.illustrative ? [w.kind === 'film' ? 'Illustrative footage' : 'Illustrative photo', w.kind === 'film' ? 'Video ilustrativo' : 'Foto ilustrativa'] : [ind[1], ind[2]];
-    return `<li class="wk__cell"><figure class="wk__win" data-i="${i}"${data}>
+    const kind = w.stock ? ['Stock footage', 'Video de archivo'] : w.illustrative ? [w.kind === 'film' ? 'Illustrative footage' : 'Illustrative photo', w.kind === 'film' ? 'Video ilustrativo' : 'Foto ilustrativa'] : [ind[1], ind[2]];
+    return `<li class="wk__cell"><figure class="wk__win" data-i="${i}"${data}${w.fx ? ` style="--fx:${w.fx}"` : ''}>
         <img src="${P}assets/walkin/${poster}.webp" width="640" height="360" alt="${w.alt}" data-es-alt="${w.es}" loading="lazy" decoding="async">
         <figcaption class="wk__cap"><span class="wk__role"${es(labelEs)}>${label}</span><span class="wk__kind"${es(kind[1])}>${kind[0]}</span></figcaption>
         <span class="wk__seat" aria-hidden="true">✓</span>
@@ -354,7 +357,7 @@ function walkin(P) {
   <div class="wk__pin">
     <div class="wrap wk__head">
       <h2 id="wk-h"${es('Recorra cada puesto.')}>Walk in on every seat.</h2>
-      <p class="wk__note"${es('Ocho puestos, de la planta y el almacén a la oficina, los teléfonos, las ventas y las comunidades de apartamentos. Los videos de apartamentos son ilustrativos: no son personal ni clientes de ASAP.')}>Eight seats, from the plant floor and the warehouse to the office, the phones, sales and apartment communities. Apartment footage is illustrative, not ASAP staff or clients.</p>
+      <p class="wk__note"${es('Ocho puestos, de la planta y el almacén a la oficina, los teléfonos, las ventas y las comunidades de apartamentos. Los videos son de archivo (Pexels) o ilustrativos: no son personal ni clientes de ASAP.')}>Eight seats, from the plant floor and the warehouse to the office, the phones, sales and apartment communities. Footage is stock (Pexels) or illustrative, not ASAP staff or clients.</p>
     </div>
     <div class="wk__stage">
       <ul class="wrap wk__grid">${ROLES.map(cell).join('')}</ul>

@@ -58,34 +58,35 @@ export const SKILLS = [
 // only those show the apartment aerial behind the window.
 //
 // FOOTAGE SLOTS. An hour without `clip` shows a typographic window (role + hour + line icon, no imagery, no
-// caption). To give an hour real footage later, drop a webp frame sequence into
+// caption). To give an hour real footage, drop a webp frame sequence into
 //   assets/film/<clip>/d/00.webp ... NN.webp   (640x360, desktop)
 //   assets/film/<clip>/m/00.webp ... NN.webp   (384x216, phones)
 // (frames numbered from 00, two digits, same count in d/ and m/), then add `clip: '<clip>', n: <frame count>`
 // to that hour below and rebuild. The window becomes a scrubbed footage window with an "Illustrative footage"
-// caption plus the first role. Reserved folder names: warehouse, production, callcenter, office, sales, payroll.
-// Existing apartment footage: makeready (31 frames), leasing (31); hvac (16) and grounds (31) are on disk, unused.
+// caption plus the first role (`fx`: optional horizontal focus 0..1 for narrow phone crops); add `stock: true` for licensed stock clips (caption "Stock footage", Pexels credit).
+// Round 4 footage: warehouse, production, callcenter, office, sales are Pexels stock (sources in TOOL-LOG.md);
+// makeready and leasing are the apartment B-roll. Payroll stays typographic (reserved name: payroll).
 export const DAY = [
-  { id: 'warehouse', at: 0.10, h: 6.0, hour: '6:00 AM', ind: 'warehouse', icon: 'box', roles: ['warehouse-associate', 'forklift-operator'],
+  { id: 'warehouse', at: 0.10, h: 6.0, hour: '6:00 AM', ind: 'warehouse', icon: 'box', clip: 'warehouse', n: 31, stock: true, roles: ['warehouse-associate', 'forklift-operator'],
     hEn: 'Warehouse doors open', hEs: 'Abren las puertas del almacén',
     h2: ['At six, the first trucks back in.', 'A las seis, llegan los primeros camiones.'],
     p: ['Pickers, packers and forklift operators start the first wave of orders. ASAP fills warehouse shifts with people who were personally interviewed and evaluated before they arrive.', 'Surtidores, empacadores y operadores de montacargas empiezan la primera ola de pedidos. ASAP cubre turnos de almacén con personas entrevistadas y evaluadas en persona antes de llegar.'] },
-  { id: 'production', at: 0.20, h: 7.0, hour: '7:00 AM', ind: 'manufacturing', icon: 'factory', roles: ['machine-operator', 'production-associate'],
+  { id: 'production', at: 0.20, h: 7.0, hour: '7:00 AM', ind: 'manufacturing', icon: 'factory', clip: 'production', n: 31, stock: true, fx: 0.62, roles: ['machine-operator', 'production-associate'],
     hEn: 'The production line starts', hEs: 'Arranca la línea de producción',
     h2: ['At seven, the line starts on time.', 'A las siete, la línea arranca a tiempo.'],
     p: ['Machine operators and production associates take their stations. Need safety-trained or bilingual people? Ask for it by name when you request staff.', 'Los operadores de máquinas y asociados de producción toman sus puestos. ¿Necesita personal con capacitación en seguridad o bilingüe? Pídalo al solicitar personal.'] },
-  { id: 'callcenter', at: 0.30, h: 8.0, hour: '8:00 AM', ind: 'call-centers', icon: 'headset', roles: ['call-center-rep'],
+  { id: 'callcenter', at: 0.30, h: 8.0, hour: '8:00 AM', ind: 'call-centers', icon: 'headset', clip: 'callcenter', n: 31, stock: true, roles: ['call-center-rep'],
     hEn: 'Call center lines open', hEs: 'Abren las líneas del centro de llamadas',
     h2: ['At eight, the phones start ringing.', 'A las ocho, empiezan a sonar los teléfonos.'],
     p: ['Call center representatives log in and take the first customer calls. Bilingual representatives and fast typists are available on request.', 'Los representantes del centro de llamadas inician sesión y atienden las primeras llamadas. Hay representantes bilingües y con buena mecanografía a solicitud.'] },
-  { id: 'office', at: 0.40, h: 9.0, hour: '9:00 AM', ind: 'administrative', icon: 'clipboard', roles: ['receptionist', 'admin-assistant'],
+  { id: 'office', at: 0.40, h: 9.0, hour: '9:00 AM', ind: 'administrative', icon: 'clipboard', clip: 'office', n: 31, stock: true, roles: ['receptionist', 'admin-assistant'],
     hEn: 'The front desk and the office', hEs: 'La recepción y la oficina',
     h2: ['At nine, someone is at the front desk.', 'A las nueve, hay alguien en la recepción.'],
-    p: ['A receptionist greets the first visitor, and an administrative assistant clears the morning inbox. ASAP covers the office for a day, a season or for good.', 'Una recepcionista recibe a la primera visita y un asistente administrativo pone al día el correo de la mañana. ASAP cubre la oficina por un día, una temporada o de forma permanente.'] },
-  { id: 'sales', at: 0.50, h: 11.0, hour: '11:00 AM', ind: 'sales', icon: 'tag', roles: ['sales-rep'],
+    p: ['A receptionist picks up the first call and greets the first visitor, and an administrative assistant clears the morning inbox. ASAP covers the office for a day, a season or for good.', 'Una recepcionista contesta la primera llamada y recibe a la primera visita, y un asistente administrativo pone al día el correo de la mañana. ASAP cubre la oficina por un día, una temporada o de forma permanente.'] },
+  { id: 'sales', at: 0.50, h: 11.0, hour: '11:00 AM', ind: 'sales', icon: 'tag', clip: 'sales', n: 31, stock: true, fx: 0.25, roles: ['sales-rep'],
     hEn: 'Sales calls', hEs: 'Llamadas de ventas',
     h2: ['Before lunch, the follow-ups go out.', 'Antes del almuerzo, sale el seguimiento.'],
-    p: ['Sales representatives work the phones and the pipeline. Temporary, temp-to-hire or buy out: bring someone on in the way that fits your team.', 'Los representantes de ventas trabajan el teléfono y las oportunidades. Temporal, temporal a permanente o compra de contrato: sume a alguien de la forma que mejor le funcione.'] },
+    p: ['Sales representatives work the phones, the pipeline and the client meetings. Temporary, temp-to-hire or buy out: bring someone on in the way that fits your team.', 'Los representantes de ventas trabajan el teléfono, las oportunidades y las reuniones con clientes. Temporal, temporal a permanente o compra de contrato: sume a alguien de la forma que mejor le funcione.'] },
   { id: 'makeready', at: 0.60, h: 14.0, hour: '2:00 PM', ind: 'apartments', icon: 'home', apartment: true, clip: 'makeready', n: 31, roles: ['make-ready', 'maintenance-tech'],
     hEn: 'Apartment communities: make-ready', hEs: 'Comunidades de apartamentos: make-ready',
     h2: ['By two, the vacant unit is ready to show.', 'A las dos, la unidad vacía está lista para mostrar.'],

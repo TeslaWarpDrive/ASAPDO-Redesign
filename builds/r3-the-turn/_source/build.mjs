@@ -35,7 +35,7 @@ resetI18n();
 ${credentials({ variant: 'band', root })}
 ${industries(root)}
 ${bento()}
-${statement('Six industries, one standard: every person we send is personally interviewed first. Here is one industry, up close.', 'Seis industrias, un mismo estándar: cada persona que enviamos es entrevistada en persona primero. Aquí, una industria de cerca.')}
+${statement('Six industries, one standard: every person we send is personally interviewed first. Here is what that looks like, industry by industry.', 'Seis industrias, un mismo estándar: cada persona que enviamos es entrevistada en persona primero. Así se ve, industria por industria.')}
 ${film(root)}
 ${showcase(root)}
 ${twoDoors(root)}

@@ -162,3 +162,39 @@ Build: `cd _source && node build/site.mjs` (writes all 11 pages). OG image: `pyt
   - association names;
   - the real blog post titles and the one live article;
   - the apartment training-classes card on Job seekers.
+
+### Round 4: stock footage in the day film
+
+- **Hours now on footage** (Pexels License, free for commercial use; re-encoded 1280x720/25 fps pack in `/home/user/footage`):
+
+  | hour | clip folder | source | span used | d / m weight |
+  |---|---|---|---|---|
+  | 6:00 AM warehouse | `warehouse` | https://www.pexels.com/video/5100054/ (associate with tablet walking a pick aisle) | 0.4–13.6 s | 321 KB / 175 KB |
+  | 7:00 AM production | `production` | https://www.pexels.com/video/7480064/ (operator at a CNC router, bright shop) | 0.3–14.7 s | 316 KB / 158 KB |
+  | 8:00 AM call center | `callcenter` | https://www.pexels.com/video/8201423/ (two agents with headsets) | 0.2–5.6 s | 275 KB / 156 KB |
+  | 9:00 AM front desk | `office` | https://www.pexels.com/video/8691678/ (desk: typing, picking up the desk phone) | 0.3–7.3 s | 313 KB / 156 KB |
+  | 11:00 AM sales | `sales` | https://www.pexels.com/video/7691547/ (client meeting, hand offered at the end) | 7.5–14.95 s | 333 KB / 189 KB |
+
+  - Rejected: warehouse-6079421 (TOYOTA logo on the forklift, readable), sales-6285666 (Apple logo on the laptop), manufacturing-4941455 (dark, machine lettering), office-8691678 after 7.5 s (a notebook reads "Call Centre Scripts"), office-8465132 (reads as a meeting, not a front desk).
+  - 6:30 PM payroll stays typographic: none of the clips shows payroll honestly.
+  - 31 frames per clip, evenly spaced over the span; ffmpeg extract → PIL: hour grade baked in (6 AM warmest/softest: warmth .075, sat .86, contrast .90, lifted blacks; easing to near neutral by 11 AM), Lanczos resize to 640x360 / 384x216, Gaussian 0.6 / 0.35 px to tame stock-footage detail, WebP method 6 with quality stepped down (60 → 33) to about 10.5 KB (d) and 5.2 KB (m) per frame. Each clip weighs in line with the existing ones (grounds was 389 / 158 KB). Every frame was checked on contact sheets for logos, garbled text and awkward faces.
+- **Code:**
+  - `DAY` hours get `clip`, `n: 31` and `stock: true`; sales and production also get `fx` (the horizontal focus of the cover crop in narrow phone windows, read by `day.js`).
+  - Fix: footage windows used to sit inside `.photos`, whose opacity only rises around the apartment hours, so adding `clip` alone would not have shown footage at the other hours. Stock windows (`.film.film-stock`) now render above the grade overlays, beside the typographic cards, with a fully feathered iris on desktop. The apartment clips stay inside `.photos` with the live grade.
+  - Copy now matches the footage: 9:00 "A receptionist picks up the first call and greets the first visitor…", and 11:00 adds "and the client meetings" (EN and ES).
+- **Captions and credit:**
+  - Stock hours: "Stock footage" / "Video de archivo" plus the role. Apartment hours keep "Illustrative footage".
+  - A section note under the day: "Footage in the day story is stock footage and illustrative scenes. The people shown are not ASAP staff or clients." (EN and ES).
+  - Home footer legal line: "Stock footage: Pexels" / "Video de archivo: Pexels", linked to pexels.com.
+- **Removed:** `assets/film/hvac` and `assets/film/grounds` (nothing referenced them).
+- **Loading:**
+  - No film is requested on first load, at either viewport.
+  - Each clip loads as its hour approaches: d/ on desktop, m/ on phones.
+  - Reduced motion loads only the seven middle stills (`d/15.webp`).
+- **QA (Playwright, 1440x900 and 390x844):**
+  - The day was scrubbed forward and back over all eight hours. At every hour the clock, the plate, the window and the caption match.
+  - ES toggle checked on the captions, the note and the credit.
+  - The reduced motion stack shows seven footage stills with captions, plus the payroll card.
+  - No overflow.
+  - The only console errors are the BBB seal hotlinks (blocked in the sandbox; they fall back to the local copies).
+  - Shots: `_qa/r4-day-{1440,390}-{0600,0700,0800,0900,1100,1400,1600,1830}.jpg`, `-0800-back`, `-0900-es`, `-note`, `-footer-credit`, `-reduced-motion-stack`.

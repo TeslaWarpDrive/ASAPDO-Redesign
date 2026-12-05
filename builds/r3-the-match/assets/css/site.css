@@ -739,3 +739,35 @@ html.rm .hb-rows li{opacity:1;transform:none}html.rm .hb-seam{transform:none}
 .im-ic svg{width:22px;height:22px}
 .im-seam{position:absolute;left:50%;top:14px;bottom:14px;width:2px;margin-left:-1px;background:var(--brass-l);opacity:.9}
 @media (max-width:420px){.ind-mosaic li{font-size:17px;gap:8px;padding:8px 10px;min-height:54px}.im-ic{width:30px;height:30px}.im-ic svg{width:18px;height:18px}}
+
+/* ===== Round 4 multi-industry film: one active chapter per side, an industry chip on the seam ===== */
+.film-k{display:block;font-size:15px;font-weight:600;color:var(--brass-l);margin-bottom:4px}
+.film-ch{display:grid;gap:0;font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.1vw,28px);line-height:1.2}
+.film-ch li{grid-area:1/1;color:#fff;border:0;padding:0;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.film-ch li.on{opacity:1;transform:none;border:0}
+.film-ind{position:absolute;left:50%;top:18px;z-index:4;transform:translateX(-50%);opacity:calc(1 - var(--pk));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.film-ind ol{list-style:none;margin:0;padding:0;display:grid}
+.film-ind li{grid-area:1/1;justify-self:center;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--white);color:var(--ink);border:1.5px solid var(--brass);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;font-weight:600;box-shadow:0 10px 24px -14px rgba(14,34,30,.6);opacity:0;transform:scale(.94);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.film-ind li.on{opacity:1;transform:none}
+.fi-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mist-2);color:var(--spruce)}
+.fi-ic svg{width:16px;height:16px}
+.film-ticks{display:flex;gap:5px}
+.film-ticks i{width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.62);box-shadow:0 1px 3px rgba(14,34,30,.35);transition:background .3s}
+.film-ticks i.on{background:var(--brass-l)}
+.credit{white-space:nowrap;opacity:.85}
+@media (max-width:760px){
+  .film-ch{font-size:20px}
+  .film-k{font-size:15px;margin-bottom:2px}
+  .film-ind{left:auto;right:12px;top:50%;transform:translateY(-50%);align-items:flex-end}
+  .film-ind li{font-size:15px;padding:4px 12px 4px 6px}
+  .fi-ic{width:22px;height:22px}.fi-ic svg{width:14px;height:14px}
+  .film-ticks{display:none}
+}
+/* pairing sequence: scene still from the matching stock clip, industry label and source tag over it */
+.need-photo--scene{position:relative}
+.need-photo--scene::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(14,34,30,.62),rgba(14,34,30,0));pointer-events:none}
+.np-ind{position:absolute;left:12px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px}
+.np-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff}
+.np-ic svg{width:17px;height:17px}
+.np-tag{position:absolute;right:10px;bottom:10px;z-index:1;font-size:15px;color:rgba(255,255,255,.88)}
+@media (max-width:700px){.np-tag{display:none}.np-ind{font-size:15px;bottom:8px;left:10px}.np-ic{width:24px;height:24px}}

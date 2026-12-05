@@ -152,3 +152,31 @@ Repositioned from apartment staffing to a multi-industry staffing company (brief
   - "propiedad de una mujer", which means woman-owned (a false positive).
   No "resident" remains.
 - **Reviews:** order is now Jesus Alarcon, Andrea Turcios, Yoseph Asfaw, Leslie Guerrero, Maribel Sanchez. Home shows Jesus and Andrea. Job seekers also shows Yoseph's review, verbatim, the only place "properties" appears in a quote.
+
+### Round 4: multi-industry film and pairing stills (Dec 5)
+- **Split-screen film is now five industries.** Left = the workplace (wide), right = the person doing the work (close), cut on the same times so the seam matches each workplace to its worker:
+
+  | # | Industry | Left: workplace | Right: person | Cut (s) |
+  |---|---|---|---|---|
+  | 1 | Manufacturing | manufacturing-4941455 (5.0 s on, crop x=296 keeps the machine maker's lettering out) "A plant floor" | manufacturing-7480064 (5.5 s on) "Machine operator" | 0 |
+  | 2 | Call centers | callcenter-5452540 (1.0 s on, crop x=430 keeps the faint wall lettering out) "A call center" | callcenter-8201578 (2.3 s on) "Call center representative" | 1.6 |
+  | 3 | Apartment communities | existing illustrative aerial push-in (apartments/film-left, 0–1.17 s, slowed 1.5x) "An apartment community" | existing illustrative make-ready (apartments/film-right, 0.4 s on) "Make-ready technician" | 3.1 |
+  | 4 | Office | office-8465132 (2.0 s on) "An office" | office-8691678 (0 s on, crop x=280 keeps the name badge out) "Administrative assistant" | 4.6 |
+  | 5 | Warehouse | warehouse-6079421 (0 s on, crop x=0: the forklift in this clip carries a readable maker's name, so it is kept out of frame) "A warehouse" | warehouse-4294435 (2.0 s on) "Forklift operator" | 6.1 |
+
+  Each chapter is 1.75 s with a 0.25 s crossfade; clips are 7.75 s, 93 frames. Cut times are the crossfade midpoints and live in `FILM['cuts']` in build.py (`data-cuts` on each half, read by film.js).
+- **Pexels sources** (Pexels License, free for commercial use; not ASAP staff or clients): https://www.pexels.com/video/4941455/ , https://www.pexels.com/video/7480064/ , https://www.pexels.com/video/5452540/ , https://www.pexels.com/video/8201578/ , https://www.pexels.com/video/8465132/ , https://www.pexels.com/video/8691678/ , https://www.pexels.com/video/6079421/ , https://www.pexels.com/video/4294435/ . Unused from the pack: 19791092 (tool-holder lettering), 5100054 (readable carton brand), 8201423, 8865871, 6285666, 7691547, 8478956.
+- **Encoding:** `_source/film-encode.sh` (ffmpeg) rebuilds everything: each segment cropped to a 0.9 portrait at full height, 12 fps, crossfaded, light hqdn3d denoise, then H.264 all-intra (`-g 1`, keyint 1), no audio, faststart. CRF 30 (lg 648x720) / 29 (sm 432x480). Posters (first/last frame of each side, both sizes) are webp q72.
+- **Weight:** lg 1,160,549 + 963,364 B; sm 706,347 + 581,164 B; total 3.41 MB vs 2.52 MB before (1.36x; a desktop visitor loads 2.12 MB vs 1.64 MB, 1.29x). Posters 12–34 KB.
+- **Files:** new clips and posters in `assets/film/industries/`. The previous apartment clips/posters moved unchanged to `assets/film/apartments/` (they are the source of chapter 3).
+- **Every frame checked** on contact sheets of all 93 frames per side, plus full-resolution crops: no readable brand logos, no garbled text, no awkward faces. Nothing blurred.
+- **Copy (EN/ES):** eyebrow "Two sides, one seam" / "Dos lados, una costura"; H2 "Every workplace, matched to the right person." / "Cada lugar de trabajo, con la persona indicada."; lede lists the five workplaces; each half shows a small side label ("The workplace" / "The right person") over the active chapter name, which changes with the footage; a white industry chip with the industry mark sits on the seam (top on desktop with five progress ticks, right end of the horizontal seam on phones) and fades as the Placed card locks. Caption: "Stock footage, not ASAP staff or clients. The apartment community scenes are illustrative." / "Video de archivo, no son personal ni clientes de ASAP. Las escenas de comunidades de apartamentos son ilustrativas." plus a muted credit "Stock footage: Pexels" / "Video de archivo: Pexels". Screen-reader text describes all five pairs.
+- **Reduced motion / no JS:** the joined frame with the last chapter's stills (warehouse + forklift operator), labels "A warehouse" / "Forklift operator", Placed card on.
+- **Pairing sequence stills:** the icon panels are replaced by 956x537 webp stills from the matching clips: `assets/img/pair-forklift.webp` (4294435 @2.5 s), `pair-callcenter.webp` (8201578 @3 s), `pair-office.webp` (8691678 @1 s, cropped past the name badge); Leasing Agent uses the existing illustrative `leasing-office.webp`. Each still carries the industry mark + name and a small "Stock footage" / "Illustrative" tag (tag hidden on phones). The icon panel stays as the fallback when a pair has no `img`. The section note now says the scene photos are stock footage (leasing scene illustrative) with the Pexels credit.
+- "Since 2010" is still absent from every page (grep).
+- **QA** (Playwright chromium, `python3 -m http.server`, 1440x900 and 390x844, deviceScaleFactor 1). Headless Chromium here does decode H.264 (canPlayType "probably", readyState 4), so the real clips were scrubbed, not only posters.
+  - Film forward: 0.27 s (plant floor / machine operator) → 1.34 → 3.05 (call center) → 4.87 (office) → 6.47 (warehouse) → 7.69 s end; Placed card 0 → 1 at 95 %. Backward: 5.40 s (office) and 1.12 s (plant floor), chapter labels and chip follow. Same at 390.
+  - Pairing sequence: layer opacities 1/0/0/0/0 → pair 2 → pair 3 → pair 4 → doors 0.97, then back to pair 3 and pair 1. All 8 stills load (naturalWidth 956).
+  - ES toggle: film labels, chip and H2 switch. `?motion=reduce`: film not live, last stills, static pairs with stills.
+  - scrollWidth = viewport at both sizes. No page errors. Console/request failures are only the BBB seal hotlink, Google Fonts (sandbox has no route) and aborted `blob:` range reads from the video element while seeking (benign; both clips stay at readyState 4).
+  - Screenshots: `_qa/r4-film-{1440,390}-*.jpg` (scrub stops, ES, reduced) and `_qa/r4-film-match-{1440,390}-*.jpg`.

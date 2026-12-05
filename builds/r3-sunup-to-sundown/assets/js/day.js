@@ -126,6 +126,7 @@
     f._at = parseFloat(f.getAttribute('data-at'));
     f._clip = f.getAttribute('data-clip');
     f._n = parseInt(f.getAttribute('data-n') || '0', 10);
+    f._fx = parseFloat(f.getAttribute('data-fx') || '0.5');   // horizontal focus for the cover crop (narrow phone windows)
     f._c = f.querySelector('canvas');
     f._frames = [];
     f._cap = f._clip ? stage.querySelector('.film-cap[data-at="' + f.getAttribute('data-at') + '"]') : null;
@@ -165,7 +166,7 @@
     var g = c.getContext('2d');
     function cover(im) {
       var r = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
-      g.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      g.drawImage(im, (w - dw) * f._fx, (h - dh) / 2, dw, dh);
     }
     g.globalAlpha = 1; cover(a);
     if (b && b !== a && k > 0.02) { g.globalAlpha = k; cover(b); g.globalAlpha = 1; }

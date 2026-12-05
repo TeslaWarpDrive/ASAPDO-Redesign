@@ -7,7 +7,7 @@ let SETS, CH;
 
 export function initFilm(sec) {
   const root = sec.dataset.root || './';
-  const N = +sec.dataset.frames || 169;
+  const N = +sec.dataset.frames || 196;
   SETS = { land: { n: N, dir: 'land', w: 1280, h: 720 }, port: { n: N, dir: 'port', w: 480, h: 720 } };
   CH = (sec.dataset.chapters || '0').split(',').map(Number);
   const track = sec.querySelector('[data-track]');
