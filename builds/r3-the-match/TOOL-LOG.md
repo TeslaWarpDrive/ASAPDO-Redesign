@@ -1,0 +1,119 @@
+# TOOL-LOG: r3 "The Match" (ASAP Personnel, round 3)
+
+Branch `round3/the-match` · folder `builds/r3-the-match/` · local preview port 8753.
+Concept: ASAP's value is pairing the right person with the right property. The site is built around that act: a property's need (white half-card) and a candidate (spruce half-card) meet at one brass seam.
+
+| Tool | Used for | Output files | Note |
+|---|---|---|---|
+| **frontend-design** skill | Design plan before code (palette, type, layout, principles), then all page/component craft; self-critique pass via screenshots | `assets/css/site.css`, all `*/index.html` | Avoided the listed defaults: no cream+serif+rust, no all-caps eyebrows, no 01/02/03 except the real 3-step process. One bold idea (the seam), everything else quiet. |
+| **theme-factory** skill | No preset fit (navy/blue/cream/night themes overlap rounds 1–2), so generated a custom theme "Spruce & Brass" and locked it; exported tokens | `_source/theme-the-match.md`, `_source/tokens.css` | Porcelain #F3F5F4, Spruce Ink #14302B (12.9:1), Spruce #1F4A42, Slate #3D4E49 (7.3:1), Brass #80601F, Brass Light #D9B76E. Spectral 500/600 + Figtree. Contrast computed with a script before use. |
+| **canvas-design** skill | Wrote the visual philosophy "Joined Halves" and rendered an original static asset: the link-preview (OG) image, two fields of ranked hairlines that meet at a brass seam, logo on a white plate untouched | `_source/canvas-philosophy-joined-halves.md`, `_source/canvas-og-art.py`, `assets/img/og-the-match.jpg` | Rendered with PIL at 2x and downsampled; fonts Instrument Serif / Instrument Sans from the skill's canvas-fonts. |
+| **Canva** | Brand-kit check: `list-brand-kits` returned one kit (id kAGp4PpzBPE); `search-designs` found the shared "Social link-preview image" design | none committed from Canva | Kit colours/fonts could not be read (get-brand-kit not exposed); export-design / get-assets fail in this session (bare-schema bug noted in ROUND3-BRIEF). The OG image was therefore made locally with canvas-design. Also tried `upload-asset-from-url` with the OG image's raw.githack URL: job failed (`fetch_failed`, githack did not return 200 to Canva's fetcher). Logo is used exactly as supplied everywhere (PNG, white plate). |
+| **Video generation** (ElevenLabs) | Not used | none | Optional for this build; ROUND3-BRIEF says do not start ElevenLabs generations (credits low). |
+| **AI image generation** (ElevenLabs) | Not used: no new generations per ROUND3-BRIEF | — | Used the shared AI scene photos from `r2-assets/photos/` (UPDATE 3) instead, converted to webp: pool-community, leasing-office, hvac-tech, aerial, make-ready, vacant-unit. Captioned as illustrative; never presented as staff or clients. |
+| **design-arsenal** | Resources used: **GSAP skills** (ScrollTrigger rules: scrub tied to scroll, pinned section, fully reversible, no content reachable only by animation) applied as a dependency-free vanilla implementation; **60fps.design** and **Motion Primitives** as references for the calm pairing/settle micro-motion and FLIP re-sort; **CTA Gallery** for the two-door end state; **Footer.design** for the dark footer with repeated trust row | `assets/js/match.js`, `assets/js/site.js` | No runtime library shipped; whole site JS is ~16 KB. |
+| Claude **Design System** artifact | Tokens, the match-card component, type scale, buttons, trust-row badges, layout and motion rules | https://claude.ai/artifact/XbNUrtsMuQmi9jAVGjf55h (source: `_source/artifacts/design-system.html`) | Published before coding; updated once for UPDATE 2 (finished badges, no slot labels). Private to Bradley. |
+| Claude **Design** canvas | Homepage mock, desktop 1440 artboard + phone 390 artboard, before coding | https://claude.ai/artifact/GGJtEpTqVuD8XJSWbPeanz (source: `_source/artifacts/Main.dc.html`, `Phone.dc.html`, `canvas.json`) | Published before coding. Private to Bradley. |
+| **ffmpeg / ffprobe** | Split-screen film: probed, contact-sheeted, reframed and encoded the shared clips (all-intra H.264, two sizes); HVAC drill frames skipped and gauge cropped out | `assets/film/*` | See the film section below. |
+| **Lighthouse** 12.8.2 CLI | Homepage performance and accessibility, mobile and desktop | none committed | See the film section below. |
+| Browser QA (built-in browser, `mcp__Claude_Browser__*`) | Every page at 1440 and 390; signature effect forward, backward and end state; reduced motion; EN/ES; job filter pairing; request form pre-selection | `_qa/*.jpg` (34 files) | See QA notes below. |
+
+## QA notes
+- Screenshots: `_qa/1440-*.jpg` and `_qa/390-*.jpg` for all 11 pages (home, job-seekers, employers, government, about, locations, current-employees, blog, blog article, contact, privacy).
+- Signature effect: `1440-match-pair2-gliding`, `1440-match-reversed-pair1-placed` (scrolled back from pair 2 to pair 1: pair re-assembles exactly), `1440-match-pair4-splitting`, `1440-match-doors`, `390-match-pair1-gliding`, `390-match-doors`.
+- Reduced motion: emulated with the build's `?motion=reduce` QA hook (mirrors `prefers-reduced-motion`; the real media query drives the same code path). `1440-home-reduced-motion-match`, `390-home-reduced-motion`, `390-home-reduced-motion-doors`, `390-match-reduced-motion-static`: no pinning, all four pairs shown placed, both doors visible. Inner pages have no scroll effects, so their reduced-motion first screens are identical to the motion-on shots listed above.
+- EN/ES: `1440-home-es`, `1440-jobs-paired-es`.
+- Checked: no horizontal overflow at 390 (scrollWidth 390); smallest CSS font size 15px, body 19px; noindex on every page; no agency credit, no concept banner; logo PNG untouched on white.
+- Fixed during QA: inner-page asset paths, nav overflow in Spanish, seam overlapping the placed band, phone seam position, checkbox pill layout, dimmed job cards (replaced opacity with a dashed state to keep AA).
+
+## Credentials and badges (ROUND3-BRIEF updates 1–3)
+- Trust row under the hero, repeated in the footer of every page, on Employers and on About (with the story behind each): BBB Accredited Business · Rated A+ (official seal, links to the BBB profile), Certified Woman-Owned Business (WBENC Women Owned logo), SAM.gov Registered · Government contracts (links to the Government page), RealPage · Credentialed Vendor (official logo), American Staffing Association · Member (official logo), ASAP Personnel® · Registered trademark.
+- **Official marks are used in this concept mockup** (coordinator update, per `r2-assets/badges/BADGES.md`, including "UPDATE: EVERY badge"). All files are copied unmodified into `assets/marks/`, shown at or below native size, never recoloured or cropped:
+  - BBB Dynamic Seal for ASAP (business 90251690): hotlinked live from `seal-dallas.bbb.org` with an `onerror` fallback to the local copy; linked to ASAP's BBB profile; alt "ASAP Personnel BBB Business Review". Blue seal on light surfaces, the whitetxt variant in the dark footer.
+  - WBENC "Women Owned" logo (`wbenc-women-owned.png`): used per Bradley; black artwork on a white plate. Label "Certified Woman-Owned Business".
+  - RealPage logo (dark ink, white plate), label "Credentialed Vendor".
+  - ASA: white `asa-logo.svg` on a dark plate (footer, showcase); full-colour `assoc-asa-logo.png` lockup on light surfaces (hero trust row, association row).
+  - Member associations (UPDATE 5): one compact, centred grid of seven even white tiles: TAA, AAGD, AATC, Houston Apartment Association, Fort Worth Apartment Association (`fwaa-logo.png`, unaltered, in colour), National Apartment Association (official colour member logo `naa-NAA-Logo-MEMBER-LoRes.png`, on a light plate, never under 100px wide) and ASA. Desktop: one row of seven (84px tiles). Up to 900px: two even rows on a 4-column grid, with the NAA tile spanning two cells so it stays at least 100px wide. Shown under the credentials showcase and in the footer of every page; it replaced the old left-aligned block with the text-only NAA.
+  - SAM.gov and ® trademark stay as this build's clean badges (no official mark exists).
+- **Seal/logo usage must be confirmed with ASAP, and with each organization's brand rules (BBB, WBENC, RealPage, ASA, TAA, AAGD, AATC, HAA), before launch.** Women Owned (WBENC) logo used per Bradley; the certifier is to be verified before launch. Every mark carries an HTML comment (`<!-- badge:... -->`, `<!-- cred:... -->`, `<!-- assoc: ... -->`) saying where it came from.
+- **Credentials showcase** (Home, after the proof band): navy/ink section "The credentials behind the name", The Match's take on the shared brief. A brass seam draws down from a "Since 2010 · Apartments only" medallion; each credential arrives as a pair, the official mark sliding in from the left and its meaning from the right, and they lock on the seam with a brass check while the legend lights in step (BBB A+, Woman-owned, RealPage, ASA). Desktop: pinned, a pure function of scroll, so it runs backward. Phone: not pinned; each pair locks as it rises through the viewport (still scroll-bound and reversible). Reduced motion or no JS: the finished, locked state. Footnote names SAM.gov (links to Government) and the ® line; the member-associations row sits under it. Code: `assets/js/creds.js`, `credentials()` in `_source/build.py`. Not copied from any other build.
+- **Accessibility fix (EN/ES):** headings and other bilingual text used to keep the inactive language in the DOM (CSS-hidden), so some tools read the H1 as both languages. Now `site.js` takes the inactive-language copy out of the DOM (a comment keeps its place) and puts it back on switch, and the static HTML marks Spanish copy `hidden`. The H1 accessible name is now only the active language (checked: EN "Apartment staffing, matched person to property."; ES "Personal para apartamentos: la persona indicada para cada propiedad."). Area names, door role labels and the branch open/closed status were updated to use the same registry.
+- Also fixed in this pass: the hero trust row stayed invisible after its settle animation (CSS specificity); trust row and showcase no longer cause sideways scroll on phones.
+- QA for this pass: `_qa/35-creds-1440-mid.jpg`, `36-creds-1440-locked`, `37-trust-row-marks`, `38-footer-marks-1440`, `39-creds-390`, `40-creds-390-reduced-motion`, `41-creds-390-es`, `42-assoc-row-390`, `43-footer-marks-390`, `44-assoc-row-1440`. Checked at 1440 and 390: forward, backward (pure scroll function), reduced motion via `?motion=reduce`, ES, no console errors, all images load, no horizontal overflow (scrollWidth 390), demo form still says nothing was sent.
+- Government contracts: badge in the hero trust row, a line beside the employer CTA on Home and Employers linking to the dedicated `government/index.html` page (in nav, footer and site map), and an anchored `#government` section on Employers.
+
+## Centerpiece: split-screen film (coordinator task after the badges)
+- **What it is:** "Two sides, one seam", right after the trust row on Home, leading into the pairing sequence. A pinned, scroll-scrubbed split screen. Left half = the property side (aerial still, leasing-office still, then the leasing-tour footage). Right half = the candidate side (make-ready, then HVAC, then grounds footage). Chapter labels under each half light up with the footage. In the last third the two halves slide onto the brass seam, their inner corners square off and they join into one frame, and the "Placed" card (labelled "Illustration") locks onto the seam. Phones: halves stacked top and bottom, joining on a horizontal seam. Caption: "Illustrative footage, not ASAP staff, clients or properties."
+- **Scrubbing:** `assets/js/film.js`, a pure function of scroll painted synchronously, so it runs forward and backward exactly (checked: scrolled to the end and back to 10%, both clips returned to about 0.8 s and 1.1 s, cards unjoined, Placed card hidden). The clips are encoded all-intra (every frame a keyframe, 12 fps), so seeking is exact in both directions.
+- **Footage handling (ffmpeg):** sources from `r2-assets/footage/` (README read first). Each clip is reframed to a 0.9 portrait crop. **hvac.mp4:** the drill with the garbled lettering appears from about 0.6 s to 4.4 s, so only 4.42 s to 5.04 s is used (the panel is open and the drill is out of shot). That segment is also cropped to the upper pipework, above the pressure gauge, so no dial lettering shows. Nothing is blurred anywhere. Every encoded frame was checked on contact sheets. Stills: `r2-assets/photos/aerial.jpg` and `leasing-office.jpg`, with a slow push-in.
+- **Weight:** desktop clips 823 KB + 821 KB (648x720); phone clips 448 KB + 427 KB (432x480); webp posters 5 to 57 KB. Clips are fetched only after the page `load` event and once the film is within half a screen, never on Save-Data. They load as blobs, so seeking works on any static host.
+- **Reduced motion / no JS:** no pinning and no video. The section shows the joined frame as two stills (tour and grounds) with the seam and the Placed card.
+- **Lighthouse** (`lighthouse` 12.8.2 CLI from the npx cache, headless Chrome) on the homepage, served locally with gzip like a real host. Mobile performance 98 / 94 / 95 over three runs (LCP 2.5 to 3.0 s, TBT 0 ms, CLS 0). Desktop performance 99. Accessibility 100, best practices 100. SEO is 63 only because every page is `noindex` by brief. Headless Lighthouse cannot score raw.githack: it gets githack's own interstitial page, so those runs were discarded. Uncompressed `python -m http.server` scored 88, which is why the gzip server was used.
+- **Fixed during this pass:** Lighthouse found three real issues, all fixed. (1) An ink-band link rule turned the "Meet the team" button text brass on white (1.9:1). (2) Credentials copy faded to low contrast mid-reveal; it is now revealed from the seam with a clip, and the marks fade whole and are never cropped. (3) The language button's accessible name did not contain its visible text; it is now "ES, Español" / "EN, English". Google Fonts CSS now loads without blocking, and the two key woff2 files are preloaded.
+- QA: `_qa/45-film-1440-start.jpg`, `46-film-1440-scrub`, `47-film-1440-joining`, `48-film-1440-placed`, `49-film-390-stacked`, `50-film-390-placed`, `51-film-390-reduced-motion`.
+
+## Placeholders (visibly marked)
+- Privacy policy body text (privacy page, dashed card).
+- Isabel Rivera and Clarissa Espinoza: initials tiles marked "Photo coming soon".
+- Blog: only "Starting a New Career in the Apartment Industry" has a full article (written only from facts.md); the other eight titles are listed with a marked note that they move over at launch.
+- No booking links or Atlanta recruiter are shown, so no placeholder needed for those.
+
+## raw.githack verification
+Opened `https://raw.githack.com/TeslaWarpDrive/ASAPDO-Redesign/40a8b8eb22d82a9e1ef809e57dec171414ebf2df/builds/r3-the-match/index.html` in the built-in browser: home renders with Spectral/Figtree fonts and photos, the pinned match sequence runs live (pair 2 assembling at 37% of the track), the Hire staff nav link opens Employers, and About shows all 10 headshots loaded (2 marked initials tiles). This TOOL-LOG note was committed afterwards; the site files are unchanged in that commit.
+
+Film pass: site commit `5e53178` opened on raw.githack in the built-in browser at 1440. The film is live and both clips load (648x720) and scrub forward to 3.9 s and 5.3 s at the midpoint. They scrub back to 0.8 s and 1.1 s when scrolled back, with no console errors. Badges pass: `c05b40e` verified the same way (all marks and association logos load, H1 single-language).
+
+ElevenLabs scenes for the film (approved by Bradley, at most 3): **not generated.** The brief requires an `account_get_usage` credit check before each generation. That call failed twice with "This connector requires additional permissions. The user needs to reconnect it from connector settings." No usage check was possible, so no generation was started, nothing was downloaded and nothing in the ElevenLabs account was changed. The film keeps the shared footage from `r2-assets/footage/`, as the brief's fallback says.
+
+UPDATE 5 (association grid): page heights before and after, measured in the built-in browser.
+- Home 1440: 19754 to 19727 px.
+- Home 390: 21494 to 21383 px.
+- Employers 1440: 5050 to 5041 px.
+- Employers 390: 8604 to 8551 px.
+- About 1440: 4854 to 4845 px.
+- About 390: 8107 to 8054 px.
+- The block itself: 142 to 128 px at 1440, and 224 to 167 px at 390.
+- Home includes the pinned film, signature and credential tracks.
+- QA: `_qa/52-assoc-grid-390.jpg`, `53-assoc-grid-footer-1440`, `54-assoc-grid-creds-1440`.
+
+## UPDATE 7 / 7b / 7c / 7d + final marks + UPDATE 8 / 9 / 9b (Dec 4, one commit)
+- **Marks:** the final gold art from r2-assets/marks (Bradley's pick of gold or platinum). Gold suits The Match's brass seam and stays legible on porcelain and ink; platinum washed out on porcelain (_qa/55).
+  - Copied unmodified to assets/creds/ and used as `<img>` with width and height. Eager in the hero trust row, lazy elsewhere.
+  - ES alt text via `data-es-alt`; site.js now also swaps `alt` and `content`.
+  - Light sheen on hover, masked to each mark's own shape, and off under reduced motion.
+  - The placeholder SVG seal and shield are gone.
+- **Seal:**
+  - Links to https://sam.gov/entity-information, in a new tab, with sr-only text.
+  - Sizes: 88px in trust rows (76px on phones), 144px in the credentials showcase, 150px beside the Government facts.
+  - HTML lines kept: "Registered Federal Contractor"; "Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7"; muted "CAGE 6LMN3 · NAICS 561320 · Cert. No. WBENC #——".
+  - The certificate number is left plainly unfilled, with an HTML comment that Evelyn's number goes there. No number was invented.
+  - ES versions are in. No WOSB, Small Business or SB wording anywhere.
+- **Shield:**
+  - Shown at 120px tall in the trust row and the footer.
+  - Links to the TSDR status for serial 99065897 (U.S. Reg. No. 8,164,721). HTML text: ASAP PERSONNEL®, Registered Trademark, U.S. Reg. No. 8,164,721, plus ES.
+  - The footer's plain ® line and the credentials ® line are removed.
+- **Trust row layout:**
+  - Desktop: the seal and shield take the ends; the BBB, WBENC, RealPage and ASA tiles pair up in the middle.
+  - 561–1100px: 4 columns.
+  - Phones: the shield stands beside BBB and WBENC, and the seal spans the last row.
+- **Government:** facts block (ASAP PERSONNEL, INC.; UEI; CAGE; NAICS 561320; since 2011; active through September 2027) beside the 150px seal. On phones it becomes a compact one-column list.
+- **UPDATE 8 (not apartments-only):** every "only" and "solo" claim is rewritten in EN and ES across the hero kicker, the credentials medal ("Apartment specialists"), the credentials lede, About, proof, Job seekers, the footer and the meta. Apartments stay the lead specialty. A grep of the built pages finds no "only", "solo" or "sólo" beyond sr-only and live-only class names.
+- **UPDATE 9 (industries):**
+  - "Industries we staff" on Home, after the split film and the match.
+  - New industries/index.html, linked from the main nav, the footer site map and Home.
+  - Seven industries in Evelyn's order. Multifamily leads and links to the Employers apartment content.
+  - Plain one-line role copy, line icons and no new imagery.
+  - Bilingual title, meta description and og:title/og:description on every page, plus og:locale and og:locale:alternate (es_US).
+  - Nav padding tightened and the header widened so eight links fit at 1440. The menu collapses below 1300px.
+- **UPDATE 9b:** government roles are now only manufacturing, call center, administrative, sales, warehouse and payrolling, in EN and ES (hero line, Employers CTA line, Home card, Government page, Employers chips). A grep for engineering, quality control, automotive, ingenier, calidad or automotri finds nothing.
+- **Page heights.** Baseline is 203f71f, measured the same way (iframe). Phones: footer link lists in two columns and tighter trust and footer padding, so the larger marks add no length. Home and Government grow only by their new content.
+
+  | Page | 1440 before | 1440 after | 390 before | 390 after |
+  |---|---|---|---|---|
+  | Home | 19655 | 20638 (Industries section 875) | 21829 | 23106 (Industries section 1316) |
+  | Employers | 5041 | 5106 | 8584 | 8400 |
+  | About | 4845 | 4929 | 8040 | 7874 |
+  | Government | 2853 | 3237 (facts block + seal) | 4944 | 5392 |
+  | Industries (new) | — | 2454 | — | 4035 |
+
+- **QA:** _qa/55–65 (marks comparison, trust row at 1440 and 390, credentials seal, Industries on Home and its page, Government record, phone footer, ES hero). No badge or industry card overflows at 1440 or 390.
