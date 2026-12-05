@@ -5,7 +5,9 @@
    2. Each window docks back into its seat, so the full-team mosaic builds up.
    3. The mosaic collapses into filled seat cards, handing over to the seat chart below.
    No JS or reduced motion: nothing here runs and the HTML shows the still grid with captions.
-   Frames load only when the section nears the screen, in the orientation the device needs. */
+   Frames load only when the section nears the screen, in the orientation the device needs.
+   Round 4: windows are keyed by seat role value in _source/build.mjs (walkMedia). A seat without footage
+   renders a typographic placeholder panel (data-panel, no <img>); it drifts like a photo and needs no frames. */
 (function () {
   'use strict';
   var sec = document.querySelector('[data-walkin]');
@@ -26,7 +28,7 @@
 
   sec.classList.add('is-live');
   var items = wins.map(function (w) {
-    var o = { el: w, cell: w.parentNode, img: w.querySelector('img'), film: w.getAttribute('data-film'), still: w.getAttribute('data-still'),
+    var o = { el: w, cell: w.parentNode, img: w.querySelector('img') || w.querySelector('.wk__panel'), film: w.getAttribute('data-film'), still: w.getAttribute('data-still'),
       n: +w.getAttribute('data-n') || 0, frames: [], ctx: null, k: -1, key: '', big: null, seat: null };
     if (o.film) {
       var cv = document.createElement('canvas');

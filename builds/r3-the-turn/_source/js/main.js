@@ -4,6 +4,8 @@ const FINE = matchMedia('(hover: hover) and (pointer: fine)');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// Round 4: a view transition can be aborted (e.g. the viewport resizes mid-transition); swallow that rejection.
+const vt = fn => { const x = document.startViewTransition(fn); x.ready.catch(() => {}); x.finished.catch(() => {}); x.updateCallbackDone.catch(() => {}); return x; };
 
 // ---------- EN / ES
 const I18N = (() => {
@@ -28,7 +30,7 @@ const I18N = (() => {
   if (lang === 'es') apply('es');
   $('[data-lang-toggle]')?.addEventListener('click', () => {
     const next = lang === 'es' ? 'en' : 'es';
-    if (!RM.matches && document.startViewTransition) document.startViewTransition(() => apply(next)); else apply(next);
+    if (!RM.matches && document.startViewTransition) vt(() => apply(next)); else apply(next);
   });
   return { get lang() { return lang; } };
 })();
@@ -166,7 +168,7 @@ if (FINE.matches && !RM.matches) {
       count.textContent = es ? `${shown} ${shown === 1 ? 'puesto' : 'puestos'}${areaName ? ' en ' + areaName : ''}` : `${shown} ${shown === 1 ? 'role' : 'roles'}${areaName ? ' in ' + areaName : ''}`;
       if (areaName) { const a = AREA[area]; branchLine.hidden = false; branchLine.innerHTML = `${es ? 'Oficina más cercana' : 'Nearest office'}: <strong>${es ? a[2] : a[1]}</strong> · <a href="tel:+1${a[3].replace(/\D/g, '')}">${es ? 'Llamar al' : 'Call'} ${a[3]}</a>`; } else branchLine.hidden = true;
     }
-    const flip = fn => { if (!RM.matches && document.startViewTransition) document.startViewTransition(fn); else fn(); };
+    const flip = fn => { if (!RM.matches && document.startViewTransition) vt(fn); else fn(); };
     roleBtns.forEach(b => b.addEventListener('click', () => { role = b.dataset.role; roleBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); flip(render); }));
     areaBtns.forEach(b => b.addEventListener('click', () => { area = b.dataset.area; areaBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); flip(render); }));
     document.addEventListener('langchange', render);

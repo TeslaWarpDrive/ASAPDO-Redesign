@@ -440,7 +440,8 @@ fieldset.field{border:0;margin:0;padding:0}
 /* QA hook: ?motion=reduce mirrors prefers-reduced-motion */
 html.rm *,html.rm *::before,html.rm *::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
 html.rm .hero-pair{opacity:1;transform:none}
-.field .check{display:inline-flex;margin:0;font-weight:500;font-size:17px}
+.field .check{display:inline-flex;margin:0;font-weight:500;font-size:17px;padding:0 16px 0 14px}
+.field .check input{width:20px;min-height:0;padding:0;flex:none}
 
 /* ===== official marks in badges ===== */
 .badge--mark{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
@@ -658,24 +659,26 @@ html.rm .mk-shine::after{display:none}
   .fed-facts dd{text-align:right;font-size:16px}
 }
 /* ===== Industries we staff (UPDATE 9) ===== */
-.ind-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.ind{display:flex;gap:14px;align-items:flex-start;background:var(--porcelain);border:1px solid var(--line);border-radius:16px;padding:18px}
-.ind--lead{grid-column:span 2;grid-row:span 2;flex-direction:column;background:var(--ink);border-color:var(--ink);color:var(--on-dark);padding:26px;position:relative;overflow:hidden}
-.ind--lead::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;background:var(--brass-l)}
-.ind-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--white);color:var(--spruce);border:1px solid var(--line)}
-.ind-ic svg{width:24px;height:24px}
-.ind--lead .ind-ic{width:56px;height:56px;background:var(--spruce);border-color:var(--brass-l);color:var(--brass-l)}
-.ind--lead .ind-ic svg{width:30px;height:30px}
-.ind h3{margin:0;font-size:19px;line-height:1.25}
-.ind--lead h3{font-family:var(--f-display);font-size:clamp(26px,2.6vw,34px);color:#fff}
-.ind-sub{display:block;font-size:16px;color:var(--brass-l);margin-top:2px}
+/* Round 4: six equal industry tiles (brief order, apartments last), payrolling as a separate service */
+.ind-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ind{display:flex;gap:14px;align-items:flex-start;background:var(--porcelain);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ind-ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--white);color:var(--spruce);border:1px solid var(--line)}
+.ind-ic svg{width:26px;height:26px}
+.ind h3{margin:0;font-size:22px;line-height:1.2}
 .ind p{margin:6px 0 0;font-size:17px;color:var(--slate)}
-.ind--lead p{color:var(--on-dark);font-size:18px;max-width:40ch}
-.ind-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:8px;color:var(--brass-l);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ind-link svg{width:20px;height:20px}
+.ind-roles{font-size:16px!important;color:var(--ink)!important;font-weight:500}
+.ind-extra{font-size:16px!important}
+.ind-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:var(--spruce);font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.ind-link svg{width:18px;height:18px}
+.ind-pay{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--ink);color:var(--on-dark);border-radius:16px;padding:22px 24px;position:relative;border-left:3px solid var(--brass-l)}
+.ind-pay .ind-ic{background:var(--spruce);border-color:var(--brass-l);color:var(--brass-l)}
+.ind-pay h3{color:#fff;margin:0 0 4px;font-size:24px}
+.ind-pay p{margin:0;color:var(--on-dark);font-size:17px;max-width:80ch}
+.ind-pay .ind-pay-k{font-size:15px;color:var(--brass-l);font-weight:600;margin-bottom:2px}
 .ind-note{margin:18px 0 0;font-size:17px}
-@media (max-width:1100px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ind--lead{grid-row:auto}}
-@media (max-width:560px){.ind-grid{grid-template-columns:1fr;gap:8px}.ind--lead{grid-column:auto;padding:20px}.ind{padding:14px}}
+@media (max-width:1000px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ind-pay{grid-template-columns:auto minmax(0,1fr)}.ind-pay .btn{grid-column:1/-1;justify-self:start}}
+@media (max-width:560px){.ind-grid{grid-template-columns:1fr;gap:8px}.ind{padding:14px}.ind-pay{padding:18px}}
 .site-header .wrap{max-width:1400px}
 .mainnav{gap:2px}.mainnav a{padding:12px 9px}
 @media (max-width:560px){.trust-row .badge--mark .mark-slot img{max-height:58px;width:auto;max-width:100%}.trust-row .badge--mark{gap:4px}}
@@ -687,3 +690,52 @@ html.rm .mk-shine::after{display:none}
 .foot-top{padding-top:28px;margin-top:20px}
 .foot-base{margin-top:28px}
 .site-footer{padding-block:48px 28px}
+
+/* ===== Round 4: typographic hero board (industry need, matched role) ===== */
+.hero-board{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.hb-head{display:grid;grid-template-columns:1fr 1fr;font-size:15px;font-weight:600}
+.hb-head>span{padding:14px 20px 10px;color:var(--slate)}
+.hb-head>span+span{background:var(--ink);color:var(--brass-l)}
+.hb-rows{list-style:none;margin:0;padding:0}
+.hb-rows li{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);animation:hbIn .6s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .09s)}
+.hb-need,.hb-match{display:flex;align-items:center;gap:12px;padding:12px 20px;min-height:58px;line-height:1.25}
+.hb-need{font-size:17px;color:var(--ink)}
+.hb-match{background:var(--ink);color:#fff;font-family:var(--f-display);font-size:19px;font-weight:600}
+.hb-rows li+li .hb-match{border-top:1px solid rgba(255,255,255,.08);margin-top:-1px}
+.hb-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mist-2);color:var(--spruce)}
+.hb-ic svg{width:20px;height:20px}
+.hb-tick{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brass-l);color:var(--ink)}
+.hb-tick svg{width:14px;height:14px}
+.hb-pay{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:2px solid var(--brass-l);background:var(--porcelain);font-size:16px;font-weight:500}
+.hb-pay svg{flex:none;width:22px;height:22px;color:var(--brass)}
+.hb-grid{position:relative}
+.hb-seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--brass-l);transform-origin:50% 0;transform:scaleY(0);animation:hbSeam .9s .1s var(--ease) forwards}
+.hb-cap{margin-top:12px}
+@keyframes hbIn{to{opacity:1;transform:none}}
+@keyframes hbSeam{to{transform:none}}
+@media (max-width:560px){.hb-need,.hb-match{padding:10px 12px;gap:8px;min-height:52px}.hb-need{font-size:15px}.hb-match{font-size:16px}.hb-head>span{padding:12px 12px 8px}.hb-ic{width:28px;height:28px}.hb-ic svg{width:17px;height:17px}.hb-tick{display:none}}
+@media (prefers-reduced-motion:reduce){.hb-rows li{opacity:1;transform:none}.hb-seam{transform:none}}
+html.rm .hb-rows li{opacity:1;transform:none}html.rm .hb-seam{transform:none}
+
+/* pairing sequence: graphic scene panel until industry photos arrive */
+.need-graphic{display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,var(--mist-2),var(--mist));color:var(--spruce)}
+.need-graphic .ng-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--white);border:1px solid var(--line)}
+.need-graphic .ng-ic svg{width:36px;height:36px}
+.need-graphic .ng-t{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,2vw,26px);color:var(--ink)}
+@media (max-width:700px){.need-graphic .ng-ic{width:44px;height:44px;border-radius:12px}.need-graphic .ng-ic svg{width:26px;height:26px}}
+
+/* film: framed as one industry example */
+.film-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--brass);margin:0 0 10px}
+.fe-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--mist-2);color:var(--spruce)}
+.fe-ic svg{width:19px;height:19px}
+
+/* inner page heroes: industry mosaic instead of an apartment photo */
+.ind-mosaic{position:relative;border-radius:var(--r);background:var(--ink);padding:clamp(16px,2vw,24px);box-shadow:var(--shadow)}
+.ind-mosaic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ind-mosaic li{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;background:var(--white);font-family:var(--f-display);font-weight:600;font-size:20px;color:var(--ink)}
+.ind-mosaic li:nth-child(even){background:var(--spruce);color:#fff}
+.im-ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--mist-2);color:var(--spruce)}
+.ind-mosaic li:nth-child(even) .im-ic{background:rgba(255,255,255,.1);color:var(--brass-l)}
+.im-ic svg{width:22px;height:22px}
+.im-seam{position:absolute;left:50%;top:14px;bottom:14px;width:2px;margin-left:-1px;background:var(--brass-l);opacity:.9}
+@media (max-width:420px){.ind-mosaic li{font-size:17px;gap:8px;padding:8px 10px;min-height:54px}.im-ic{width:30px;height:30px}.im-ic svg{width:18px;height:18px}}

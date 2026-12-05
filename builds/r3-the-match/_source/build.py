@@ -119,19 +119,53 @@ def badges(pre, dark=False):
 def trust_section(pre):
     return f'<section class="trust" data-settle aria-label="Credentials"><div class="wrap">{badges(pre)}</div></section>'
 
-ROLES = [
- # key, en, es, area (office/maintenance), en desc, es desc, skills
- ('Leasing Agent','Leasing Agent','Agente de arrendamiento','office','Tours, applications and follow-up that keep units leased.','Recorridos, solicitudes y seguimiento para mantener las unidades rentadas.',['Bilingual','Tax Credits']),
- ('Receptionist','Receptionist','Recepcionista','office','The first voice and face of the leasing office.','La primera voz y cara de la oficina de arrendamiento.',['Bilingual']),
- ('Manager','Manager','Gerente','office','Runs the community: residents, team, budget and reports.','Dirige la comunidad: residentes, equipo, presupuesto e informes.',['Tax Credits','Bilingual']),
- ('Assistant Manager','Assistant Manager','Subgerente','office','Collections, renewals, files and backup for the manager.','Cobranza, renovaciones, expedientes y apoyo al gerente.',['Tax Credits','Bilingual']),
- ('Lead Maintenance','Lead Maintenance','Jefe de mantenimiento','maint','Leads service requests, make-readies and the maintenance team.','Dirige las órdenes de servicio, la preparación de unidades y al equipo.',['HVAC','EPA','CPO']),
- ('General Maintenance','General Maintenance','Mantenimiento general','maint','Service requests, repairs and upkeep across the property.','Órdenes de servicio, reparaciones y cuidado de la propiedad.',['HVAC','EPA','CPO']),
- ('Make Ready','Make Ready','Preparación de unidades','maint','Gets vacant units clean, painted and move-in ready.','Deja las unidades vacías limpias, pintadas y listas para mudarse.',[]),
- ('Porter / Groundskeeper','Porter / Groundskeeper','Portero / Jardinero','maint','Keeps grounds, common areas and curb appeal sharp.','Mantiene impecables las áreas verdes, áreas comunes y la fachada.',[]),
+_IC = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+# Round 4: six equal industries in the brief's order, then payrolling as a separate SERVICE.
+# key, icon, (name en, es), (short en, es), (copy en, es)
+IND = [
+ ('manufacturing', _IC('<path d="M3 21V10l6 4v-4l6 4V5h3l1 16z"/><path d="M3 21h18"/>'),
+  ('Manufacturing','Manufactura'), ('Manufacturing','Manufactura'),
+  ('Machine operators and production and assembly associates for plants and shops.','Operadores de máquinas y asociados de producción y ensamble para plantas y talleres.')),
+ ('warehouse', _IC('<path d="M3 9l9-5 9 5v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/>'),
+  ('Warehouse &amp; distribution','Almacén y distribución'), ('Warehouse','Almacén'),
+  ('Warehouse associates to pick, pack and ship, and certified forklift operators.','Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas certificados.')),
+ ('call-centers', _IC('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/>'),
+  ('Call centers','Centros de llamadas'), ('Call centers','Centros de llamadas'),
+  ('Call center representatives for customer calls, including bilingual reps.','Representantes de centros de llamadas para atender clientes, incluidos representantes bilingües.')),
+ ('administrative', _IC('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  ('Administrative &amp; office','Administración y oficina'), ('Office','Oficina'),
+  ('Administrative assistants, receptionists and front desk staff.','Asistentes administrativos, recepcionistas y personal de recepción.')),
+ ('sales', _IC('<path d="M20 12l-8 8-9-9V4h7z"/><path d="M7.5 7.5h.01"/>'),
+  ('Sales','Ventas'), ('Sales','Ventas'),
+  ('Sales representatives for your sales team, including bilingual reps.','Representantes de ventas para su equipo de ventas, incluidos representantes bilingües.')),
+ ('multifamily', _IC('<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/>'),
+  ('Apartment communities','Comunidades de apartamentos'), ('Apartments','Apartamentos'),
+  ('Leasing agents, maintenance technicians, make ready and porters, and property and assistant managers for multifamily communities.','Agentes de arrendamiento, técnicos de mantenimiento, make ready y porteros, y gerentes de propiedad para comunidades multifamiliares.')),
 ]
+IND_BY = {k: (ic, nm, sh) for k, ic, nm, sh, _ in IND}
+PAYROLL_IC = _IC('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>')
+PAYROLL = ("Payrolling services: you already found the person; ASAP becomes the employer of record and handles pay, payroll taxes, workers' compensation and onboarding paperwork, so you can add people without adding payroll work.",
+           "Servicios de nómina (payrolling): usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.")
+
+ROLES = [
+ # value, en, es, industry key, en desc, es desc, request skills (brief's role table)
+ ('machine-operator','Machine Operator','Operador de máquinas','manufacturing','Runs and watches production machines, safely and on spec.','Opera y vigila máquinas de producción, con seguridad y según especificaciones.',['Safety trained','Bilingual']),
+ ('production-associate','Production / Assembly Associate','Asociado de producción / ensamble','manufacturing','Assembly, line work, packing and quality checks.','Ensamble, trabajo en línea, empaque y revisiones de calidad.',['Bilingual']),
+ ('warehouse-associate','Warehouse Associate (pick, pack, ship)','Asociado de almacén (surtir, empacar, enviar)','warehouse','Picks, packs and ships orders, and keeps stock moving.','Surte, empaca y envía pedidos, y mantiene el inventario en movimiento.',['Bilingual']),
+ ('forklift-operator','Forklift Operator','Operador de montacargas','warehouse','Loads, unloads and moves stock with a forklift.','Carga, descarga y mueve inventario con montacargas.',['Forklift certified']),
+ ('call-center-rep','Call Center Representative','Representante de centro de llamadas','call-centers','Answers customer calls and keeps every record up to date.','Atiende llamadas de clientes y mantiene cada registro al día.',['Bilingual','Typing']),
+ ('admin-assistant','Administrative Assistant','Asistente administrativo','administrative','Scheduling, data entry, files and office support.','Agenda, captura de datos, archivos y apoyo de oficina.',['Microsoft Office','Bilingual']),
+ ('receptionist','Receptionist / Front Desk','Recepcionista','administrative','The first voice and face of the office.','La primera voz y cara de la oficina.',['Bilingual']),
+ ('sales-rep','Sales Representative','Representante de ventas','sales','Reaches customers, follows up and closes sales.','Contacta clientes, da seguimiento y cierra ventas.',['Bilingual']),
+ ('leasing-agent','Leasing Agent','Agente de arrendamiento','multifamily','Tours, applications and follow-up at an apartment community.','Recorridos, solicitudes y seguimiento en una comunidad de apartamentos.',['Bilingual','Tax Credits']),
+ ('maintenance-tech','Maintenance Technician','Técnico de mantenimiento','multifamily','Service requests and repairs at an apartment community.','Órdenes de servicio y reparaciones en una comunidad de apartamentos.',['HVAC','EPA','CPO']),
+ ('make-ready','Make Ready / Porter','Make Ready / Portero','multifamily','Gets vacant apartments clean and move-in ready; keeps grounds sharp.','Deja los apartamentos vacíos limpios y listos; mantiene las áreas comunes impecables.',['Bilingual']),
+ ('property-manager','Property / Assistant Manager','Gerente / gerente asistente de propiedad','multifamily','Runs or backs up the office of an apartment community.','Dirige o apoya la oficina de una comunidad de apartamentos.',['Tax Credits','Bilingual']),
+]
+ROLE_EN = {r[0]: r[1] for r in ROLES}
 ROLE_ES = {r[0]: r[2] for r in ROLES}
-SKILL_ES = {'Bilingual':'Bilingüe','Tax Credits':'Créditos fiscales','HVAC':'HVAC','EPA':'EPA','CPO':'CPO'}
+SKILL_ES = {'Safety trained':'Capacitación en seguridad','Forklift certified':'Certificación de montacargas','Typing':'Mecanografía','Microsoft Office':'Microsoft Office',
+            'Bilingual':'Bilingüe','Tax Credits':'Créditos fiscales','HVAC':'HVAC','EPA':'EPA','CPO':'CPO'}
 AREAS = [('Dallas','Dallas','Dallas','dallas'),('Fort Worth / Mid-Cities','Fort Worth / Mid-Cities','Fort Worth / Mid-Cities','midcities'),('Houston','Houston','Houston','houston'),('The Woodlands','The Woodlands','The Woodlands','houston'),('Atlanta','Atlanta','Atlanta','atlanta')]
 BRANCHES = {
  'dallas': dict(name=('Corporate Office (Dallas)','Oficina corporativa (Dallas)'), addr='3939 Beltline Rd #500<br>Addison, TX 75001', bldg='BB&amp;T Building', phone='972-432-6667', tel='+19724326667', fax='214-977-6715', tz='America/Chicago', q='3939 Beltline Rd #500, Addison, TX 75001'),
@@ -157,6 +191,29 @@ NAV = [
  ('contact', ('Contact','Contacto')),
 ]
 
+import json
+SERVICES = ['Manufacturing staffing','Warehouse and distribution staffing','Call center staffing','Administrative and office staffing','Sales staffing',
+            'Apartment community (multifamily) staffing','Payrolling services']
+_ld = {
+ "@context": "https://schema.org", "@type": "EmploymentAgency", "name": "ASAP Personnel", "legalName": "ASAP PERSONNEL, INC.",
+ "url": "https://asapdo.com/",
+ "description": "ASAP Personnel staffs manufacturing, warehouse, call center, administrative, sales and apartment community teams, and offers payrolling services, in Dallas, Fort Worth, Houston, The Woodlands and Atlanta.",
+ "telephone": "+1-972-432-6667", "faxNumber": "+1-214-977-6715",
+ "address": {"@type": "PostalAddress", "streetAddress": "3939 Beltline Rd #500", "addressLocality": "Addison", "addressRegion": "TX", "postalCode": "75001", "addressCountry": "US"},
+ "openingHours": "Mo-Fr 08:00-17:00",
+ "areaServed": [{"@type": "City", "name": n} for n in ["Dallas, TX","Fort Worth, TX","Arlington, TX","Houston, TX","The Woodlands, TX","Atlanta, GA"]],
+ "knowsAbout": ["Manufacturing","Warehouse and distribution","Call centers","Administrative and office","Sales","Apartment communities (multifamily)","Payrolling services",
+                "Temporary staffing","Temp-to-hire staffing"],
+ "serviceType": SERVICES,
+ "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in SERVICES],
+ "department": [
+  {"@type": "EmploymentAgency", "name": "ASAP Personnel Mid-Cities", "telephone": "+1-972-791-8185", "address": {"@type": "PostalAddress", "streetAddress": "2000 E. Lamar Blvd, Suite 600", "addressLocality": "Arlington", "addressRegion": "TX", "postalCode": "76006", "addressCountry": "US"}},
+  {"@type": "EmploymentAgency", "name": "ASAP Personnel Houston", "telephone": "+1-346-888-2878", "address": {"@type": "PostalAddress", "streetAddress": "2950 North Loop W Fwy, Suite 500", "addressLocality": "Houston", "addressRegion": "TX", "postalCode": "77092", "addressCountry": "US"}},
+  {"@type": "EmploymentAgency", "name": "ASAP Personnel Atlanta", "telephone": "+1-972-432-6667", "address": {"@type": "PostalAddress", "streetAddress": "303 Perimeter Center North, Suite 300", "addressLocality": "Atlanta", "addressRegion": "GA", "postalCode": "30346", "addressCountry": "US"}}],
+ "sameAs": ["https://facebook.com/ASAPPersonnelIncDallas","https://linkedin.com/company/asappersonnelinc","https://instagram.com/asapdallastx","https://x.com/ASAPersonnelinc"],
+}
+JSONLD = json.dumps(_ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
 def head(title, desc, pre, extra=''):
     title, title_es = title if isinstance(title, tuple) else (title, title)
     desc, desc_es = desc if isinstance(desc, tuple) else (desc, desc)
@@ -170,8 +227,15 @@ def head(title, desc, pre, extra=''):
 <meta name="description" content="{desc}" data-es-content="{desc_es}">
 <meta property="og:title" content="{title}" data-es-content="{title_es}">
 <meta property="og:description" content="{desc}" data-es-content="{desc_es}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ASAP Personnel">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_US">
 <meta property="og:image" content="{pre}assets/img/og-the-match.jpg">
+<meta property="og:image:alt" content="ASAP Personnel: staffing, matched person to place. Dallas, Fort Worth, Houston, The Woodlands and Atlanta.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}" data-es-content="{title_es}">
+<meta name="twitter:description" content="{desc}" data-es-content="{desc_es}">
+<meta name="twitter:image" content="{pre}assets/img/og-the-match.jpg">
+<script type="application/ld+json">{JSONLD}</script>
 <meta name="theme-color" content="#14302B">
 <link rel="icon" type="image/png" href="{pre}assets/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +277,7 @@ def footer(pre, scripts=''):
 <section aria-label="Credentials" class="band--ink" style="background:none">{badges(pre, True)}{assoc_row(pre, "assoc-panel--foot")}</section>
 <div class="foot-top">
 <div><a class="foot-logo" href="{pre}index.html"><img src="{pre}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel home"></a>
-<p>{t("Staffing for apartment communities, and more, since 2010. A Certified Woman-Owned Business.","Personal para comunidades de apartamentos, y más, desde 2010. Empresa certificada propiedad de una mujer.")}</p>
+<p>{t("Staffing for manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. A Certified Woman-Owned Business.","Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Empresa certificada propiedad de una mujer.")}</p>
 <p>{t("Mon–Fri, 8:00 AM–5:00 PM","Lun–vie, 8:00 AM–5:00 PM")}</p></div>
 <div><h2>{t("Branches","Sucursales")}</h2>{br}</div>
 <div><h2>{t("Site","Sitio")}</h2><ul>
@@ -268,9 +332,9 @@ def jobs_board(pre, heading=True):
     items = ''
     for r in ROLES:
         tags = ''.join(f'<span class="chip">{t(s, SKILL_ES[s])}</span>' for s in r[6])
-        kind = t('Office','Oficina') if r[3]=='office' else t('Maintenance','Mantenimiento')
-        items += f'''<li class="job" data-job-role="{r[0]}"><h3>{t(r[1],r[2])}</h3>
-<p>{t(r[4],r[5])}</p><p><span class="en">{'Office' if r[3]=='office' else 'Maintenance'} role. Openings <span data-area-text class="en">across all our areas</span>.</span><span class="es" lang="es" hidden>Puesto de {'oficina' if r[3]=='office' else 'mantenimiento'}. Vacantes <span data-area-text class="es">en todas nuestras áreas</span>.</span></p>
+        ind_en, ind_es = IND_BY[r[3]][1]
+        items += f'''<li class="job" data-job-role="{r[0]}" data-job-ind="{r[3]}"><h3>{t(r[1],r[2])}</h3>
+<p>{t(r[4],r[5])}</p><p><span class="en">{ind_en}. Openings <span data-area-text class="en">across all our areas</span>.</span><span class="es" lang="es" hidden>{ind_es}. Vacantes <span data-area-text class="es">en todas nuestras áreas</span>.</span></p>
 {'<div class="tags">'+tags+'</div>' if tags else ''}
 <a class="btn btn--line" href="{A_HREF}" rel="noopener">{t("See openings","Ver vacantes")}<span class="sr-only"> {t(r[1],r[2])}</span></a></li>'''
     h = f'''<div class="sec-head"><h2>{t("Jobs by role and area","Empleos por puesto y área")}</h2>
@@ -283,39 +347,48 @@ def jobs_board(pre, heading=True):
 <ul class="job-list">{items}</ul></div>'''
 
 # ---------- signature ----------
-PAIRS = [
- dict(role='Leasing Agent', skills=['Bilingual'], img='leasing-office', kind=('Office','Oficina'), atype=('Temp-to-hire','Temporal con opción a contratación')),
- dict(role='Lead Maintenance', skills=['HVAC','EPA'], img='hvac-tech', kind=('Maintenance','Mantenimiento'), atype=('Temporary','Temporal')),
- dict(role='Assistant Manager', skills=['Tax Credits'], img='aerial', kind=('Office','Oficina'), atype=('Temp-to-hire','Temporal con opción a contratación')),
- dict(role='General Maintenance', skills=['CPO'], img='pool-community', kind=('Maintenance','Mantenimiento'), atype=('Temporary','Temporal')),
+PAIRS = [  # Round 4: four pairs across industries; values are the brief's role values (form preselect + job filter)
+ dict(role='forklift-operator', skills=['Forklift certified'], atype=('Temporary','Temporal')),
+ dict(role='call-center-rep', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación')),
+ dict(role='leasing-agent', skills=['Bilingual'], atype=('Temp-to-hire','Temporal con opción a contratación')),
+ dict(role='admin-assistant', skills=['Microsoft Office'], atype=('Temporary','Temporal')),
 ]
+ROLE_IND = {r[0]: r[3] for r in ROLES}
 def pair_label(p, lang):
     if lang=='en':
-        return p['role'] + ', ' + ' + '.join(p['skills'])
+        return ROLE_EN[p['role']] + ', ' + ' + '.join(p['skills'])
     return ROLE_ES[p['role']] + ', ' + ' + '.join(SKILL_ES[s] for s in p['skills'])
+
+def need_visual(p, pre):
+    """Scene panel above 'Your team needs'. Graphic (industry mark + name) until industry photos arrive;
+    set p['img'] to a file in assets/img/ (956x537 webp) to show a photo instead."""
+    if p.get('img'):
+        return f'<div class="need-photo"><img src="{pre}assets/img/{p["img"]}.webp" alt="" loading="lazy" width="956" height="537"></div>'
+    ic, nm, _ = IND_BY[ROLE_IND[p['role']]]
+    return f'<div class="need-photo need-graphic need-graphic--{ROLE_IND[p["role"]]}"><span class="ng-ic">{ic}</span><span class="ng-t">{t(*nm)}</span></div>'
 
 def pair_html(p, pre, live):
     chips = ''.join(f'<li class="chip">{t(s,SKILL_ES[s])}</li>' for s in p['skills']) + f'<li class="chip chip--plain">{t(*p["atype"])}</li>'
     sk_en = ', '.join(p['skills']); sk_es = ', '.join(SKILL_ES[s] for s in p['skills'])
     done = '' if live else ' class="done"'
     return f'''<div class="pair{'' if live else ' is-placed'}"><div class="pair-top">
-<div class="pair-card need"><div class="need-photo"><img src="{pre}assets/img/{p['img']}.webp" alt="" loading="lazy" width="956" height="537"></div>
-<p class="k">{t("The property needs","La propiedad necesita")}</p><p class="role">{t(p['role'], ROLE_ES[p['role']])}</p><ul class="chips">{chips}</ul></div>
+<div class="pair-card need">{need_visual(p, pre)}
+<p class="k">{t("Your team needs","Tu equipo necesita")}</p><p class="role">{t(ROLE_EN[p['role']], ROLE_ES[p['role']])}</p><ul class="chips">{chips}</ul></div>
 <div class="pair-card cand"><div class="cand-id"><span class="cand-mark">{mark('seam').replace('#1F4A42','#D9B76E').replace('fill="#fff"','fill="none"')}</span><div><p class="k">{t("A candidate","Un candidato")}</p><p class="who">{t("Personally interviewed","Entrevistado en persona")}</p></div></div>
 <p class="k">{t("Step by step","Paso a paso")}</p>
 <ol class="steps"><li{done}><span class="tick">{ICON['check']}</span>{t("Application","Solicitud")}</li><li{done}><span class="tick">{ICON['check']}</span>{t("Personal interview","Entrevista personal")}</li><li{done}><span class="tick">{ICON['check']}</span>{t("Skills check: "+sk_en,"Verificación de habilidades: "+sk_es)}</li></ol></div>
 <span class="seam" aria-hidden="true"></span></div>
-<div class="placed"><span class="placed-seal">{ICON['check']}</span><p><b>{t("Placed.","Colocado.")}</b> {t(pair_label(p,'en')+", matched to the property.", pair_label(p,'es')+", emparejado con la propiedad.")}</p></div>
+<div class="placed"><span class="placed-seal">{ICON['check']}</span><p><b>{t("Placed.","Colocado.")}</b> {t(pair_label(p,'en')+", matched to the job.", pair_label(p,'es')+", emparejado con el puesto.")}</p></div>
 </div>'''
 
 def doors_html(pre, live):
     last = PAIRS[-1]
     picks = ''
     for i,p in enumerate(PAIRS):
-        staff = f'{pre}employers/index.html?role={quote(p["role"])}&amp;skills={quote(",".join(p["skills"]))}#request'
+        staff = f'{pre}employers/index.html?role={quote(p["role"])}&amp;industry={ROLE_IND[p["role"]]}&amp;skills={quote(",".join(p["skills"]))}#request'
         work = f'{pre}job-seekers/index.html?role={quote(p["role"])}#jobs'
-        picks += f'<button type="button" class="role-pick" data-key="{i}" data-staff="{staff}" data-work="{work}" data-label-en="{pair_label(p,"en")}" data-label-es="{pair_label(p,"es")}" aria-pressed="{"true" if i==len(PAIRS)-1 else "false"}">{t(p["role"], ROLE_ES[p["role"]])}</button>'
-    staff = f'{pre}employers/index.html?role={quote(last["role"])}&amp;skills={quote(",".join(last["skills"]))}#request'
+        picks += f'<button type="button" class="role-pick" data-key="{i}" data-staff="{staff}" data-work="{work}" data-label-en="{pair_label(p,"en")}" data-label-es="{pair_label(p,"es")}" aria-pressed="{"true" if i==len(PAIRS)-1 else "false"}">{t(ROLE_EN[p["role"]], ROLE_ES[p["role"]])}</button>'
+    staff = f'{pre}employers/index.html?role={quote(last["role"])}&amp;industry={ROLE_IND[last["role"]]}&amp;skills={quote(",".join(last["skills"]))}#request'
     work = f'{pre}job-seekers/index.html?role={quote(last["role"])}#jobs'
     return f'''<div class="doors">
 <a class="door door--staff" href="{staff}"><span><span class="door-t">{t("Request staff","Solicitar personal")}</span><br><span class="door-s">{t("The form opens with","El formulario se abre con")} <span class="en" data-door-role>{pair_label(last,'en')}</span><span class="es" lang="es" hidden data-door-role>{pair_label(last,'es')}</span> {t("selected.","seleccionado.")}</span></span><span class="go">{t("Open the request form","Abrir el formulario")}{ICON['arrow']}</span></a>
@@ -324,13 +397,13 @@ def doors_html(pre, live):
 <div class="door-roles" role="group" aria-label="Choose a role for the doors"><span class="lbl">{t("Pair the doors with another role:","Emparejar con otro puesto:")}</span>{picks}</div>'''
 
 def signature(pre):
-    prog = ''.join(f'<button type="button" class="mp-item"><i></i><span class="mp-text">{t(p["role"], ROLE_ES[p["role"]])}</span><span class="sr-only">{t("Jump to pair","Ir al par")} {i+1}</span></button>' for i,p in enumerate(PAIRS)) + f'<span class="mp-item"><i></i><span class="mp-text">{t("Your next step","Tu siguiente paso")}</span></span>'
+    prog = ''.join(f'<button type="button" class="mp-item"><i></i><span class="mp-text">{t(ROLE_EN[p["role"]], ROLE_ES[p["role"]])}</span><span class="sr-only">{t("Jump to pair","Ir al par")} {i+1}</span></button>' for i,p in enumerate(PAIRS)) + f'<span class="mp-item"><i></i><span class="mp-text">{t("Your next step","Tu siguiente paso")}</span></span>'
     layers = ''.join(f'<div class="live-layer" data-pair="{i}" aria-hidden="true">{pair_html(p, pre, True)}</div>' for i,p in enumerate(PAIRS))
     static = ''.join(pair_html(p, pre, False) for p in PAIRS)
     sr = ''.join(f'<li>{t(pair_label(p,"en")+": application, personal interview and skills check complete. Placed.", pair_label(p,"es")+": solicitud, entrevista personal y verificación de habilidades completas. Colocado.")}</li>' for p in PAIRS)
     return f'''<section class="match" data-match aria-labelledby="match-h">
 <div class="match-intro wrap"><div class="sec-head"><div><h2 id="match-h">{t("How a match comes together","Así se forma un emparejamiento")}</h2></div>
-<div><p class="lede">{t("A property's need on one side. A candidate on the other, built through ASAP's real steps: application, personal interview, skills check. Scroll, and they meet.","La necesidad de la propiedad de un lado. Del otro, un candidato que pasa por los pasos reales de ASAP: solicitud, entrevista personal y verificación de habilidades. Desplázate y se encuentran.")}</p>
+<div><p class="lede">{t("An employer's need on one side: a forklift operator, a call center rep, a leasing agent, an administrative assistant. A candidate on the other, built through ASAP's real steps: application, personal interview, skills check. Scroll, and they meet.","La necesidad de un empleador de un lado: un operador de montacargas, un representante de centro de llamadas, un agente de arrendamiento, un asistente administrativo. Del otro, un candidato que pasa por los pasos reales de ASAP: solicitud, entrevista personal y verificación de habilidades. Desplázate y se encuentran.")}</p>
 <p class="note">{t("An illustration of our process. No real names, photos, pay or stats are shown. Scene photos are illustrative.","Una ilustración de nuestro proceso. No se muestran nombres, fotos, salarios ni cifras reales. Las fotos de escenas son ilustrativas.")}</p></div></div>
 <ol class="sr-only">{sr}</ol></div>
 <div class="match-track"><div class="match-stage">
@@ -363,27 +436,26 @@ def areas_block(pre):
 
 REVIEWS = [
  ('Jesus Alarcon','I have always used ASAP after losing my job or quitting. ASAP would find a job for me right away. Great place to start looking for a new job.'),
+ ('Andrea Turcios','They are very friendly, and professional. Always listing new jobs available and the best part they work with you and the location you want to work within…'),
  ('Yoseph Asfaw','I have worked with temps for 4 years and none have come close to ASAP! All the recruiters go above and beyond to find the best properties for me.'),
  ('Leslie Guerrero','It has been an amazing journey working with ASAP Personnel… I will forever be grateful for all the company has taught me.'),
- ('Andrea Turcios','They are very friendly, and professional. Always listing new jobs available and the best part they work with you and the location you want to work within…'),
  ('Maribel Sanchez',"I've been working with ASAP Personnel since the pandemic… they set you up for success from the beginning of your career until you have successfully achieved it."),
 ]
 def reviews(n, cls=''):
     return f'<div class="reviews {cls}">' + ''.join(f'<figure class="review"><blockquote lang="en">“{q}”</blockquote><figcaption><b>{nm}</b>, {t("job seeker review","reseña de candidato")}</figcaption></figure>' for nm,q in REVIEWS[:n]) + '</div>'
 
 def founder(pre, full=False):
-    more = f'''<p>{t("Evelyn built ASAP around one idea: apartment communities deserve a staffing partner who knows their world. Apartment communities have been ASAP's lead specialty since the day it opened in 2010.","Evelyn creó ASAP con una idea: las comunidades de apartamentos merecen un socio de personal que conozca su mundo. Las comunidades de apartamentos son la especialidad principal de ASAP desde que abrió en 2010.")}</p>''' if full else ''
+    more = f'''<p>{t("ASAP started with apartment communities and grew with its clients. Today it staffs manufacturing, warehouse and distribution, call center, administrative and office, sales and apartment community teams, and offers payrolling services.","ASAP comenzó con comunidades de apartamentos y creció con sus clientes. Hoy cubre personal de manufactura, almacén y distribución, centros de llamadas, administración y oficina, ventas y comunidades de apartamentos, y ofrece servicios de nómina.")}</p>''' if full else ''
     link = '' if full else f'<p style="margin-top:22px"><a class="btn btn--on-dark" href="{pre}about/index.html">{t("Meet the team","Conoce al equipo")}</a></p>'
     return f'''<div class="founder"><div class="founder-photo"><img src="{pre}assets/team/evelyn-touchette.webp" width="341" height="376" alt="Evelyn Touchette, CEO and President of ASAP Personnel" loading="lazy"></div>
 <div><p class="k" style="color:var(--on-dark-2)">{t("Founder","Fundadora")}</p><h2>Evelyn Touchette, {t("CEO &amp; President","CEO y Presidenta")}</h2>
 <ul class="facts"><li>{t("Over 30 years of recruiting experience.","Más de 30 años de experiencia en reclutamiento.")}</li>
-<li>{t("Founded ASAP Personnel in 2010, with apartment staffing as its lead specialty.","Fundó ASAP Personnel en 2010, con el personal para apartamentos como especialidad principal.")}</li>
-<li>{t("A woman minority business owner. ASAP is a Certified Woman-Owned Business.","Empresaria de una minoría. ASAP es una empresa certificada propiedad de una mujer.")}</li></ul>{more}
-<blockquote lang="en">“Specializing in the Apartment Industry, helping managers find great quality personnel.”<cite>{t("Evelyn Touchette, on LinkedIn","Evelyn Touchette, en LinkedIn")}</cite></blockquote>{link}</div></div>'''
+<li>{t("Founded ASAP Personnel in 2010. Today ASAP staffs six industries and offers payrolling services.","Fundó ASAP Personnel en 2010. Hoy ASAP atiende seis industrias y ofrece servicios de nómina.")}</li>
+<li>{t("A woman minority business owner. ASAP is a Certified Woman-Owned Business.","Empresaria de una minoría. ASAP es una empresa certificada propiedad de una mujer.")}</li></ul>{more}{link}</div></div>'''
 
 def proof():
     return f'''<div class="proof">
-<div><b>{t("Since 2010","Desde 2010")}</b><p>{t("Apartment staffing specialists from day one.","Especialistas en personal para apartamentos desde el primer día.")}</p></div>
+<div><b>{t("Six industries","Seis industrias")}</b><p>{t("Manufacturing, warehouse, call center, office, sales and apartment community teams, plus payrolling.","Equipos de manufactura, almacén, centros de llamadas, oficina, ventas y comunidades de apartamentos, además de nómina.")}</p></div>
 <div><b>{t("RealPage Credentialed","Acreditada en RealPage")}</b><p>{t("A RealPage Credentialed Vendor.","Proveedor acreditado de RealPage.")}</p></div>
 <div><b>{t("Insured","Asegurada")}</b><p>{t("General liability and workers' compensation insurance, plus payroll services.","Seguro de responsabilidad general y de compensación laboral, además de servicios de nómina.")}</p></div>
 <div><b>{t("Interviewed","Entrevistados")}</b><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
@@ -415,57 +487,82 @@ def credentials(pre):
     legend = ''.join(f'<li data-leg="{i}"><i aria-hidden="true"></i>{t(*c["legend"])}</li>' for i,c in enumerate(CREDS))
     return f'''<section class="creds band--ink" data-creds aria-labelledby="creds-h">
 <div class="wrap creds-intro"><div class="sec-head"><h2 id="creds-h">{t("The credentials behind the name","Las credenciales detrás del nombre")}</h2>
-<p class="lede">{t("Four credentials, each one earned, locked onto the same line ASAP has held since 2010: apartment staffing specialists.","Cuatro credenciales, cada una ganada, fijadas en la misma línea que ASAP sostiene desde 2010: especialistas en personal para apartamentos.")}</p></div></div>
+<p class="lede">{t("Four credentials, each one earned, locked onto one line: every person ASAP places, in every industry it staffs.","Cuatro credenciales, cada una ganada, fijadas en una sola línea: cada persona que ASAP coloca, en cada industria que atiende.")}</p></div></div>
 <div class="creds-track"><div class="creds-stage wrap">
 <ol class="creds-legend" aria-label="Credentials">{legend}</ol>
-<div class="creds-spine"><div class="creds-medal"><span>{t("Since 2010","Desde 2010")}</span><span>{t("Apartment specialists","Especialistas en apartamentos")}</span></div>
+<div class="creds-spine"><div class="creds-medal"><span>{t("Six industries","Seis industrias")}</span><span>{t("Payrolling","Nómina")}</span></div>
 <span class="creds-seam" aria-hidden="true"></span>
 <ul class="creds-rows">{rows}</ul>
 <div class="creds-foot">{fed_badge(pre, "fed-inline", 144)}</div></div>
 </div></div><div class="wrap">{assoc_row(pre, "assoc-panel--creds")}</div></section>'''
 
+# Split-screen film. Round 4: the apartment footage is presented as ONE example chapter ("Apartment communities"),
+# not as the company's identity. A later step can add a chapter per industry: drop files named
+# assets/film/<slug>/film-{left,right}-{lg,sm}.mp4 and {left,right}-{first,last}-{lg,sm}.webp and add an entry here.
+FILM = dict(
+ base='assets/film/',            # the current apartment clips live at the top of assets/film/ (no slug folder)
+ ind='multifamily',
+ left=(("An apartment community","Una comunidad de apartamentos"), [("The community","La comunidad"),("The leasing office","La oficina de arrendamiento"),("The tour","El recorrido")], [0,1.3,2.75]),
+ right=(("The people","Las personas"), [("Make-ready","Make ready"),("HVAC","Climatización (HVAC)"),("Grounds","Áreas verdes")], [0,3.2,4.1]),
+ sr=("Illustrative film from apartment communities, one of the six industries ASAP staffs. Workplace side (an apartment community): the community from above, a leasing office, a leasing tour. People side: make-ready painting, HVAC work, grounds care. The two sides join at one seam.",
+     "Película ilustrativa de comunidades de apartamentos, una de las seis industrias que atiende ASAP. Lado del lugar de trabajo: una comunidad de apartamentos desde arriba, una oficina de arrendamiento, un recorrido. Lado de las personas: pintura de preparación, trabajo de climatización, cuidado de áreas verdes. Los dos lados se unen en una sola costura."),
+)
 def film(pre):
-    """Split-screen film: property side (left/top) and candidate side (right/bottom) scrub with scroll,
+    """Split-screen film: workplace side (left/top) and people side (right/bottom) scrub with scroll,
     then slide onto the brass seam and join into one frame as the Placed card locks. Static joined frame by default."""
-    def half(side, label, chapters, cls):
+    base = pre + FILM['base']
+    def half(side, cls):
+        label, chapters, cuts = FILM[side]
         ch = ''.join(f'<li data-ch="{i}"{" class=on" if i==len(chapters)-1 else ""}>{t(*c)}</li>' for i,c in enumerate(chapters))
-        return (f'<div class="film-half film-half--{cls}" data-side="{side}">'
-                f'<img class="film-still" src="{pre}assets/film/{side}-last-lg.webp" data-first="{pre}assets/film/{side}-first-" width="648" height="720" alt="" loading="lazy" decoding="async">'
-                f'<video class="film-vid" muted playsinline preload="none" tabindex="-1" data-src="{pre}assets/film/film-{side}-"></video>'
+        return (f'<div class="film-half film-half--{cls}" data-side="{side}" data-cuts="{",".join(str(c) for c in cuts)}">'
+                f'<img class="film-still" src="{base}{side}-last-lg.webp" data-first="{base}{side}-first-" width="648" height="720" alt="" loading="lazy" decoding="async">'
+                f'<video class="film-vid" muted playsinline preload="none" tabindex="-1" data-src="{base}film-{side}-"></video>'
                 f'<div class="film-tag"><b>{t(*label)}</b><ol class="film-ch">{ch}</ol></div></div>')
-    left = half('left', ("The property","La propiedad"), [("The community","La comunidad"),("The leasing office","La oficina de arrendamiento"),("The tour","El recorrido")], 'prop')
-    right = half('right', ("The candidate","El candidato"), [("Make-ready","Preparación de unidades"),("HVAC","Climatización (HVAC)"),("Grounds","Áreas verdes")], 'cand')
+    ic, nm, _ = IND_BY[FILM['ind']]
     return f'''<section class="film" data-film aria-labelledby="film-h">
-<div class="wrap"><div class="sec-head"><h2 id="film-h">{t("Two sides, one seam","Dos lados, una sola costura")}</h2>
-<p class="lede">{t("On one side, an apartment community that needs someone. On the other, a person who does the work. Scroll, and watch them meet.","De un lado, una comunidad de apartamentos que necesita a alguien. Del otro, una persona que hace el trabajo. Desplázate y míralos encontrarse.")}</p></div></div>
+<div class="wrap"><div class="sec-head"><div><p class="film-eyebrow"><span class="fe-ic">{ic}</span>{t("Industry example: apartment communities","Ejemplo de una industria: comunidades de apartamentos")}</p>
+<h2 id="film-h">{t("One example: an apartment community and the people who keep it running","Un ejemplo: una comunidad de apartamentos y las personas que la mantienen en marcha")}</h2></div>
+<p class="lede">{t("Apartment communities are where ASAP started, and one of the six industries we staff today. The same match happens on a plant floor, in a warehouse, a call center or an office. Scroll, and watch the two sides meet.","Las comunidades de apartamentos son donde ASAP comenzó, y una de las seis industrias que atendemos hoy. El mismo emparejamiento sucede en una planta, un almacén, un centro de llamadas o una oficina. Desplázate y mira cómo se encuentran los dos lados.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div></div>
 <div class="film-track"><div class="film-stage wrap">
-<div class="film-frame" aria-hidden="true">{left}<span class="film-seam"></span>{right}
-<div class="film-placed"><span class="film-placed-k">{t("Placed","Colocado")}</span><b>{t("The right person, at the right property","La persona indicada, en la propiedad indicada")}</b><span class="film-placed-n">{t("Illustration","Ilustración")}</span></div></div>
-<p class="sr-only">{t("Illustrative film. Property side: an apartment community from above, a leasing office, a leasing tour. Candidate side: make-ready painting, HVAC work, grounds care. The two sides join at one seam.","Película ilustrativa. Lado de la propiedad: una comunidad de apartamentos desde arriba, una oficina de arrendamiento, un recorrido. Lado del candidato: pintura de preparación, trabajo de climatización, cuidado de áreas verdes. Los dos lados se unen en una sola costura.")}</p>
-<p class="caption film-cap">{t("Illustrative footage, not ASAP staff, clients or properties.","Imágenes ilustrativas, no son personal, clientes ni propiedades de ASAP.")}</p>
+<div class="film-frame" aria-hidden="true">{half('left','prop')}<span class="film-seam"></span>{half('right','cand')}
+<div class="film-placed"><span class="film-placed-k">{t("Placed","Colocado")}</span><b>{t("The right person, in the right place","La persona indicada, en el lugar indicado")}</b><span class="film-placed-n">{t("Illustration","Ilustración")}</span></div></div>
+<p class="sr-only">{t(*FILM['sr'])}</p>
+<p class="caption film-cap">{t("Illustrative footage, not ASAP staff, clients or properties. Example from apartment communities.","Imágenes ilustrativas, no son personal, clientes ni propiedades de ASAP. Ejemplo de comunidades de apartamentos.")}</p>
 </div></div></section>'''
 
 # ================= PAGES =================
+HERO_BOARD = ['machine-operator','forklift-operator','call-center-rep','admin-assistant','sales-rep','leasing-agent']
+def hero_board():
+    """Typographic hero (Round 4): the template's pairing language, one row per industry. No photo until industry imagery arrives."""
+    rows = ''
+    for i, rk in enumerate(HERO_BOARD):
+        ic, nm, _ = IND_BY[ROLE_IND[rk]]
+        rows += (f'<li style="--i:{i}"><span class="hb-need"><span class="hb-ic">{ic}</span>{t(*nm)}</span>'
+                 f'<span class="hb-match"><span class="hb-tick">{ICON["check"]}</span>{t(ROLE_EN[rk], ROLE_ES[rk])}</span></li>')
+    return (f'<div class="hero-board"><div class="hb-grid"><div class="hb-head" aria-hidden="true"><span>{t("Your team needs","Tu equipo necesita")}</span><span>{t("Matched","Emparejado")}</span></div>'
+            f'<ul class="hb-rows" aria-label="Examples of roles ASAP fills" data-es-aria-label="Ejemplos de puestos que cubre ASAP">{rows}</ul>'
+            f'<span class="hb-seam" aria-hidden="true"></span></div>'
+            f'<div class="hb-pay">{PAYROLL_IC}<span>{t("Already found the person? Payrolling services.","¿Ya encontró a la persona? Servicios de nómina.")}</span></div></div>'
+            f'<p class="caption hb-cap">{t("Example roles, not live openings.","Puestos de ejemplo, no vacantes en vivo.")}</p>')
+
 def home(pre):
     return f'''
 <section class="hero"><div class="wrap">
-<div><p class="hero-kicker">{t("Apartment staffing specialists since 2010","Especialistas en personal para apartamentos desde 2010")}</p>
-<h1>{t("Apartment staffing, matched person to property.","Personal para apartamentos: la persona indicada para cada propiedad.")}</h1>
-<p class="lede">{t("Leasing, office and maintenance staff for apartment communities in Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Every candidate personally interviewed.","Personal de arrendamiento, oficina y mantenimiento para comunidades de apartamentos en Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Cada candidato, entrevistado en persona.")}</p>
+<div><p class="hero-kicker">{t("Staffing agency in Dallas, Fort Worth, Houston and Atlanta","Agencia de personal en Dallas, Fort Worth, Houston y Atlanta")}</p>
+<h1>{t("Staffing, matched person to place.","Personal: la persona indicada para cada lugar.")}</h1>
+<p class="lede">{t("The right person for every kind of work: manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Every candidate personally interviewed.","La persona indicada para cada tipo de trabajo: manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Cada candidato, entrevistado en persona.")}</p>
 <div class="btn-row"><a class="btn btn--solid" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a><a class="btn btn--line" href="{pre}job-seekers/index.html#jobs">{t("Find work","Buscar empleo")}</a>{call_btn()}</div>
 {GOV_LINE(pre)}</div>
-<div class="hero-visual"><div class="hero-photo"><img src="{pre}assets/img/pool-community.webp" width="956" height="537" alt="" fetchpriority="high"></div>
-<div class="hero-pair" aria-hidden="true"><div class="hp-need"><span>{t("The property needs","La propiedad necesita")}</span><b>{t("Leasing Agent, Bilingual","Agente de arrendamiento, bilingüe")}</b></div><div class="hp-cand"><span>{t("Matched","Emparejado")}</span><b>{t("Interviewed, placed","Entrevistado, colocado")}</b></div></div>
-<p class="caption" style="margin-top:44px">{t("Illustrative scene of an apartment community.","Escena ilustrativa de una comunidad de apartamentos.")}</p></div>
+<div class="hero-visual">{hero_board()}</div>
 </div></section>
 {trust_section(pre)}
-{film(pre)}
-{signature(pre)}
 {industries_section(pre)}
+{signature(pre)}
+{film(pre)}
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
-<section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why property teams call ASAP","Por qué los equipos de propiedades llaman a ASAP")}</h2><p class="lede">{t("Apartments are our lead specialty, done carefully. These are the facts behind every match.","Los apartamentos son nuestra especialidad principal, hecha con cuidado. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
+<section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why employers call ASAP","Por qué los empleadores llaman a ASAP")}</h2><p class="lede">{t("The same standards in every industry. These are the facts behind every match.","Los mismos estándares en cada industria. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
 {credentials(pre)}
-<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Your area, paired with its branch","Tu área, emparejada con su sucursal")}</h2><p class="lede">{t("Pick where your property is. The branch that serves it slides into place with its hours, address and phone.","Elige dónde está tu propiedad. La sucursal que la atiende aparece con su horario, dirección y teléfono.")}</p></div>{areas_block(pre)}</div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("Your area, paired with its branch","Tu área, emparejada con su sucursal")}</h2><p class="lede">{t("Pick where your business or work site is. The branch that serves it slides into place with its hours, address and phone.","Elige dónde está tu negocio o lugar de trabajo. La sucursal que lo atiende aparece con su horario, dirección y teléfono.")}</p></div>{areas_block(pre)}</div></section>
 <section class="band band--ink"><div class="wrap">{founder(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("In their words","En sus palabras")}</h2><p class="lede">{t("Two of the people we have placed.","Dos de las personas que hemos colocado.")} <a href="{pre}job-seekers/index.html#reviews">{t("More reviews","Más reseñas")}</a></p></div>{reviews(2)}</div></section>
 <section class="band"><div class="wrap grid-2">
@@ -473,90 +570,93 @@ def home(pre):
 <div class="card"><h3>{t("Already working with us?","¿Ya trabajas con nosotros?")}</h3><p>{t("Time sheet, employee login, the ASAP app and refer a friend, all in one place.","Hoja de horas, acceso de empleados, la app de ASAP y recomienda a un amigo, todo en un lugar.")}</p><a class="btn btn--line" href="{pre}current-employees/index.html">{t("Current employees","Empleados actuales")}</a></div>
 </div></section>'''
 
-_IC = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-INDUSTRIES = [  # UPDATE 9 (Evelyn's list, Dec 4). Plain facts only: no stats, clients, promises or certifications.
- ('multifamily', _IC('<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 11h.01M15 11h.01"/>'),
-  ('Multifamily','Multifamiliar'), ('Apartment communities','Comunidades de apartamentos'),
-  ('Leasing, maintenance, make ready, grounds and office staff for apartment communities. Our lead specialty since 2010.',
-   'Personal de arrendamiento, mantenimiento, preparación de unidades, áreas verdes y oficina para comunidades de apartamentos. Nuestra especialidad principal desde 2010.')),
- ('manufacturing', _IC('<path d="M3 21V10l6 4v-4l6 4V5h3l1 16z"/><path d="M3 21h18"/>'),
-  ('Manufacturing','Manufactura'), None,
-  ('Workers for manufacturing and production roles.','Trabajadores para puestos de manufactura y producción.')),
- ('call-centers', _IC('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/>'),
-  ('Call centers','Centros de llamadas'), None,
-  ('Staff for call center roles, handling customer calls.','Personal para puestos de centros de llamadas, atendiendo llamadas de clientes.')),
- ('administrative', _IC('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
-  ('Administrative','Administración'), None,
-  ('Office and administrative staff for clerical and front office roles.','Personal de oficina y administrativo para puestos de apoyo y recepción.')),
- ('sales', _IC('<path d="M20 12l-8 8-9-9V4h7z"/><path d="M7.5 7.5h.01"/>'),
-  ('Sales','Ventas'), None,
-  ('Staff for sales roles.','Personal para puestos de ventas.')),
- ('warehouse', _IC('<path d="M3 9l9-5 9 5v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/>'),
-  ('Warehouse','Almacén'), None,
-  ('Workers for warehouse roles.','Trabajadores para puestos de almacén.')),
- ('payrolling', _IC('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
-  ('Payrolling services','Servicios de nómina'), None,
-  ('ASAP handles payroll for workers a client has already chosen.','ASAP se encarga de la nómina de trabajadores que el cliente ya eligió.')),
-]
-
-def industry_list(pre, cls=''):
+def industry_list(pre, cls='', page=False):
+    """Six equal tiles in the brief's order (apartments last, not lead), then payrolling as a separate service."""
     lis = ''
-    for key, icon, name, sub, copy in INDUSTRIES:
-        lead = key == 'multifamily'
-        more = (f'<a class="ind-link" href="{pre}employers/index.html">{t("Apartment staffing","Personal para apartamentos")}{ICON["arrow"]}</a>' if lead else '')
-        subl = f'<span class="ind-sub">{t(*sub)}</span>' if sub else ''
-        lis += (f'<li class="ind{" ind--lead" if lead else ""}" id="ind-{key}"><span class="ind-ic">{icon}</span>'
-                f'<div><h3>{t(*name)}</h3>{subl}<p>{t(*copy)}</p>{more}</div></li>')
-    return f'<ul class="ind-grid {cls}">{lis}</ul>'
+    for key, icon, name, short, copy in IND:
+        roles = ' · '.join(t(r[1], r[2]) for r in ROLES if r[3]==key)
+        if page:
+            more = f'<a class="ind-link" href="{pre}employers/index.html?industry={key}#request">{t("Request staff","Solicitar personal")}{ICON["arrow"]}</a>'
+        else:
+            more = f'<a class="ind-link" href="{pre}industries/index.html#ind-{key}">{t("Roles we fill","Puestos que cubrimos")}<span class="sr-only">: {t(*name)}</span>{ICON["arrow"]}</a>'
+        extra = ''
+        if page and key == 'multifamily':
+            extra = f'<p class="ind-extra">{t("Where ASAP started. Leasing and management training classes for the apartment industry, shaped by real-time client feedback.","Donde ASAP comenzó. Clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de clientes en tiempo real.")}</p>'
+        lis += (f'<li class="ind" id="ind-{key}"><span class="ind-ic">{icon}</span>'
+                f'<div><h3>{t(*name)}</h3><p>{t(*copy)}</p>{"<p class=ind-roles>"+roles+"</p>" if page else ""}{extra}{more}</div></li>')
+    pay = (f'<div class="ind-pay" id="ind-payrolling"><span class="ind-ic">{PAYROLL_IC}</span><div><p class="ind-pay-k">{t("A separate service","Un servicio aparte")}</p>'
+           f'<h3>{t("Payrolling services","Servicios de nómina (payrolling)")}</h3><p>{t(*PAYROLL)}</p></div>'
+           f'<a class="btn btn--on-dark" href="{pre}employers/index.html?service=payrolling#request">{t("Ask about payrolling","Pregunta por la nómina")}</a></div>')
+    return f'<ul class="ind-grid {cls}">{lis}</ul>{pay}'
 
 def industries_section(pre):
     return (f'<section class="band band--white industries" aria-labelledby="ind-h"><div class="wrap">'
-            f'<div class="sec-head"><h2 id="ind-h">{t("Industries we staff","Industrias que atendemos")}</h2><p class="lede">{t("Apartment communities lead. ASAP also staffs six more lines of work.","Las comunidades de apartamentos van primero. ASAP también cubre otras seis áreas.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div>'
+            f'<div class="sec-head"><h2 id="ind-h">{t("Industries we staff","Industrias que atendemos")}</h2><p class="lede">{t("Six industries, one way of working: every candidate personally interviewed and evaluated. Plus payrolling for people you already found.","Seis industrias, una sola forma de trabajar: cada candidato entrevistado y evaluado en persona. Además, nómina para personas que usted ya encontró.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div>'
             f'{industry_list(pre)}</div></section>')
 
 def industries(pre):
     return (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Industries","Industrias")}</p>'
             f'<h1>{t("Industries we staff.","Industrias que atendemos.")}</h1>'
-            f'<p class="lede">{t("Apartment communities are our lead specialty, since 2010. ASAP also staffs manufacturing, call center, administrative, sales and warehouse roles, and offers payrolling services.","Las comunidades de apartamentos son nuestra especialidad principal desde 2010. ASAP también cubre puestos de manufactura, centros de llamadas, administración, ventas y almacén, y ofrece servicios de nómina.")}</p>'
+            f'<p class="lede">{t("Manufacturing, warehouse and distribution, call centers, administrative and office, sales and apartment communities. Plus payrolling services for people you already found.","Manufactura, almacén y distribución, centros de llamadas, administración y oficina, ventas y comunidades de apartamentos. Además, servicios de nómina para personas que usted ya encontró.")}</p>'
             f'<div class="btn-row"><a class="btn btn--solid" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a><a class="btn btn--line" href="{pre}job-seekers/index.html#jobs">{t("Find work","Buscar empleo")}</a>{call_btn()}</div></div></section>'
-            f'<section class="band band--white"><div class="wrap">{industry_list(pre, "ind-grid--page")}'
+            f'<section class="band band--white"><div class="wrap">{industry_list(pre, "ind-grid--page", True)}'
             f'<p class="ind-note">{t("Government contracts:","Contratos de gobierno:")} <a href="{pre}government/index.html">{t("ASAP is registered on SAM.gov","ASAP está registrada en SAM.gov")}</a>.</p></div></section>')
 
+def ind_mosaic(caption):
+    """Graphic stand-in for inner-page hero photos (Round 4): the six industries as paired tiles on a brass seam."""
+    tiles = ''.join(f'<li><span class="im-ic">{ic}</span>{t(*sh)}</li>' for k, ic, nm, sh, _ in IND)
+    return f'<div class="ind-mosaic" aria-hidden="true"><ul>{tiles}</ul><span class="im-seam"></span></div><p class="caption">{caption}</p>'
+
 def page_hero(pre, crumb, h1, lede, img, alt_note, buttons=''):
+    """img=None: graphic industry mosaic instead of a photo (Round 4, until industry imagery arrives)."""
+    vis = (ind_mosaic(alt_note) if img is None else
+           f'<div class="photo"><img src="{pre}assets/img/{img}.webp" alt="" width="956" height="537"></div><p class="caption">{alt_note}</p>')
     return f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {crumb}</p><h1>{h1}</h1><p class="lede">{lede}</p>{buttons}</div>
-<div><div class="photo"><img src="{pre}assets/img/{img}.webp" alt="" width="956" height="537"></div><p class="caption">{alt_note}</p></div></div></section>'''
+<div>{vis}</div></div></section>'''
 
 def job_seekers(pre):
-    return page_hero(pre, t("Find work","Buscar empleo"), t("Apartment jobs near home, with a team that knows you.","Empleos en apartamentos cerca de casa, con un equipo que te conoce."),
-        t("ASAP places leasing, office and maintenance staff at apartment communities across Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Temporary, temp-to-hire and permanent paths.","ASAP coloca personal de arrendamiento, oficina y mantenimiento en comunidades de apartamentos de Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Opciones temporales, temporales con contratación y permanentes."),
-        'make-ready', t("Illustrative scene.","Escena ilustrativa."),
+    return page_hero(pre, t("Find work","Buscar empleo"), t("Jobs near home, with a team that knows you.","Empleos cerca de casa, con un equipo que te conoce."),
+        t("Find jobs in manufacturing, warehouses, call centers, offices, sales and apartment communities across Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Temporary and temp-to-hire assignments.","Encuentra empleos en manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos en Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Asignaciones temporales y temporales con opción a contratación."),
+        None, t("The six industries ASAP staffs.","Las seis industrias que atiende ASAP."),
         f'<div class="btn-row"><a class="btn btn--solid" href="{A_HREF}" rel="noopener">{t("Apply on our job board","Aplica en nuestra bolsa de trabajo")}</a>{call_btn()}</div>') + f'''
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("How it works","Cómo funciona")}</h2><p class="lede">{t("Three steps, the same ones every ASAP candidate takes.","Tres pasos, los mismos que da cada candidato de ASAP.")}</p></div>
 <ol class="process"><li><h3>{t("Apply","Aplica")}</h3><p>{t("Apply online on our job board or in the ASAP app.","Aplica en línea en nuestra bolsa de trabajo o en la app de ASAP.")}</p></li>
 <li><h3>{t("Personal interview","Entrevista personal")}</h3><p>{t("A recruiter meets you, gets to know your skills and where you want to work.","Un reclutador te conoce, conoce tus habilidades y dónde quieres trabajar.")}</p></li>
-<li><h3>{t("Get matched","Te emparejamos")}</h3><p>{t("We pair you with a property that fits. Temporary, temp-to-hire or buy out.","Te emparejamos con una propiedad que encaje. Temporal, temporal con contratación o contratación directa.")}</p></li></ol></div></section>
+<li><h3>{t("Get matched","Te emparejamos")}</h3><p>{t("We pair you with a job that fits. Temporary, temp-to-hire or buy out.","Te emparejamos con un empleo que encaje. Temporal, temporal con contratación o contratación directa.")}</p></li></ol></div></section>
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
-<section class="band band--white"><div class="wrap split"><div><h2>{t("New to apartments? Start here.","¿Nuevo en apartamentos? Empieza aquí.")}</h2>
-<p>{t("Temp-to-hire is a real way in: you work the role first, and many assignments can lead to a permanent job. ASAP also runs training classes in leasing and management for the apartment industry, shaped by real-time feedback from our clients.","La opción temporal con contratación es una puerta real: trabajas el puesto primero y muchas asignaciones pueden llevar a un empleo permanente. ASAP también imparte clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de nuestros clientes en tiempo real.")}</p>
-<p><b>{t("Leasing classes are held the First Thursday of the Month.","Las clases de arrendamiento son el primer jueves de cada mes.")}</b> {t("Call your branch to save a seat.","Llama a tu sucursal para reservar un lugar.")}</p>
+<section class="band band--white"><div class="wrap split"><div><h2>{t("New to a line of work? Start here.","¿Nuevo en un tipo de trabajo? Empieza aquí.")}</h2>
+<p>{t("Temp-to-hire is a real way in: you work the role first, and many assignments can lead to a permanent job, whether it is on a production line, in a warehouse, at a call center or in an office.","La opción temporal con contratación es una puerta real: trabajas el puesto primero y muchas asignaciones pueden llevar a un empleo permanente, ya sea en una línea de producción, un almacén, un centro de llamadas o una oficina.")}</p>
+<h3>{t("Apartment communities: free classes","Comunidades de apartamentos: clases gratuitas")}</h3>
+<p>{t("For apartment community jobs, ASAP runs training classes in leasing and management for the apartment industry, shaped by real-time feedback from our clients.","Para empleos en comunidades de apartamentos, ASAP imparte clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de nuestros clientes en tiempo real.")}
+<b>{t("Leasing classes are held the First Thursday of the Month.","Las clases de arrendamiento son el primer jueves de cada mes.")}</b> {t("Call your branch to save a seat.","Llama a tu sucursal para reservar un lugar.")}</p>
 <p>{t("Hablamos español. Every branch can help you in Spanish.","Hablamos español. Todas las sucursales pueden atenderte en español.")}</p></div>
 <div class="card"><h3>{t("Get the ASAP app","Descarga la app de ASAP")}</h3><p>{t("Find jobs and stay in touch from your phone.","Encuentra empleos y mantente en contacto desde tu teléfono.")}</p><div class="btn-row"><a class="btn btn--line" href="{IOS}" rel="noopener">{t("App Store","App Store")}</a><a class="btn btn--line" href="{ANDROID}" rel="noopener">Google Play</a></div>
 <p class="small" style="margin-top:16px">{t("Know someone great?","¿Conoces a alguien excelente?")} <a href="{REFER}" rel="noopener">{t("Refer a friend","Recomienda a un amigo")}</a></p></div></div></section>
 <section class="band" id="reviews"><div class="wrap"><div class="sec-head"><h2>{t("From people we've placed","De personas que hemos colocado")}</h2><p class="lede">{t("Reviews from job seekers, in their own words.","Reseñas de candidatos, en sus propias palabras.")}</p></div>{reviews(3,'three')}</div></section>'''
 
+REQ_SKILLS = ['Bilingual','Safety trained','Forklift certified','Typing','Microsoft Office','Tax Credits','HVAC','EPA','CPO']
 def request_form(pre):
-    roles = ''.join(f'<option value="{r[0]}" data-es="{r[2]}">{r[1]}</option>' for r in ROLES)
-    skills = ''.join(f'<label class="check"><input type="checkbox" name="skills" value="{s}">{t(s,SKILL_ES[s])}</label>' for s in ['Bilingual','Tax Credits','HVAC','EPA','CPO'])
+    roles = ''
+    for key, ic, nm, sh, _ in IND:
+        ops = ''.join(f'<option value="{r[0]}" data-ind="{key}" data-es="{r[2]}">{r[1]}</option>' for r in ROLES if r[3]==key)
+        roles += f'<optgroup label="{nm[0]}" data-es-label="{nm[1]}">{ops}</optgroup>'
+    roles += '<option value="other" data-es="Otro puesto">Another role</option>'
+    inds = ''.join(f'<option value="{k}" data-es="{nm[1]}">{nm[0]}</option>' for k, ic, nm, sh, _ in IND) + '<option value="other" data-es="Otra industria">Another industry</option>'
+    skills = ''.join(f'<label class="check"><input type="checkbox" name="skills" value="{s}">{t(s,SKILL_ES[s])}</label>' for s in REQ_SKILLS)
     return f'''<form class="form" data-demo-form novalidate-off>
 <div class="form-grid">
+<fieldset class="field full"><legend>{t("What do you need?","¿Qué necesita?")}</legend><div class="checks">
+<label class="check"><input type="radio" name="service" value="staffing" checked>{t("Staff for my team","Personal para mi equipo")}</label>
+<label class="check"><input type="radio" name="service" value="payrolling">{t("Payrolling services: I already have the person, I need payrolling","Servicios de nómina: ya tengo a la persona, necesito el servicio de nómina")}</label></div></fieldset>
+<div class="field"><label for="industry">{t("Industry","Industria")} <span class="req">*</span></label><select id="industry" name="industry" required><option value="" data-es="Elige una industria">Choose an industry</option>{inds}</select></div>
 <div class="field"><label for="role">{t("Role needed","Puesto que necesitas")} <span class="req">*</span></label><select id="role" name="role" required><option value="" data-es="Elige un puesto">Choose a role</option>{roles}</select></div>
 <div class="field"><label for="start">{t("Start date","Fecha de inicio")} <span class="req">*</span></label><input id="start" name="start" type="date" required></div>
+<div class="field"><label for="atype">{t("Assignment type","Tipo de asignación")}</label><select id="atype" name="atype"><option data-es="Temporal">Temporary</option><option data-es="Temporal con opción a contratación">Temp-to-hire</option><option data-es="Contratación directa (buy out)">Buy out</option></select></div>
 <fieldset class="field full"><legend>{t("Extra skills","Habilidades adicionales")}</legend><div class="checks">{skills}</div></fieldset>
 <div class="field"><label for="schedule">{t("Schedule","Horario")}</label><input id="schedule" name="schedule" type="text" placeholder="Mon–Fri, 9 AM–6 PM" data-es-placeholder="Lun–vie, 9 AM–6 PM"></div>
-<div class="field"><label for="atype">{t("Assignment type","Tipo de asignación")}</label><select id="atype" name="atype"><option data-es="Temporal">Temporary</option><option data-es="Temporal con opción a contratación">Temp-to-hire</option><option data-es="Contratación directa (buy out)">Buy out</option></select></div>
 <div class="field"><label for="length">{t("Assignment length","Duración de la asignación")}</label><input id="length" name="length" type="text" placeholder="e.g. 2 weeks" data-es-placeholder="p. ej. 2 semanas"></div>
-<div class="field"><label for="property">{t("Property name","Nombre de la propiedad")} <span class="req">*</span></label><input id="property" name="property" type="text" required autocomplete="organization"></div>
-<div class="field full"><label for="address">{t("Property address","Dirección de la propiedad")}</label><input id="address" name="address" type="text" autocomplete="street-address"></div>
+<div class="field"><label for="company">{t("Company name","Nombre de la empresa")} <span class="req">*</span></label><input id="company" name="company" type="text" required autocomplete="organization"></div>
+<div class="field"><label for="address">{t("Work site address","Dirección del lugar de trabajo")}</label><input id="address" name="address" type="text" autocomplete="street-address"></div>
 <div class="field"><label for="cname">{t("Your name","Tu nombre")} <span class="req">*</span></label><input id="cname" name="cname" type="text" required autocomplete="name"></div>
 <div class="field"><label for="ctitle">{t("Your title","Tu cargo")}</label><input id="ctitle" name="ctitle" type="text" autocomplete="organization-title"></div>
 <div class="field"><label for="email">{t("Email","Correo electrónico")} <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
@@ -570,23 +670,26 @@ def request_form(pre):
 </form>'''
 
 def employers(pre):
-    return page_hero(pre, t("Hire staff","Contratar personal"), t("Staff your apartment community with people who know the work.","Personal para tu comunidad de apartamentos que conoce el trabajo."),
-        t("Leasing agents, managers, maintenance techs, make-ready and porters for apartment communities. Temporary, temp-to-hire or buy out.","Agentes de arrendamiento, gerentes, técnicos de mantenimiento, preparación de unidades y porteros para comunidades de apartamentos. Temporal, temporal con contratación o contratación directa."),
-        'vacant-unit', t("Illustrative scene of a vacant unit.","Escena ilustrativa de una unidad vacía."),
+    return page_hero(pre, t("Hire staff","Contratar personal"), t("Request staff for your team, in the work you do.","Solicite personal para su equipo, en el trabajo que usted hace."),
+        t("Machine operators, warehouse and forklift crews, call center reps, administrative staff, sales reps and apartment community teams. Temporary, temp-to-hire or buy out, plus payrolling services for people you already found.","Operadores de máquinas, personal de almacén y montacargas, representantes de centros de llamadas, personal administrativo, representantes de ventas y equipos para comunidades de apartamentos. Temporal, temporal con contratación o contratación directa, además de servicios de nómina para personas que usted ya encontró."),
+        None, t("The six industries ASAP staffs.","Las seis industrias que atiende ASAP."),
         f'<div class="btn-row"><a class="btn btn--solid" href="#request">{t("Request staff","Solicitar personal")}</a>{call_btn()}</div>{GOV_LINE(pre)}') + f'''
 {trust_section(pre)}
-<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("What you get with every placement","Lo que recibes con cada colocación")}</h2><p class="lede">{t("Apartment staffing specialists since 2010.","Especialistas en personal para apartamentos desde 2010.")}</p></div>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>{t("What you get with every placement","Lo que recibes con cada colocación")}</h2><p class="lede">{t("The same standards in every industry we staff.","Los mismos estándares en cada industria que atendemos.")}</p></div>
 <div class="grid-3">
 <div class="card"><h3>{t("Screened in person","Evaluados en persona")}</h3><p>{t("Every candidate is personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
-<div class="card"><h3>{t("Covered","Cubiertos")}</h3><p>{t("General liability and workers' compensation insurance. Payroll services available.","Seguro de responsabilidad general y compensación laboral. Servicios de nómina disponibles.")}</p></div>
-<div class="card"><h3>{t("Credentialed","Acreditados")}</h3><p>{t("A RealPage Credentialed Vendor, BBB Accredited with an A+ rating.","Proveedor acreditado de RealPage, acreditado por BBB con calificación A+.")}</p></div>
-<div class="card"><h3>{t("Trained","Capacitados")}</h3><p>{t("Leasing and management training classes shaped by real-time client feedback.","Clases de arrendamiento y administración basadas en comentarios de clientes en tiempo real.")}</p></div>
-<div class="card"><h3>{t("Flexible","Flexibles")}</h3><p>{t("Temporary, temp-to-hire or buy out, whatever the property needs.","Temporal, temporal con contratación o contratación directa, según lo que necesite la propiedad.")}</p></div>
+<div class="card"><h3>{t("Covered","Cubiertos")}</h3><p>{t("General liability and workers' compensation insurance.","Seguro de responsabilidad general y compensación laboral.")}</p></div>
+<div class="card"><h3>{t("Payrolling","Servicios de nómina")}</h3><p>{t("Already found the person? ASAP becomes the employer of record and handles pay, payroll taxes, workers' compensation and onboarding paperwork.","¿Ya encontró a la persona? ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.")}</p></div>
+<div class="card"><h3>{t("Credentialed","Acreditados")}</h3><p>{t("BBB Accredited with an A+ rating, a member of the American Staffing Association, and a RealPage Credentialed Vendor.","Acreditada por BBB con calificación A+, miembro de la American Staffing Association y proveedor acreditado de RealPage.")}</p></div>
+<div class="card"><h3>{t("Flexible","Flexibles")}</h3><p>{t("Temporary, temp-to-hire or buy out, whatever your team needs.","Temporal, temporal con contratación o contratación directa, según lo que necesite su equipo.")}</p></div>
 <div class="card"><h3>{t("Clear terms","Términos claros")}</h3><p>{t("4-hour minimum billed per assignment. Cancellations by 6 PM the day before.","Mínimo de 4 horas facturadas por asignación. Cancelaciones antes de las 6 PM del día anterior.")}</p></div>
 </div></div></section>
-<section class="band band--white" id="request"><div class="wrap"><div class="sec-head"><h2>{t("Request staff","Solicitar personal")}</h2><p class="lede">{t("Tell us the role and the property. Your nearest branch picks it up. In a hurry? Call.","Dinos el puesto y la propiedad. Tu sucursal más cercana se encarga. ¿Tienes prisa? Llama.")}</p></div>{request_form(pre)}</div></section>
-<section class="band" id="government"><div class="wrap split"><div><h2>{t("Government contracts","Contratos de gobierno")}</h2>
-<p>{t("ASAP Personnel is registered on SAM.gov for government contracts. Beyond apartments, we staff manufacturing, call center, administrative, sales, warehouse and payrolling roles for government work.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Además de apartamentos, cubrimos puestos de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina para trabajos de gobierno.")}</p>
+<section class="band band--white" id="request"><div class="wrap"><div class="sec-head"><h2>{t("Request staff","Solicitar personal")}</h2><p class="lede">{t("Tell us the industry, the role and the work site, or choose payrolling. Your nearest branch picks it up. In a hurry? Call.","Díganos la industria, el puesto y el lugar de trabajo, o elija servicios de nómina. Su sucursal más cercana se encarga. ¿Tiene prisa? Llame.")}</p></div>{request_form(pre)}</div></section>
+<section class="band" id="apartments"><div class="wrap split"><div><h2>{t("Apartment communities","Comunidades de apartamentos")}</h2>
+<p>{t("Leasing agents, maintenance technicians, make ready and porters, and property and assistant managers for multifamily communities. Skills on request include Tax Credits, HVAC, EPA and CPO. ASAP also runs leasing and management training classes for the apartment industry, shaped by real-time client feedback.","Agentes de arrendamiento, técnicos de mantenimiento, make ready y porteros, y gerentes de propiedad para comunidades multifamiliares. Habilidades a solicitud: créditos fiscales, HVAC, EPA y CPO. ASAP también imparte clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de clientes en tiempo real.")}</p></div>
+<div><a class="btn btn--line" href="?industry=multifamily#request">{t("Request apartment staff","Solicitar personal para apartamentos")}</a></div></div></section>
+<section class="band band--white" id="government"><div class="wrap split"><div><h2>{t("Government contracts","Contratos de gobierno")}</h2>
+<p>{t("ASAP Personnel is registered on SAM.gov for government contracts. For government work, we staff manufacturing, call center, administrative, sales, warehouse and payrolling roles.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Para trabajos de gobierno, cubrimos puestos de manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.")}</p>
 <a class="btn btn--line" href="{pre}government/index.html">{t("More on government contracts","Más sobre contratos de gobierno")}</a></div>
 <ul class="chips">{''.join(f'<li class="chip">{t(a,b)}</li>' for a,b in [("Manufacturing","Manufactura"),("Call center","Centro de llamadas"),("Administrative","Administración"),("Sales","Ventas"),("Warehouse","Almacén"),("Payrolling","Servicios de nómina")])}</ul></div></section>'''
 
@@ -594,7 +697,7 @@ def government(pre):
     roles = [("Manufacturing","Manufactura"),("Call center","Centro de llamadas"),("Administrative","Administración"),("Sales","Ventas"),("Warehouse","Almacén"),("Payrolling","Servicios de nómina")]
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Government contracts","Contratos de gobierno")}</p>
 <h1>{t("Government contracts, staffed with the same care.","Contratos de gobierno, con el mismo cuidado.")}</h1>
-<p class="lede">{t("ASAP Personnel is registered on SAM.gov for government contracts. Apartment communities remain our lead specialty; government work has its own set of roles.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. Las comunidades de apartamentos siguen siendo nuestra especialidad principal; el trabajo de gobierno tiene sus propios puestos.")}</p>
+<p class="lede">{t("ASAP Personnel is registered on SAM.gov for government contracts. Government work has its own set of roles, screened the same way as every placement.","ASAP Personnel está registrada en SAM.gov para contratos de gobierno. El trabajo de gobierno tiene sus propios puestos, evaluados igual que cada colocación.")}</p>
 <div class="btn-row"><a class="btn btn--solid" href="{pre}contact/index.html">{t("Talk to us","Habla con nosotros")}</a>{call_btn()}</div></div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Roles we cover","Puestos que cubrimos")}</h2><p class="lede">{t("For government contracts, ASAP staffs these roles.","Para contratos de gobierno, ASAP cubre estos puestos.")}</p></div>
 <div class="grid-3">{''.join(f'<div class="card"><h3>{t(a,b)}</h3></div>' for a,b in roles)}<div class="card"><h3>{t("Same screening","La misma evaluación")}</h3><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div></div></div></section>
@@ -634,8 +737,8 @@ def about(pre):
             ph = f'<div class="initials" role="img" aria-label="Photo coming soon for {nm}">{ini}<small>{t("Photo coming soon","Foto próximamente")}</small></div>'
         members += f'<li class="member">{ph}<h3>{nm}</h3><p><b>{t(*title)}</b></p><p>{t(*fact)}</p></li>'
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("About","Nosotros")}</p>
-<h1>{t("Apartment staffing is all we do. It has been since 2010.","El personal para apartamentos es lo único que hacemos. Desde 2010.")}</h1>
-<p class="lede">{t("ASAP Personnel matches apartment communities with leasing, office and maintenance staff, from four branches in Texas and Georgia.","ASAP Personnel empareja comunidades de apartamentos con personal de arrendamiento, oficina y mantenimiento, desde cuatro sucursales en Texas y Georgia.")}</p></div></section>
+<h1>{t("People first, in every industry we staff.","Las personas primero, en cada industria que atendemos.")}</h1>
+<p class="lede">{t("ASAP Personnel staffs manufacturing, warehouse and distribution, call center, administrative and office, sales and apartment community teams, and offers payrolling services, from four branches in Texas and Georgia.","ASAP Personnel cubre personal para manufactura, almacén y distribución, centros de llamadas, administración y oficina, ventas y comunidades de apartamentos, y ofrece servicios de nómina, desde cuatro sucursales en Texas y Georgia.")}</p></div></section>
 <section class="band band--ink"><div class="wrap">{founder(pre, True)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("The credentials behind the name","Las credenciales detrás del nombre")}</h2><p class="lede">{t("Each one took work to earn, and Evelyn is proud of every one.","Cada una costó trabajo, y Evelyn está orgullosa de todas.")}</p></div>
 {badges(pre)}
@@ -643,7 +746,7 @@ def about(pre):
 <div><h3>{t("Woman-owned, for over 10 years","Propiedad de una mujer, por más de 10 años")}</h3><p>{t("ASAP is a Certified Woman-Owned Business and has held that certification for over 10 years. Evelyn Touchette is a woman minority business owner.","ASAP es una empresa certificada propiedad de una mujer y ha mantenido esa certificación por más de 10 años. Evelyn Touchette es una empresaria de una minoría.")}</p>
 <h3>{t("BBB Accredited, A+","Acreditada por BBB, A+")}</h3><p>{t("BBB Accredited Business since August 11, 2014, rated A+.","Negocio acreditado por BBB desde el 11 de agosto de 2014, con calificación A+.")} <a href="{BBB}" rel="noopener">{t("See the BBB profile","Ver el perfil de BBB")}</a></p></div>
 <div><h3>{t("Credentialed and registered","Acreditada y registrada")}</h3><p>{t("A RealPage Credentialed Vendor, a member of the American Staffing Association, and registered on SAM.gov for government contracts.","Proveedor acreditado de RealPage, miembro de la American Staffing Association y registrada en SAM.gov para contratos de gobierno.")}</p>
-<h3>{t("Part of the apartment community","Parte de la comunidad de apartamentos")}</h3><p>{t("Supplier member of the Apartment Association of Greater Dallas since 2020, supplier partner of the Fort Worth Apartment Association, and listed in the Houston Apartment Association buyers guide.","Miembro proveedor de la Apartment Association of Greater Dallas desde 2020, socio proveedor de la Fort Worth Apartment Association y en la guía de compradores de la Houston Apartment Association.")}</p>
+<h3>{t("Apartment industry associations","Asociaciones de la industria de apartamentos")}</h3><p>{t("Supplier member of the Apartment Association of Greater Dallas since 2020, supplier partner of the Fort Worth Apartment Association, and listed in the Houston Apartment Association buyers guide.","Miembro proveedor de la Apartment Association of Greater Dallas desde 2020, socio proveedor de la Fort Worth Apartment Association y en la guía de compradores de la Houston Apartment Association.")}</p>
 <p class="small">{t("ASAP Personnel® is a registered trademark.","ASAP Personnel® es una marca registrada.")}</p></div></div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>{t("The team","El equipo")}</h2><p class="lede">{t("The people who interview, match and take care of every placement.","Las personas que entrevistan, emparejan y cuidan cada colocación.")}</p></div><ul class="team">{members}</ul></div></section>'''
 
@@ -652,7 +755,7 @@ def locations(pre):
     for k in ['dallas','midcities','houston','atlanta']:
         cards += f'<div class="card">{branch_panel(k, pre)}</div>'
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Locations","Sucursales")}</p>
-<h1>{t("Four branches serving apartment communities.","Cuatro sucursales al servicio de comunidades de apartamentos.")}</h1>
+<h1>{t("Four branches serving employers and job seekers.","Cuatro sucursales al servicio de empleadores y candidatos.")}</h1>
 <p class="lede">{t("Dallas, Fort Worth / Mid-Cities, Houston and The Woodlands, and Atlanta. Open Monday to Friday, 8:00 AM to 5:00 PM. Expanding across the rest of Texas and into Georgia.","Dallas, Fort Worth / Mid-Cities, Houston y The Woodlands, y Atlanta. Abiertas de lunes a viernes, de 8:00 AM a 5:00 PM. Creciendo por el resto de Texas y hacia Georgia.")}</p></div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Find your branch","Encuentra tu sucursal")}</h2><p class="lede">{t("Pick your area and we pair it with the branch that serves it.","Elige tu área y la emparejamos con la sucursal que la atiende.")}</p></div>{areas_block(pre)}</div></section>
 <section class="band"><div class="wrap"><h2>{t("All branches","Todas las sucursales")}</h2><div class="grid-2" style="margin-top:24px">{cards}</div></div></section>'''
@@ -692,8 +795,8 @@ def blog(pre):
         else:
             items += f'<li class="card"><h3>{t(en,es)}</h3><p class="small">{t("From the ASAP blog archive.","Del archivo del blog de ASAP.")}</p></li>'
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / Blog</p>
-<h1>{t("Notes from the apartment industry.","Notas de la industria de apartamentos.")}</h1>
-<p class="lede">{t("Seasons, skills and careers, from a team that knows apartment communities best.","Temporadas, habilidades y carreras, de un equipo que conoce mejor que nadie las comunidades de apartamentos.")}</p></div></section>
+<h1>{t("Staffing and career notes.","Notas de personal y carreras.")}</h1>
+<p class="lede">{t("Careers, skills and seasons, from the ASAP team. The recent posts below come from our apartment communities work; notes on other industries will join them.","Carreras, habilidades y temporadas, del equipo de ASAP. Las publicaciones recientes vienen de nuestro trabajo con comunidades de apartamentos; pronto se sumarán notas de otras industrias.")}</p></div></section>
 <section class="band band--white"><div class="wrap"><ul class="post-list">{items}</ul>
 <p class="note" style="margin-top:20px">{t("Placeholder: the other articles move over from the current site at launch.","Marcador: los demás artículos se migran del sitio actual en el lanzamiento.")}</p></div></section>'''
 
@@ -712,13 +815,14 @@ def article(pre):
 <p>{t("Properties often ask for bilingual staff and for experience with tax credit communities in the office. On the maintenance side, HVAC, EPA certification and CPO (pool operator) certification are frequent requests.","Las propiedades suelen pedir personal bilingüe y experiencia con comunidades de créditos fiscales en la oficina. En mantenimiento, se piden con frecuencia HVAC, certificación EPA y certificación CPO (operador de piscinas).")}</p>
 <h2>{t("Training","Capacitación")}</h2>
 <p>{t("ASAP runs leasing and management training classes for the apartment industry, based on real-time feedback from clients. Leasing classes are held the First Thursday of the Month.","ASAP imparte clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de clientes en tiempo real. Las clases de arrendamiento son el primer jueves de cada mes.")}</p>
-<div class="btn-row" style="margin-top:28px"><a class="btn btn--solid" href="{pre}job-seekers/index.html#jobs">{t("See roles and apply","Ver puestos y aplicar")}</a>{call_btn()}</div>
+<p class="note" style="margin-top:28px">{t("ASAP also places people in manufacturing, warehouse, call center, administrative and sales jobs.","ASAP también coloca personas en empleos de manufactura, almacén, centros de llamadas, administración y ventas.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p>
+<div class="btn-row" style="margin-top:20px"><a class="btn btn--solid" href="{pre}job-seekers/index.html#jobs">{t("See roles and apply","Ver puestos y aplicar")}</a>{call_btn()}</div>
 </div></section></article>'''
 
 def contact(pre):
     cards = ''.join(f'<div class="card">{branch_panel(k, pre)}</div>' for k in ['dallas','midcities','houston','atlanta'])
     return f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="{pre}index.html">{t("Home","Inicio")}</a> / {t("Contact","Contacto")}</p>
-<h1>{t("Talk to the branch nearest your apartment community.","Habla con la sucursal más cercana a tu comunidad de apartamentos.")}</h1>
+<h1>{t("Talk to the branch nearest you.","Habla con la sucursal más cercana.")}</h1>
 <p class="lede">{t("Calling is fastest. Mon–Fri, 8:00 AM–5:00 PM.","Llamar es lo más rápido. Lun–vie, 8:00 AM–5:00 PM.")}</p><div class="btn-row">{call_btn(cls="btn btn--solid")}<a class="btn btn--line" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a></div></div></section>
 <section class="band band--white"><div class="wrap grid-2"><div>
 <h2>{t("Send a message","Envía un mensaje")}</h2>
@@ -726,7 +830,7 @@ def contact(pre):
 <div class="field"><label for="c-name">{t("Name","Nombre")} <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="c-phone">{t("Phone","Teléfono")} <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
 <div class="field full"><label for="c-email">{t("Email","Correo electrónico")}</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
-<div class="field full"><label for="c-about">{t("I am","Soy")}</label><select id="c-about" name="about"><option data-es="Una propiedad que busca personal">A property looking for staff</option><option data-es="Una persona que busca empleo">Someone looking for work</option><option data-es="Un empleado actual de ASAP">A current ASAP employee</option><option data-es="Interesado en contratos de gobierno">Interested in government contracts</option></select></div>
+<div class="field full"><label for="c-about">{t("I am","Soy")}</label><select id="c-about" name="about"><option data-es="Un empleador">An employer</option><option data-es="Un empleador interesado en servicios de nómina">An employer interested in payrolling services</option><option data-es="Una persona que busca empleo">Someone looking for work</option><option data-es="Un empleado actual de ASAP">A current ASAP employee</option><option data-es="Interesado en contratos de gobierno">Interested in government contracts</option></select></div>
 <div class="field full"><label for="c-msg">{t("Message","Mensaje")}</label><textarea id="c-msg" name="msg"></textarea></div>
 <div class="full"><label class="consent"><input type="checkbox" name="sms"><span>{t(SMS, SMS_ES)}</span></label></div>
 <div class="full"><button class="btn btn--solid" type="submit">{t("Send message","Enviar mensaje")}</button></div></div>
@@ -742,18 +846,18 @@ def privacy(pre):
 <div class="card" style="border-style:dashed"><p><b>{t("Placeholder:","Marcador:")}</b> {t("the full privacy policy text will be supplied by ASAP Personnel before launch.","el texto completo de la política de privacidad lo proporcionará ASAP Personnel antes del lanzamiento.")}</p></div>
 <p style="margin-top:24px">{t("Questions? Call 972-432-6667, Mon–Fri, 8:00 AM–5:00 PM.","¿Preguntas? Llama al 972-432-6667, lun–vie, 8:00 AM–5:00 PM.")}</p></div></section>'''
 
-D = ("ASAP Personnel: staffing for apartment communities, manufacturing, call centers, admin, sales, warehouse and payrolling in Dallas, Fort Worth, Houston and Atlanta. Since 2010.",
-     "ASAP Personnel: personal para comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas, almacén y nómina en Dallas, Fort Worth, Houston y Atlanta. Desde 2010.")
-page('', ('ASAP Personnel | Apartment staffing and more, matched person to place','ASAP Personnel | Personal para apartamentos y más, la persona indicada para cada lugar'), D, 'home', home, '\n<script src="assets/js/film.js" defer></script>\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
-page('industries', ('Industries we staff | ASAP Personnel','Industrias que atendemos | ASAP Personnel'), ('Apartment communities, manufacturing, call centers, administrative, sales, warehouse and payrolling services. Staffing by ASAP Personnel since 2010.','Comunidades de apartamentos, manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina. Personal de ASAP Personnel desde 2010.'), 'industries', industries)
-page('job-seekers', ('Find work | ASAP Personnel','Buscar empleo | ASAP Personnel'), ('Leasing, office and maintenance jobs at apartment communities, and more. Apply on the ASAP job board.','Empleos de arrendamiento, oficina y mantenimiento en comunidades de apartamentos, y más. Postúlate en la bolsa de trabajo de ASAP.'), 'job-seekers', job_seekers)
-page('employers', ('Hire staff | ASAP Personnel','Contratar personal | ASAP Personnel'), ('Request leasing, office and maintenance staff for your apartment community, or staff for manufacturing, call center, administrative, sales and warehouse roles.','Solicita personal de arrendamiento, oficina y mantenimiento para tu comunidad de apartamentos, o personal de manufactura, centros de llamadas, administración, ventas y almacén.'), 'employers', employers)
-page('government', ('Government contracts | ASAP Personnel','Contratos de gobierno | ASAP Personnel'), ('ASAP Personnel is registered on SAM.gov for government contracts.','ASAP Personnel está registrada en SAM.gov para contratos de gobierno.'), 'government', government)
-page('about', ('About and team | ASAP Personnel','Nosotros y equipo | ASAP Personnel'), ('Apartment staffing specialists since 2010, and more. Meet Evelyn Touchette and the ASAP team.','Especialistas en personal para apartamentos desde 2010, y más. Conoce a Evelyn Touchette y al equipo de ASAP.'), 'about', about)
-page('locations', ('Locations | ASAP Personnel','Sucursales | ASAP Personnel'), ('ASAP Personnel branches in Addison, Arlington, Houston and Atlanta.','Sucursales de ASAP Personnel en Addison, Arlington, Houston y Atlanta.'), 'locations', locations)
+D = ("ASAP Personnel staffs manufacturing, warehouse, call center, administrative, sales and apartment community teams, and offers payrolling services, in Dallas, Fort Worth, Houston, The Woodlands and Atlanta.",
+     "ASAP Personnel cubre personal para manufactura, almacenes, centros de llamadas, administración, ventas y comunidades de apartamentos, y ofrece servicios de nómina, en Dallas, Fort Worth, Houston, The Woodlands y Atlanta.")
+page('', ('ASAP Personnel | Staffing agency in Dallas, Fort Worth, Houston and Atlanta','ASAP Personnel | Agencia de personal en Dallas, Fort Worth, Houston y Atlanta'), D, 'home', home, '\n<script src="assets/js/film.js" defer></script>\n<script src="assets/js/match.js" defer></script>\n<script src="assets/js/creds.js" defer></script>')
+page('industries', ('Industries we staff | ASAP Personnel','Industrias que atendemos | ASAP Personnel'), ('Manufacturing, warehouse and distribution, call centers, administrative and office, sales and apartment communities, plus payrolling services. Staffing by ASAP Personnel.','Manufactura, almacén y distribución, centros de llamadas, administración y oficina, ventas y comunidades de apartamentos, además de servicios de nómina. Personal de ASAP Personnel.'), 'industries', industries)
+page('job-seekers', ('Find work | ASAP Personnel','Buscar empleo | ASAP Personnel'), ('Find jobs in manufacturing, warehouses, call centers, offices, sales and apartment communities in Dallas, Fort Worth, Houston, The Woodlands and Atlanta. Apply on the ASAP job board.','Encuentra empleos en manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos en Dallas, Fort Worth, Houston, The Woodlands y Atlanta. Postúlate en la bolsa de trabajo de ASAP.'), 'job-seekers', job_seekers)
+page('employers', ('Request staff | ASAP Personnel','Solicitar personal | ASAP Personnel'), ('Request staff for manufacturing, warehouse, call center, administrative, sales and apartment community roles, or payrolling services for people you already found.','Solicite personal para manufactura, almacén, centros de llamadas, administración, ventas y comunidades de apartamentos, o servicios de nómina para personas que usted ya encontró.'), 'employers', employers)
+page('government', ('Government contracts | ASAP Personnel','Contratos de gobierno | ASAP Personnel'), ('ASAP Personnel is registered on SAM.gov for government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling roles.','ASAP Personnel está registrada en SAM.gov para contratos de gobierno: manufactura, centros de llamadas, administración, ventas, almacén y servicios de nómina.'), 'government', government)
+page('about', ('About and team | ASAP Personnel','Nosotros y equipo | ASAP Personnel'), ('ASAP Personnel staffs manufacturing, warehouse, call center, office, sales and apartment community teams, and offers payrolling. Meet Evelyn Touchette and the ASAP team.','ASAP Personnel cubre personal de manufactura, almacén, centros de llamadas, oficina, ventas y comunidades de apartamentos, y ofrece nómina. Conoce a Evelyn Touchette y al equipo de ASAP.'), 'about', about)
+page('locations', ('Locations | ASAP Personnel','Sucursales | ASAP Personnel'), ('ASAP Personnel staffing branches in Addison (Dallas), Arlington (Mid-Cities), Houston and Atlanta, serving employers and job seekers.','Sucursales de ASAP Personnel en Addison (Dallas), Arlington (Mid-Cities), Houston y Atlanta, al servicio de empleadores y candidatos.'), 'locations', locations)
 page('current-employees', ('Current employees | ASAP Personnel','Empleados actuales | ASAP Personnel'), ('Time sheet, employee login, paystub portal, app and referrals.','Hoja de horas, acceso de empleados, portal de talones de pago, app y recomendaciones.'), 'current-employees', current_employees)
-page('blog', ('Blog | ASAP Personnel','Blog | ASAP Personnel'), ('Notes from the apartment industry.','Notas de la industria de apartamentos.'), 'blog', blog)
-page('blog/starting-a-new-career', ('Starting a New Career in the Apartment Industry | ASAP Personnel','Empezar una nueva carrera en la industria de apartamentos | ASAP Personnel'), ('How a newcomer finds a way into apartment industry work.','Cómo una persona nueva encuentra su camino en la industria de apartamentos.'), 'blog', article)
-page('contact', ('Contact | ASAP Personnel','Contacto | ASAP Personnel'), ('Call or message the ASAP Personnel branch nearest you.','Llama o escribe a la sucursal de ASAP Personnel más cercana.'), 'contact', contact)
+page('blog', ('Blog | ASAP Personnel','Blog | ASAP Personnel'), ('Staffing and career notes from ASAP Personnel.','Notas de personal y carreras de ASAP Personnel.'), 'blog', blog)
+page('blog/starting-a-new-career', ('Starting a New Career in the Apartment Industry | ASAP Personnel','Empezar una nueva carrera en la industria de apartamentos | ASAP Personnel'), ('How a newcomer finds a way into apartment industry work, from the ASAP Personnel blog.','Cómo una persona nueva encuentra su camino en la industria de apartamentos, del blog de ASAP Personnel.'), 'blog', article)
+page('contact', ('Contact | ASAP Personnel','Contacto | ASAP Personnel'), ('Call or message the ASAP Personnel branch nearest you: staffing and payrolling in Dallas, Fort Worth, Houston, The Woodlands and Atlanta.','Llama o escribe a la sucursal de ASAP Personnel más cercana: personal y nómina en Dallas, Fort Worth, Houston, The Woodlands y Atlanta.'), 'contact', contact)
 page('privacy', ('Privacy and SMS terms | ASAP Personnel','Privacidad y términos de SMS | ASAP Personnel'), ('ASAP Personnel privacy and SMS terms.','Privacidad y términos de SMS de ASAP Personnel.'), '', privacy)
 print('built')

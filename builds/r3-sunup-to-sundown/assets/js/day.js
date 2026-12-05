@@ -1,4 +1,8 @@
-/* Sunup to Sundown, round 3: the day at the property (signature scroll effect).
+/* Sunup to Sundown: the day (signature scroll effect). Round 4: one day across every industry ASAP staffs.
+   The hours come from the markup (data-at / data-h on each .beat, built from DAY in _source/build/content.mjs).
+   Hours with footage scrub a webp frame sequence (assets/film/<clip>/{d,m}/NN.webp); hours without footage open a
+   typographic window (.film-card). The apartment aerial is only shown around the apartment hours
+   (data-apt-from / data-apt-to on .photos); the rest of the day plays over a neutral sky with the sun on its arc.
    GSAP + ScrollTrigger pin the stage; one scrubbed proxy (0..1) drives the clock, the sun on its
    arc, the sky, the photo colour grade, the hour-by-hour photo crossfades and the text plates,
    so it plays forward and backward on touch, wheel, trackpad and keyboard.
@@ -25,9 +29,21 @@
   var films = [].slice.call(stage.querySelectorAll('.film'));
   var caps = [].slice.call(stage.querySelectorAll('.film-cap'));
   var base = stage.querySelector('.shot.base img');
+  var frameCap = stage.querySelector('.frame-cap');
+  var hzSun = stage.querySelector('.hz-sun');
+  var aptFrom = photos ? parseFloat(photos.getAttribute('data-apt-from')) : NaN;
+  var aptTo = photos ? parseFloat(photos.getAttribute('data-apt-to')) : NaN;
 
-  // scroll progress -> clock hour
-  var A = [[0, 6.3], [.16, 7.0], [.32, 9.0], [.48, 11.0], [.64, 14.0], [.80, 16.0], [1, 19.6]];
+  // scroll progress -> clock hour, read from the beats (data-at, data-h)
+  var A = beats.map(function (b) { return [parseFloat(b.getAttribute('data-at')), parseFloat(b.getAttribute('data-h'))]; })
+    .filter(function (x) { return !isNaN(x[0]) && !isNaN(x[1]); }).sort(function (x, y) { return x[0] - y[0]; });
+  // spacing between hours sets how long each plate and window stays open
+  var GAP = 1;
+  for (var gi = 1; gi < A.length - 1; gi++) GAP = Math.min(GAP, A[gi + 1][0] - A[gi][0]);
+  if (GAP >= 1) GAP = 0.16;
+  var P_IN = GAP * 0.31, P_OUT = GAP * 0.47;   // text plates: fully open within P_IN of their hour, shut by P_OUT
+  var F_IN = GAP * 0.28, F_OUT = GAP * 0.47;   // footage / typographic windows
+  var FIRST = A.length > 1 ? A[1][0] : 0.16;
   function sm(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   function hourAt(p) {
     if (p <= 0) return A[0][1];
@@ -84,6 +100,11 @@
     }
     if (sweep) { sweep.style.setProperty('--ang', (90 + t * 180).toFixed(1) + 'deg'); sweep.style.opacity = (h > 19 ? .3 : 1).toString(); }
     if (glow) { glow.style.setProperty('--gx', (t * 100).toFixed(2) + '%'); glow.style.setProperty('--gy', (70 - Math.sin(Math.PI * t) * 58).toFixed(2) + '%'); glow.style.opacity = (h > 19 ? .25 : .85).toString(); }
+    if (hzSun) {
+      hzSun.setAttribute('cx', (100 + Math.cos(a) * 80).toFixed(2));
+      hzSun.setAttribute('cy', (100 - Math.sin(a) * 80).toFixed(2));
+      hzSun.classList.toggle('moon', h > 19);
+    }
     stage.classList.toggle('night', h > 18.6);
   }
 
@@ -107,6 +128,7 @@
     f._n = parseInt(f.getAttribute('data-n') || '0', 10);
     f._c = f.querySelector('canvas');
     f._frames = [];
+    f._cap = f._clip ? stage.querySelector('.film-cap[data-at="' + f.getAttribute('data-at') + '"]') : null;
   });
   var filmBase = (document.querySelector('link[href*="assets/css/site.css"]') || {}).getAttribute ? document.querySelector('link[href*="assets/css/site.css"]').getAttribute('href').replace('assets/css/site.css', '') : '';
   // nothing of the film is fetched until the visitor starts the day, so it never competes with the first screen
@@ -148,6 +170,12 @@
     g.globalAlpha = 1; cover(a);
     if (b && b !== a && k > 0.02) { g.globalAlpha = k; cover(b); g.globalAlpha = 1; }
   }
+  function loadBase() {
+    if (!base || base._loaded) return;
+    base._loaded = true;
+    if (base.getAttribute('data-srcset')) base.srcset = base.getAttribute('data-srcset');
+    base.src = base.getAttribute('data-src');
+  }
   var proxy = { p: 0 };
   function measure() { W = stage.clientWidth; H = stage.clientHeight; mobile = W < 760; }
   measure();
@@ -158,19 +186,26 @@
     var c = fmt(h);
     if (clockT) { clockT.textContent = c[0]; clockM.textContent = c[1]; }
     if (bar) bar.style.setProperty('--p', p.toFixed(4));
-    stage.classList.toggle('at-hero', p < 0.05);
+    stage.classList.toggle('at-hero', p < FIRST * 0.4);
 
-    // the property: one aerial, graded by hour, with a slow timelapse drift across the whole day
+    // the apartment aerial: only around the apartment hours, over the neutral sky the rest of the day
+    var apt = 0;
+    if (!isNaN(aptFrom)) {
+      apt = sm(aptFrom - P_OUT - 0.02, aptFrom - P_IN, p) * (1 - sm(aptTo + P_IN, aptTo + P_OUT + 0.02, p));
+      if (p > aptFrom - 0.2) loadBase();
+    }
+    if (photos) photos.style.opacity = apt.toFixed(3);
+    if (frameCap) { frameCap.style.opacity = apt.toFixed(3); frameCap.style.visibility = apt > 0.01 ? 'visible' : 'hidden'; }
     if (base) base.style.transform = 'scale(' + (1.12 - 0.1 * p).toFixed(4) + ') translate(' + ((0.5 - p) * 2.4).toFixed(2) + '%,' + ((p - 0.5) * 1.2).toFixed(2) + '%)';
 
     // footage windows open softly at their hour and scrub through their frames while it passes
-    films.forEach(function (f, i) {
-      var d = Math.abs(p - f._at), o = 1 - sm(0.045, 0.075, d);
-      if (d < 0.2 && p > 0.004) loadFilm(f);
+    films.forEach(function (f) {
+      var d = Math.abs(p - f._at), o = 1 - sm(F_IN, F_OUT, d);
+      if (f._clip && d < 0.2 && p > 0.004) loadFilm(f);
       f.style.setProperty('--o', o.toFixed(3));
       f.classList.toggle('on', o > 0.005);
-      if (o > 0.005 && f._clip) drawFilm(f, sm(f._at - 0.075, f._at + 0.075, p));
-      var cp = caps[i];
+      if (o > 0.005 && f._clip) drawFilm(f, sm(f._at - F_OUT, f._at + F_OUT, p));
+      var cp = f._cap;
       if (cp) {
         var co = sm(0.82, 1, o);
         cp.classList.toggle('on', co > 0.01);
@@ -180,16 +215,16 @@
 
     // phones: the frame rests under the hero plate, then rises to the top as the day begins
     if (frame && mobile) {
-      var heroK = 1 - sm(0.02, 0.1, p);
+      var heroK = 1 - sm(FIRST * 0.15, FIRST * 0.6, p);
       var drop = Math.max(0, H - frame.offsetHeight - 24 - 12);
       frame.style.transform = 'translateY(' + (drop * heroK).toFixed(1) + 'px)';
     } else if (frame) frame.style.transform = '';
 
     beats.forEach(function (b) {
       var at = parseFloat(b.getAttribute('data-at')), o, dir;
-      if (b.classList.contains('beat-hero')) { o = 1 - sm(0.025, 0.07, p); dir = -1; }
+      if (b.classList.contains('beat-hero')) { o = 1 - sm(FIRST - P_OUT - GAP * 0.2, FIRST - P_OUT, p); dir = -1; }
       else if (at >= 1) { o = sm(0.925, 0.96, p); dir = 1; }
-      else { o = 1 - sm(0.05, 0.075, Math.abs(p - at)); dir = p < at ? 1 : -1; }
+      else { o = 1 - sm(P_IN, P_OUT, Math.abs(p - at)); dir = p < at ? 1 : -1; }
       var plate = b._p || (b._p = b.querySelector('.plate'));
       var cut = ((1 - o) * 100).toFixed(2);
       if (plate) plate.style.clipPath = o >= 0.999 ? 'none' : (dir > 0 ? 'inset(' + cut + '% 0 0 0 round 18px)' : 'inset(0 0 ' + cut + '% 0 round 18px)');
@@ -209,7 +244,7 @@
     p: 1, ease: 'none',
     onUpdate: function () { render(proxy.p); },
     scrollTrigger: {
-      trigger: day, start: function () { var hd = document.querySelector('.site-head'); return 'top ' + (hd ? hd.offsetHeight : 0) + 'px'; }, end: function () { return '+=' + Math.round(window.innerHeight * (mobile ? 4.2 : 3.8)); },
+      trigger: day, start: function () { var hd = document.querySelector('.site-head'); return 'top ' + (hd ? hd.offsetHeight : 0) + 'px'; }, end: function () { return '+=' + Math.round(window.innerHeight * (mobile ? 6.2 : 5.6)); },
       pin: stage, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
       onRefresh: function () { measure(); render(proxy.p); }
     }

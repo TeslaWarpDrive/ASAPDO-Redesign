@@ -31,7 +31,8 @@ def wrap(d,t,x,y,mw,f,col):
     d.text((x,yy),line,font=f,fill=col)
 def plate(W,H,S,title=True,og=False):
     im=Image.new('RGB',(W*S,H*S),(255,255,255));d=ImageDraw.Draw(im)
-    roles=['Manager','Assistant Manager','Leasing Agent','Receptionist','Lead Maintenance','General Maintenance','Make Ready','Porter / Groundskeeper']
+    # round 4: eight seats across industries (plant and warehouse, office, phones and sales, apartment communities)
+    roles=['Machine Operator','Warehouse Associate','Forklift Operator','Administrative Assistant','Call Center Rep','Sales Representative','Leasing Agent','Maintenance Technician']
     filled=[1,1,1,1,1,0,0,0] if not og else [1,1,1,1,1,1,0,0]
     cols=4; gx=(W*0.505 if og else W*0.08)*S; gy=(H*0.34 if og else H*0.36)*S
     cw=(W*(0.103 if og else 0.19))*S; ch=cw*(0.95 if og else 0.62); gap=cw*0.12
@@ -73,7 +74,7 @@ def plate(W,H,S,title=True,og=False):
 W,H,S=1600,1000,2
 im,d=plate(W,H,S)
 d.text((128*S,110*S),'Every seat filled',font=disp(76*S),fill=NAVY)
-d.text((132*S,206*S),'Plate 1. Eight on-site roles, five filled from the nearest branch.',font=body(22*S),fill=SLATE)
+d.text((132*S,206*S),'Plate 1. Eight seats across industries, five filled from the nearest branch.',font=body(22*S),fill=SLATE)
 im.resize((W,H),Image.LANCZOS).save(sys.argv[1]+'/seat-study.png',optimize=True)
 # 2) OG image 1200x630
 W,H,S=1200,630,2
@@ -82,9 +83,10 @@ logo=Image.open('../../assets/brand/asap-logo.png').convert('RGBA')
 lw=300*S; logo=logo.resize((lw,int(lw*513/1420)),Image.LANCZOS)
 im.paste(logo,(56*S,56*S),logo)
 d.text((56*S,220*S),'Every seat on',font=disp(60*S),fill=NAVY)
-d.text((56*S,286*S),'your apartment',font=disp(60*S),fill=NAVY)
-d.text((56*S,352*S),'team, filled.',font=disp(60*S),fill=NAVY)
-d.text((58*S,438*S),'Apartment staffing only, since 2010.',font=body(19*S),fill=SLATE)
+d.text((56*S,286*S),'your team,',font=disp(60*S),fill=NAVY)
+d.text((56*S,352*S),'filled.',font=disp(60*S),fill=NAVY)
+# round 4: multi-industry line (manufacturing, warehouse, call center, office, sales, apartments + payrolling)
+wrap(d,'Manufacturing, warehouse, call center, office, sales and apartment staffing, plus payrolling.',58*S,432*S,470*S,body(19*S),SLATE)
 # round 3: the credential line, set as quiet outlined tags along the foot of the plate
 x=56*S
 for t in ['BBB Accredited Business, A+','Certified Woman-Owned Business','Registered on SAM.gov','RealPage Credentialed Vendor']:

@@ -1,4 +1,4 @@
-/* Split-screen film. Property side and candidate side are scrubbed by scroll (all-intra clips, so seeking is exact both ways),
+/* Split-screen film (an industry example; Round 4: apartment communities). Workplace side and people side are scrubbed by scroll (all-intra clips, so seeking is exact both ways),
    then the halves slide onto the brass seam and join as the Placed card locks. Pure function of scroll position.
    Reduced motion / no JS: the joined frame with stills. Clips load only when the section is near, and never on Save-Data. */
 (function(){
@@ -6,8 +6,8 @@
   var root=document.documentElement,RMQ=window.matchMedia('(prefers-reduced-motion: reduce)');
   function reduced(){return RMQ.matches||root.classList.contains('rm')}
   var track=sec.querySelector('.film-track'),stage=sec.querySelector('.film-stage'),frame=sec.querySelector('.film-frame'),seam=sec.querySelector('.film-seam');
-  var halves=[].slice.call(sec.querySelectorAll('.film-half')).map(function(h){return{el:h,side:h.dataset.side,still:h.querySelector('.film-still'),vid:h.querySelector('.film-vid'),ch:[].slice.call(h.querySelectorAll('.film-ch li')),ready:false,dur:0}});
-  var CH={left:[0,1.3,2.75],right:[0,3.2,4.1]};
+  /* chapter cut times (seconds) come from data-cuts on each half, so other industries' footage can bring its own */
+  var halves=[].slice.call(sec.querySelectorAll('.film-half')).map(function(h){return{el:h,side:h.dataset.side,cuts:(h.dataset.cuts||'0').split(',').map(Number),still:h.querySelector('.film-still'),vid:h.querySelector('.film-vid'),ch:[].slice.call(h.querySelectorAll('.film-ch li')),ready:false,dur:0}});
   var live=false,loaded=false,ticking=false,phone=false;
   function cl(x){return x<0?0:x>1?1:x}function sm(x){x=cl(x);return x*x*(3-2*x)}
   function size(){return phone?'sm':'lg'}
@@ -21,7 +21,7 @@
     halves.forEach(function(h){
       var d=h.dur||7.2,tm=s*(d-0.06);
       if(h.ready&&Math.abs(h.vid.currentTime-tm)>0.03){try{h.vid.currentTime=tm}catch(e){}}
-      var cut=CH[h.side],idx=0;for(var i=0;i<cut.length;i++)if(tm>=cut[i])idx=i;
+      var cut=h.cuts,idx=0;for(var i=0;i<cut.length;i++)if(tm>=cut[i])idx=i;
       h.ch.forEach(function(li,i){li.classList.toggle('on',i===idx)});
     });
   }

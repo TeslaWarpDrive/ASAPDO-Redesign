@@ -1,7 +1,7 @@
 // Round 3 rev 2: scrub the credentials showcase forward and back. node sc-check.mjs <width[xheight]> <outprefix> [page] [rm]
 import puppeteer from 'puppeteer-core';
 const [, , wh, out, pg = 'index.html', rm] = process.argv; const [w, hh] = wh.split('x'); const mob = +w < 600;
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: process.env.CHROME ? ['--no-sandbox'] : [] });
 const p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
 if (rm) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 await p.setViewport({ width: +w, height: +hh || (mob ? 844 : 900), isMobile: mob, hasTouch: mob });

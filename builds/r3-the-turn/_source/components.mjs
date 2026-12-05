@@ -11,63 +11,80 @@ export function heroButtons(root) {
 </div>`;
 }
 
-// ---------- proof bento
+// ---------- proof bento (round 4: general employer reasons, every industry)
 export function bento() {
   return `<section class="paper sec bento-sec" aria-labelledby="proof-h">
   <div class="wrap">
-    <h2 id="proof-h" class="h-sec">${t('Why property teams call ASAP first.', 'Por qué los equipos de propiedades llaman primero a ASAP.')}</h2>
+    <h2 id="proof-h" class="h-sec">${t('Why employers call ASAP first.', 'Por qué los empleadores llaman primero a ASAP.')}</h2>
     <div class="bento" data-spotlight>
       <article class="tile tile-wide tile-ink">
         <p class="tile-big">2010</p>
-        <h3>${t('Apartment staffing since 2010', 'Personal para apartamentos desde 2010')}</h3>
-        <p>${t('Apartment and multifamily communities are our lead specialty, and have been since 2010.', 'Las comunidades de apartamentos y multifamiliares son nuestra especialidad principal desde 2010.')}</p>
+        <h3>${t('Staffing since 2010', 'Personal desde 2010')}</h3>
+        <p>${t('Manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. One team, one phone number.', 'Manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Un equipo, un número de teléfono.')}</p>
+      </article>
+      <article class="tile">
+        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><circle cx="16" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 33c1.5-6.5 6-10 11-10s9.5 3.5 11 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M27 17l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>${t('Every candidate personally interviewed', 'Cada candidato entrevistado en persona')}</h3>
+        <p>${t('Each person is interviewed and evaluated by our team before they start at your workplace.', 'Nuestro equipo entrevista y evalúa a cada persona antes de que empiece en su lugar de trabajo.')}</p>
       </article>
       <article class="tile">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 8-5.6 14.2-13 17-7.4-2.8-13-9-13-17V9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 20l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>${t('RealPage Credentialed Vendor', 'Proveedor acreditado por RealPage')}</h3>
-        <p>${t('Vendor credentialing your compliance team already uses.', 'La acreditación de proveedores que su equipo de cumplimiento ya usa.')}</p>
-      </article>
-      <article class="tile">
-        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h28M12 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>${t('Insured, with payroll handled', 'Asegurados y con nómina incluida')}</h3>
-        <p>${t('General liability and workers’ compensation insurance. We run payroll for every placement.', 'Seguro de responsabilidad general y de compensación laboral. Nosotros manejamos la nómina de cada asignación.')}</p>
+        <h3>${t('Insured', 'Asegurados')}</h3>
+        <p>${t('We carry general liability and workers’ compensation insurance, and run payroll for every placement.', 'Contamos con seguro de responsabilidad general y de compensación laboral, y manejamos la nómina de cada asignación.')}</p>
       </article>
       <article class="tile tile-wide">
-        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><circle cx="16" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 33c1.5-6.5 6-10 11-10s9.5 3.5 11 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M27 17l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>${t('Every candidate personally interviewed', 'Cada candidato entrevistado en persona')}</h3>
-        <p>${t('Each person is interviewed and evaluated by our team before they are placed at your property. Training classes in leasing and management are shaped by real-time client feedback.', 'Nuestro equipo entrevista y evalúa a cada persona antes de enviarla a su propiedad. Las clases de arrendamiento y administración se ajustan con la retroalimentación de nuestros clientes en tiempo real.')}</p>
+        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h28M13 5v6M27 5v6M12 22h6M12 28h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>${t('Temporary, temp-to-hire or buy out', 'Temporal, temporal con contratación o contratación directa')}</h3>
+        <p>${t('Cover a busy week, try someone before you hire, or hire them outright. A 4-hour minimum is billed per assignment, and you can cancel by 6 PM the day before.', 'Cubra una semana pesada, pruebe a alguien antes de contratarlo o contrátelo directamente. Se factura un mínimo de 4 horas por asignación, y puede cancelar antes de las 6 p. m. del día anterior.')}</p>
       </article>
       <article class="tile">
-        <p class="tile-big tile-big-sm">A+</p>
-        <h3>${t('BBB accredited since 2014', 'Acreditados por el BBB desde 2014')}</h3>
-        <p>${t('Accredited 8/11/2014 with an A+ rating.', 'Acreditados el 11/8/2014 con calificación A+.')} <a href="${BBB_URL}" rel="noopener" target="_blank">${t('See the BBB profile', 'Ver el perfil del BBB')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></a></p>
+        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><rect x="5" y="11" width="30" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17h30M10 25h7M27 25h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>${t('Payrolling services', 'Servicios de nómina (payrolling)')}</h3>
+        <p>${t('Already found the person? ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork.', '¿Ya encontró a la persona? ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.')}</p>
       </article>
       <article class="tile">
-        <h3>${t('Association members', 'Miembros de asociaciones')}</h3>
-        <ul class="assoc" aria-label="Associations"${tattr('aria-label', 'Associations', 'Asociaciones')}>
-          <li><abbr title="Texas Apartment Association">TAA</abbr></li><li><abbr title="Houston Apartment Association">HAA</abbr></li><li><abbr title="Apartment Association of Tarrant County">AATC</abbr></li><li><abbr title="Apartment Association of Greater Dallas">AAGD</abbr></li><li><abbr title="National Apartment Association">NAA</abbr></li><li><abbr title="American Staffing Association">ASA</abbr></li>
-        </ul>
+        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 36s11-10.2 11-19a11 11 0 0 0-22 0c0 8.8 11 19 11 19z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <h3>${t('Five areas', 'Cinco zonas')}</h3>
+        <p>${t('Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta.', 'Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta.')}</p>
+      </article>
+      <article class="tile">
+        <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><path d="M5 9h18v13H13l-5 4v-4H5zM23 15h12v13h-3v4l-5-4h-8v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h3>${t('English and Spanish', 'Inglés y español')}</h3>
+        <p>${t('Ask for bilingual candidates for any role. This whole site works in English and Spanish.', 'Pida candidatos bilingües para cualquier puesto. Todo este sitio funciona en inglés y en español.')}</p>
       </article>
     </div>
   </div>
 </section>`;
 }
 
-// ---------- the film (round 3): scroll-scrubbed B-roll, one chapter per role.
+// ---------- the film (round 3, reframed round 4): scroll-scrubbed B-roll, one chapter per role.
+// Round 4: the film is ONE industry chapter (apartment communities) of a multi-industry company.
+// Everything is data-driven from FILM_N and CHAPTERS:
+//  - frames live in assets/film/land/fNNN.webp (1280x720) and assets/film/port/fNNN.webp (480x720), one
+//    continuous sequence f000..f(FILM_N-1), zero-padded to 3 digits;
+//  - each chapter starts at frame `start`; its scroll threshold t0 = start / (FILM_N - 1) is computed below;
+//  - `ind` groups chapters by industry (keys of INDUSTRIES); `frame` is the still used in the no-JS /
+//    reduced-motion stack and in the OG strip.
+// To add another industry: append its frames after the last one (f169, f170, ...), raise FILM_N, and push
+// chapters with their own `start`, `ind`, `role`, `chip`, `h`, `p` and `frame`. The rail, captions, static stack
+// and data-chapters attribute all follow. See TOOL-LOG "Round 4".
 // Frames come from four AI video clips (see _source/broll). 169 frames at 10 fps, 0.5 s crossfades.
 // No blur anywhere: the HVAC chapter uses only the open-panel frames (no drill, no lettering).
 export const FILM_N = 169;
+export const FILM_INDUSTRIES = {
+  multi: { h: ['Apartment communities', 'Comunidades de apartamentos'] },
+};
 export const CHAPTERS = [
-  { t0: 0, role: 'Make Ready', chip: ['Paint', 'Pintura'], h: ['Patch, prime, paint.', 'Resanar, sellar, pintar.'], p: ['A Make Ready tech takes a vacant unit back to fresh, one wall at a time.', 'Un técnico de Make Ready deja una unidad vacía como nueva, pared por pared.'], frame: 24 },
-  { t0: .285, role: 'General Maintenance', chip: ['HVAC', 'HVAC'], h: ['Keep every system running.', 'Que todo siga funcionando.'], p: ['Maintenance techs with HVAC and EPA skills service the equipment residents count on.', 'Técnicos de mantenimiento con habilidades de HVAC y EPA dan servicio a los equipos de los que dependen los residentes.'], frame: 62 },
-  { t0: .45, role: 'Porter / Groundskeeper', chip: ['Grounds', 'Áreas verdes'], h: ['First impressions start at the curb.', 'La primera impresión empieza en la entrada.'], p: ['Porters and groundskeepers keep the lawns, walkways and common areas sharp.', 'Porters y jardineros mantienen impecables el césped, las banquetas y las áreas comunes.'], frame: 98 },
-  { t0: .72, role: 'Leasing Agent', chip: ['Tour', 'Recorrido'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. That is a turn, done by people who know apartments.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Eso es una preparación hecha por gente que conoce los apartamentos.'], frame: 150 },
-];
+  { start: 0, ind: 'multi', role: ['Make Ready', 'Make Ready'], chip: ['Paint', 'Pintura'], h: ['Patch, prime, paint.', 'Resanar, sellar, pintar.'], p: ['A Make Ready tech takes a vacant unit back to fresh, one wall at a time.', 'Un técnico de Make Ready deja una unidad vacía como nueva, pared por pared.'], frame: 24 },
+  { start: 48, ind: 'multi', role: ['Maintenance Technician', 'Técnico de mantenimiento'], chip: ['HVAC', 'HVAC'], h: ['Keep every system running.', 'Que todo siga funcionando.'], p: ['Maintenance techs with HVAC and EPA skills service the equipment residents count on.', 'Técnicos de mantenimiento con habilidades de HVAC y EPA dan servicio a los equipos de los que dependen los residentes.'], frame: 62 },
+  { start: 76, ind: 'multi', role: ['Porter / Groundskeeper', 'Portero / Jardinero'], chip: ['Grounds', 'Áreas verdes'], h: ['First impressions start at the curb.', 'La primera impresión empieza en la entrada.'], p: ['Porters and groundskeepers keep the lawns, walkways and common areas sharp.', 'Porteros y jardineros mantienen impecables el césped, las banquetas y las áreas comunes.'], frame: 98 },
+  { start: 121, ind: 'multi', role: ['Leasing Agent', 'Agente de arrendamiento'], chip: ['Tour', 'Recorrido'], h: ['Then the tour. Then the keys.', 'Luego el recorrido. Luego las llaves.'], p: ['A Leasing Agent shows the next resident a home that is ready. Four roles, one turn, each one a placement ASAP makes.', 'Un agente de arrendamiento muestra al próximo residente un hogar listo. Cuatro puestos, una preparación, y cada uno es una asignación de ASAP.'], frame: 150 },
+].map(c => ({ ...c, t0: +(c.start / (FILM_N - 1)).toFixed(4) }));
 const fr = i => String(i).padStart(3, '0');
 export function film(root) {
   const n = CHAPTERS.length;
-  const rail = CHAPTERS.map((c, i) => `<li data-ch="${i}"><span class="rail-dot"></span><span class="rail-label">${t(c.role, ROLES.find(r => r.en === c.role).es)}</span></li>`).join('');
-  const chip = (c, i) => `<p class="cap-chip"><span class="chip-role">${t(c.role, ROLES.find(r => r.en === c.role).es)}</span><span class="chip-step">${i + 1}/${n} · ${t(c.chip[0], c.chip[1])}</span></p>`;
+  const rail = CHAPTERS.map((c, i) => `<li data-ch="${i}"><span class="rail-dot"></span><span class="rail-label">${t(c.role[0], c.role[1])}</span></li>`).join('');
+  const chip = (c, i) => `<p class="cap-chip"><span class="chip-role">${t(c.role[0], c.role[1])}</span><span class="chip-step">${i + 1}/${n} · ${t(c.chip[0], c.chip[1])}</span></p>`;
   const caps = CHAPTERS.map((c, i) => `<div class="cap" data-cap="${i}"${i ? ' hidden' : ''}>
       ${chip(c, i)}
       <h3>${t(c.h[0], c.h[1])}</h3>
@@ -84,10 +101,12 @@ export function film(root) {
         <p>${t(c.p[0], c.p[1])}</p>
       </div>
     </li>`).join('');
+  const inds = [...new Set(CHAPTERS.map(c => c.ind))].map(k => FILM_INDUSTRIES[k].h);
   return `<section class="turn night" id="the-turn" aria-labelledby="turn-h" data-film data-root="${root}" data-frames="${FILM_N}" data-chapters="${CHAPTERS.map(c => c.t0).join(',')}">
   <div class="wrap turn-intro">
-    <h2 id="turn-h" class="h-sec">${t('The turn: the people who make an apartment ready.', 'La preparación: la gente que deja listo un apartamento.')}</h2>
-    <p class="lede">${t('Scroll to play it. Scroll back to rewind. Each scene is a role ASAP places.', 'Desplázate para verla. Regresa para rebobinar. Cada escena es un puesto que ASAP cubre.')}</p>
+    <p class="eyebrow turn-eyebrow">${t('Industry chapter', 'Capítulo de industria')} · ${inds.map(h => t(h[0], h[1])).join(' · ')}</p>
+    <h2 id="turn-h" class="h-sec">${t('One turn, four roles: how an apartment community gets ready.', 'Una preparación, cuatro puestos: así se alista una comunidad de apartamentos.')}</h2>
+    <p class="lede">${t('Apartment communities are one of the six industries we staff, and where ASAP started. Scroll to play this chapter, scroll back to rewind. Each scene is a role ASAP places.', 'Las comunidades de apartamentos son una de las seis industrias que atendemos, y donde ASAP empezó. Desplázate para ver este capítulo y regresa para rebobinar. Cada escena es un puesto que ASAP cubre.')}</p>
   </div>
   <div class="turn-track" data-track>
     <div class="turn-pin" aria-hidden="true">
@@ -98,7 +117,7 @@ export function film(root) {
       <div class="turn-progress"><span data-progress></span></div>
     </div>
   </div>
-  <ol class="turn-stack" aria-label="The turn, role by role"${tattr('aria-label', 'The turn, role by role', 'La preparación, puesto por puesto')}>${stack}</ol>
+  <ol class="turn-stack" aria-label="Apartment communities chapter, role by role"${tattr('aria-label', 'Apartment communities chapter, role by role', 'Capítulo de comunidades de apartamentos, puesto por puesto')}>${stack}</ol>
   <p class="wrap turn-note">${t('Illustrative AI-generated footage of typical apartment work, created for this site. The people shown are not ASAP staff, residents or clients, and the setting is not a specific property.', 'Video ilustrativo generado con IA sobre trabajo típico en apartamentos, creado para este sitio. Las personas no son personal, residentes ni clientes de ASAP, y el lugar no es una propiedad específica.')}</p>
 </section>`;
 }
@@ -110,13 +129,15 @@ export function statement(en, es) {
 
 // ---------- jobs
 export function jobs(root, { heading = true, id = 'jobs' } = {}) {
-  const roleChips = [`<button type="button" class="chip" aria-pressed="true" data-role="all">${t('All roles', 'Todos los puestos')}</button>`]
-    .concat(ROLES.map(r => `<button type="button" class="chip" aria-pressed="false" data-role="${r.id}">${t(r.en, r.es)}</button>`)).join('');
+  // Round 4: role buttons filter by industry (the role table has 12 roles in six industries).
+  const roleChips = [`<button type="button" class="chip" aria-pressed="true" data-role="all">${t('All industries', 'Todas las industrias')}</button>`]
+    .concat(INDUSTRIES.filter(x => !x.service).map(x => `<button type="button" class="chip" aria-pressed="false" data-role="${x.k}">${t(x.h[0], x.h[1])}</button>`)).join('');
+  const indName = k => INDUSTRIES.find(x => x.k === k).h;
   const areaChips = [`<button type="button" class="chip" aria-pressed="true" data-area="all">${t('All areas', 'Todas las zonas')}</button>`]
     .concat(AREAS.map(a => `<button type="button" class="chip" aria-pressed="false" data-area="${a.id}">${t(a.en, a.es)}</button>`)).join('');
-  const cards = ROLES.map(r => `<li class="job" data-role="${r.id}">
+  const cards = ROLES.map(r => `<li class="job" data-role="${r.ind}" data-role-id="${r.id}">
       <a class="job-link" href="${LINKS.apply}" data-cursor="View role">
-        <span class="job-kind">${['leasing', 'manager', 'asst', 'reception'].includes(r.id) ? t('Office', 'Oficina') : t('Maintenance and grounds', 'Mantenimiento y áreas verdes')}</span>
+        <span class="job-kind">${t(indName(r.ind)[0], indName(r.ind)[1])}</span>
         <h3>${t(r.en, r.es)}</h3>
         <p>${t(r.d[0], r.d[1])}</p>
         <span class="job-meta"><span data-area-label>${t('Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands, Atlanta', 'Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands, Atlanta')}</span></span>
@@ -126,9 +147,9 @@ export function jobs(root, { heading = true, id = 'jobs' } = {}) {
   return `<section class="night sec jobs-sec" id="${id}" aria-labelledby="${id}-h">
   <div class="wrap">
     ${heading ? `<h2 id="${id}-h" class="h-sec">${t('Work near home, in the role you know.', 'Trabajo cerca de casa, en el puesto que conoces.')}</h2>
-    <p class="lede">${t('These are the roles we place. Pick yours and your area, then apply on our job board to see live openings.', 'Estos son los puestos que cubrimos. Elige el tuyo y tu zona, y aplica en nuestra bolsa de trabajo para ver las vacantes actuales.')}</p>` : `<h2 id="${id}-h" class="sr-only">${t('Roles', 'Puestos')}</h2>`}
+    <p class="lede">${t('These are the roles we place, in six industries. Pick your industry and your area, then apply on our job board to see live openings.', 'Estos son los puestos que cubrimos, en seis industrias. Elige tu industria y tu zona, y aplica en nuestra bolsa de trabajo para ver las vacantes actuales.')}</p>` : `<h2 id="${id}-h" class="sr-only">${t('Roles', 'Puestos')}</h2>`}
     <div class="filters">
-      <div class="filter-group" role="group" aria-label="Filter by role"${tattr('aria-label', 'Filter by role', 'Filtrar por puesto')}>${roleChips}</div>
+      <div class="filter-group" role="group" aria-label="Filter by industry"${tattr('aria-label', 'Filter by industry', 'Filtrar por industria')}>${roleChips}</div>
       <div class="filter-group" role="group" aria-label="Filter by area"${tattr('aria-label', 'Filter by area', 'Filtrar por zona')}>${areaChips}</div>
     </div>
     <p class="jobs-count" aria-live="polite" data-count></p>
@@ -139,11 +160,13 @@ export function jobs(root, { heading = true, id = 'jobs' } = {}) {
 }
 
 // ---------- reviews
-export function reviews(n = 3) {
+// Round 4: `pick` chooses which verbatim reviews to show (Home avoids the one that mentions properties).
+export function reviews(n = 3, pick = null) {
+  const list = pick ? pick.map(i => REVIEWS[i]) : REVIEWS.slice(0, n);
   return `<section class="paper sec reviews-sec" aria-labelledby="rev-h">
   <div class="wrap">
     <h2 id="rev-h" class="h-sec">${t('What people who work with us say.', 'Lo que dice la gente que trabaja con nosotros.')}</h2>
-    <ul class="reviews">${REVIEWS.slice(0, n).map(([name, q]) => `<li><figure><blockquote lang="en"><p>“${q}”</p></blockquote><figcaption>${name}<span>${t('Placed through ASAP', 'Colocado(a) por ASAP')}</span></figcaption></figure></li>`).join('')}</ul>
+    <ul class="reviews">${list.map(([name, q]) => `<li><figure><blockquote lang="en"><p>“${q}”</p></blockquote><figcaption>${name}<span>${t('Placed through ASAP', 'Colocado(a) por ASAP')}</span></figcaption></figure></li>`).join('')}</ul>
     <p class="fine">${t('Reviews are quoted in the original English.', 'Las reseñas se citan en su inglés original.')}</p>
   </div>
 </section>`;
@@ -155,8 +178,8 @@ export function founderTeaser(root) {
   <div class="wrap ft-grid">
     <figure class="ft-photo"><img src="${root}assets/team/evelyn-touchette.jpg" width="341" height="376" alt="Evelyn Touchette, CEO and President of ASAP Personnel" loading="lazy"></figure>
     <div class="ft-text">
-      <h2 id="ft-h" class="h-sec">${t('Founded in 2010 by a recruiter who knows apartments.', 'Fundada en 2010 por una reclutadora que conoce los apartamentos.')}</h2>
-      <blockquote class="ft-quote" lang="en"><p>“Specializing in the Apartment Industry, helping managers find great quality personnel.”</p></blockquote>
+      <h2 id="ft-h" class="h-sec">${t('Founded in 2010 by a career recruiter.', 'Fundada en 2010 por una reclutadora de carrera.')}</h2>
+      <div class="ft-quote"><p>${t('ASAP started with apartment communities. Today it staffs manufacturing, warehouses, call centers, offices, sales and apartment communities, and runs payroll for people employers have already found.', 'ASAP empezó con comunidades de apartamentos. Hoy cubre personal en manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, y maneja la nómina de personas que los empleadores ya encontraron.')}</p></div>
       <p class="ft-name"><strong>Evelyn Touchette</strong> · ${t('CEO and President', 'Directora general y presidenta')}</p>
       <p>${t('Over 30 years of recruiting experience. A woman minority business owner.', 'Más de 30 años de experiencia en reclutamiento. Empresaria, mujer y de una minoría.')}</p>
       <a class="btn btn-ink" href="${root}about/index.html">${t('Read her story', 'Lee su historia')}</a>
@@ -173,12 +196,12 @@ export function twoDoors(root) {
     <div class="doors">
       <a class="door" href="${root}job-seekers/index.html" style="view-transition-name: door-seekers">
         <h3>${t('Looking for work', 'Busco trabajo')}</h3>
-        <p>${t('Temporary, temp-to-hire and direct roles at apartment communities near you. Free leasing and management classes.', 'Puestos temporales, temporales con contratación y directos en comunidades de apartamentos cerca de ti. Clases de arrendamiento y administración.')}</p>
+        <p>${t('Temporary, temp-to-hire and direct roles in manufacturing, warehouses, call centers, offices, sales and apartment communities near you.', 'Puestos temporales, temporales con contratación y directos en manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos cerca de ti.')}</p>
         <span class="door-go">${t('Find work', 'Buscar trabajo')} ${arrowIcon}</span>
       </a>
       <a class="door door-night" href="${root}employers/index.html" style="view-transition-name: door-employers">
-        <h3>${t('Staffing a property', 'Necesito personal')}</h3>
-        <p>${t('Leasing, office, maintenance, make-ready and grounds staff. Interviewed, insured and on our payroll.', 'Personal de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes. Entrevistado, asegurado y en nuestra nómina.')}</p>
+        <h3>${t('Staffing your business', 'Necesito personal')}</h3>
+        <p>${t('Production, warehouse, call center, office, sales and apartment community staff, plus payrolling. Personally interviewed, on our payroll and covered by our insurance.', 'Personal de producción, almacén, centro de llamadas, oficina, ventas y comunidades de apartamentos, además de servicio de nómina. Entrevistado en persona, en nuestra nómina y cubierto por nuestro seguro.')}</p>
         <span class="door-go">${t('Request staff', 'Solicitar personal')} ${arrowIcon}</span>
       </a>
     </div>
@@ -203,7 +226,7 @@ export function branches(root, { full = false } = {}) {
     </li>`).join('');
   return `<section class="mist sec branches-sec" aria-labelledby="br-h">
   <div class="wrap">
-    <h2 id="br-h" class="h-sec">${t('Call the branch nearest your property.', 'Llama a la oficina más cercana a tu propiedad.')}</h2>
+    <h2 id="br-h" class="h-sec">${t('Call the branch nearest you.', 'Llama a la oficina más cercana.')}</h2>
     <ul class="branches">${cards}</ul>
   </div>
 </section>`;
@@ -211,11 +234,13 @@ export function branches(root, { full = false } = {}) {
 
 // ---------- request form
 export function requestForm() {
-  const roleBoxes = ROLES.map(r => `<label class="check-chip"><input type="checkbox" name="role" value="${r.en}"><span>${t(r.en, r.es)}</span></label>`).join('');
+  const roleBoxes = ROLES.map(r => `<label class="check-chip"><input type="checkbox" name="role" value="${r.en}"><span>${t(r.en, r.es)}</span></label>`).join('')
+    + `<label class="check-chip check-chip-svc"><input type="checkbox" name="role" value="Payrolling services"><span>${t('Payrolling services: I already have the person, I need payrolling', 'Servicio de nómina: ya tengo a la persona, necesito el servicio de nómina')}</span></label>`;
+  const indOpts = INDUSTRIES.map(x => `<option value="${x.k}">${t(x.service ? 'Payrolling services: I already have the person, I need payrolling' : x.h[0], x.service ? 'Servicio de nómina: ya tengo a la persona, necesito el servicio de nómina' : x.h[1])}</option>`).join('');
   const skillBoxes = SKILLS.map(([en, es]) => `<label class="check-chip"><input type="checkbox" name="skills" value="${en}"><span>${t(en, es)}</span></label>`).join('');
   return `<form class="req-form" data-form novalidate>
   <fieldset><legend>${t('Who do you need?', '¿A quién necesitas?')}</legend>
-    <p class="hint" id="role-hint">${t('Choose one or more roles.', 'Elige uno o más puestos.')}</p>
+    <p class="hint" id="role-hint">${t('Choose one or more roles, or payrolling services.', 'Elige uno o más puestos, o el servicio de nómina.')}</p>
     <div class="check-grid" aria-describedby="role-hint">${roleBoxes}</div>
   </fieldset>
   <fieldset><legend>${t('Extra skills (optional)', 'Habilidades adicionales (opcional)')}</legend>
@@ -232,12 +257,13 @@ export function requestForm() {
         </select></div>
     </div>
   </fieldset>
-  <fieldset><legend>${t('Property and contact', 'Propiedad y contacto')}</legend>
+  <fieldset><legend>${t('Company and contact', 'Empresa y contacto')}</legend>
     <div class="field-row">
-      <div class="field"><label for="f-prop">${t('Property name', 'Nombre de la propiedad')}</label><input id="f-prop" name="property" type="text" required autocomplete="organization"></div>
-      <div class="field"><label for="f-mgmt">${t('Management company', 'Empresa administradora')}</label><input id="f-mgmt" name="company" type="text"></div>
+      <div class="field"><label for="f-company">${t('Company name', 'Nombre de la empresa')}</label><input id="f-company" name="company" type="text" required autocomplete="organization"></div>
+      <div class="field"><label for="f-ind">${t('Industry', 'Industria')}</label>
+        <select id="f-ind" name="industry"><option value="">${t('Choose one', 'Elige una')}</option>${indOpts}</select></div>
     </div>
-    <div class="field"><label for="f-addr">${t('Property address', 'Dirección de la propiedad')}</label><input id="f-addr" name="address" type="text" autocomplete="street-address"></div>
+    <div class="field"><label for="f-addr">${t('Work site address', 'Dirección del lugar de trabajo')}</label><input id="f-addr" name="address" type="text" autocomplete="street-address"></div>
     <div class="field-row">
       <div class="field"><label for="f-name">${t('Your name', 'Tu nombre')}</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
       <div class="field"><label for="f-title">${t('Your title', 'Tu cargo')}</label><input id="f-title" name="title" type="text" autocomplete="organization-title"></div>
@@ -267,7 +293,7 @@ export function contactForm() {
   </div>
   <div class="field"><label for="c-email">${t('Email', 'Correo electrónico')}</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
   <div class="field"><label for="c-about">${t('I am', 'Soy')}</label>
-    <select id="c-about" name="about"><option>${t('Looking for work', 'Busco trabajo')}</option><option>${t('Staffing a property', 'Necesito personal')}</option><option>${t('A current ASAP employee', 'Empleado(a) actual de ASAP')}</option><option>${t('Something else', 'Otra cosa')}</option></select></div>
+    <select id="c-about" name="about"><option>${t('Looking for work', 'Busco trabajo')}</option><option>${t('An employer', 'Un empleador')}</option><option>${t('A current ASAP employee', 'Empleado(a) actual de ASAP')}</option><option>${t('Something else', 'Otra cosa')}</option></select></div>
   <div class="field"><label for="c-msg">${t('Message', 'Mensaje')}</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
   <label class="consent"><input type="checkbox" name="sms"><span>${t(SMS[0], SMS[1])}</span></label>
   <p class="form-error" data-error hidden role="alert"></p>
@@ -326,7 +352,7 @@ export const CREDS = [
   { slot: 'bbb', g: 'bbb', href: BBB_URL, mark: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70, plate: 'light' }, h: ['BBB Accredited Business · A+', 'Empresa acreditada por el BBB · A+'], s: ['Since 2014', 'Desde 2014'], d: ['Accredited by the Better Business Bureau on 8/11/2014 and rated A+. The profile is public.', 'Acreditada por el Better Business Bureau el 11/8/2014, con calificación A+. El perfil es público.'] },
   { slot: 'woman-owned', g: 'wob', mark: { src: 'wbenc-women-owned.png', w: 1013, h: 450, plate: 'light' }, h: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], s: ['Led by Evelyn Touchette', 'Dirigida por Evelyn Touchette'], d: ['ASAP is a certified woman-owned business, founded and led by a woman minority business owner.', 'ASAP es una empresa certificada propiedad de una mujer, fundada y dirigida por una empresaria de una minoría.'] },
   { slot: 'federal', g: 'fed', href: FED_URL, fed: true, h: ['Registered Federal Contractor', 'Contratista federal registrado'], s: FED_DESIG, d: ['Registered in the federal System for Award Management (SAM.gov), so agencies and prime contractors can contract with ASAP.', 'Registrada en el sistema federal de adjudicaciones (SAM.gov), para que agencias y contratistas principales puedan contratar a ASAP.'] },
-  { slot: 'realpage', g: 'rp', mark: { src: 'realpage-logo.svg', w: 1348, h: 296, plate: 'light' }, h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through the vendor program many apartment operators already use.', 'Acreditada en el programa de proveedores que muchos operadores de apartamentos ya usan.'] },
+  { slot: 'realpage', g: 'rp', mark: { src: 'realpage-logo.svg', w: 1348, h: 296, plate: 'light' }, h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through RealPage’s vendor credentialing program.', 'Acreditada mediante el programa de acreditación de proveedores de RealPage.'] },
   { slot: 'asa', g: 'asa', mark: { src: 'asa-logo.svg', w: 333, h: 81, plate: 'dark' }, h: ['American Staffing Association', 'American Staffing Association'], s: ['Member', 'Miembro'], d: ['A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria del personal.'] },
   { slot: 'trademark', g: 'tm', h: ['ASAP Personnel®', 'ASAP Personnel®'], s: ['Registered trademark', 'Marca registrada'], d: ['The ASAP Personnel name and logo are a registered trademark.', 'El nombre y el logotipo de ASAP Personnel son una marca registrada.'] },
 ];
@@ -357,7 +383,7 @@ export function credentials({ variant = 'band', heading = true, extra = '', root
   return `<section class="creds creds-${variant} ${variant === 'story' ? 'paper sec' : 'night'}" aria-labelledby="${hid}">
   <div class="wrap">
     ${heading ? h : `<h2 id="${hid}" class="sr-only">${t('Credentials', 'Credenciales')}</h2>`}
-    ${variant === 'story' ? `<p class="lede">${t('Evelyn is proud of each of these. Here is what they mean for a property team or a contracting officer.', 'Evelyn está orgullosa de cada una. Esto es lo que significan para un equipo de propiedad o un oficial de contratos.')}</p>` : ''}
+    ${variant === 'story' ? `<p class="lede">${t('Evelyn is proud of each of these. Here is what they mean for an employer or a contracting officer.', 'Evelyn está orgullosa de cada una. Esto es lo que significan para un empleador o un oficial de contratos.')}</p>` : ''}
     <ul class="cred-list" data-creds>${items}</ul>
     ${extra}
   </div>
@@ -365,7 +391,7 @@ export function credentials({ variant = 'band', heading = true, extra = '', root
 }
 
 // ---------- credentials showcase (round 3, rev 2): pinned, scroll-scrubbed. Five marks orbit in and lock
-// into one seal ring around "Since 2010 · Apartment staffing specialists"; the legend lights in step. Runs backward on
+// into one seal ring around "Since 2010 · Staffing specialists"; the legend lights in step. Runs backward on
 // scroll up. Reduced motion or no JS: the finished seal, no pin.
 const SC = [
   { k: 'bbb', href: BBB_URL, img: ['blue-seal-153-100-bbb-90251690.png', 153, 100, 'ASAP Personnel BBB Business Review: BBB Accredited Business, rating A+'], plate: 'light', n: ['BBB Accredited Business, A+', 'Empresa acreditada por el BBB, A+'], l: ['Accredited since 2014 and rated A+.', 'Acreditada desde 2014, con calificación A+.'] },
@@ -400,7 +426,7 @@ export function showcase(root) {
         </div>
         <div class="sc-stage">
           <svg class="sc-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="sc-ring-bg" cx="100" cy="100" r="78"/><circle class="sc-ring-draw" cx="100" cy="100" r="78" pathLength="1" data-sc-draw/></svg>
-          <p class="sc-core"><span class="sc-year">${t('Since 2010', 'Desde 2010')}</span><span class="sc-only">${t('Apartment staffing specialists', 'Especialistas en personal para apartamentos')}</span></p>
+          <p class="sc-core"><span class="sc-year">${t('Since 2010', 'Desde 2010')}</span><span class="sc-only">${t('Staffing specialists', 'Especialistas en personal')}</span></p>
           <ul class="sc-marks">${marks}</ul>
         </div>
       </div>
@@ -431,7 +457,7 @@ export function associations(root, { variant = 'sc' } = {}) {
   </div>`;
 }
 
-// ---------- industries (round 3, UPDATE 9): multifamily stays the lead; six more industries ASAP staffs.
+// ---------- industries (round 3, UPDATE 9; reordered and equalised in round 4).
 // Plain, factual copy only: no stats, clients, promises or certifications.
 const IG = {
   multi: '<path d="M6 34V14l9-6 9 6v20M24 34V18h10v16M4 34h32M11 18h2M17 18h2M11 24h2M17 24h2M28 23h2M28 28h2M13 34v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -442,31 +468,32 @@ const IG = {
   wh: '<path d="M4 34V15L20 6l16 9v19M4 34h32M10 34V20h20v14M10 25h20M10 30h20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   pay: '<path d="M5 12h30v18H5zM5 17h30M10 25h7M27 25h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
 };
+// Round 4: equal tiles in the brief's order (apartments not first, not "lead"); payrolling is a SERVICE tile.
 export const INDUSTRIES = [
-  { k: 'multi', lead: true, h: ['Multifamily', 'Multifamiliar'], sub: ['Apartment communities', 'Comunidades de apartamentos'], p: ['Leasing, office, maintenance, make-ready and grounds staff. Our lead specialty since 2010.', 'Personal de arrendamiento, oficina, mantenimiento, make-ready y áreas verdes. Nuestra especialidad principal desde 2010.'], href: 'employers/index.html' },
-  { k: 'mfg', h: ['Manufacturing', 'Manufactura'], p: ['Production, assembly and line roles.', 'Puestos de producción, ensamble y línea.'] },
-  { k: 'call', h: ['Call centers', 'Centros de llamadas'], p: ['Customer service and phone support roles.', 'Puestos de servicio al cliente y atención telefónica.'] },
-  { k: 'admin', h: ['Administrative', 'Administrativo'], p: ['Front desk, data entry and office support roles.', 'Puestos de recepción, captura de datos y apoyo de oficina.'] },
-  { k: 'sales', h: ['Sales', 'Ventas'], p: ['Sales and customer-facing roles.', 'Puestos de ventas y de atención a clientes.'] },
-  { k: 'wh', h: ['Warehouse', 'Almacén'], p: ['Picking, packing, shipping and receiving roles.', 'Puestos de surtido, empaque, envíos y recepción.'] },
-  { k: 'pay', h: ['Payrolling services', 'Servicio de nómina'], p: ['ASAP handles payroll for workers a client has already chosen.', 'ASAP maneja la nómina de trabajadores que el cliente ya eligió.'] },
+  { k: 'mfg', h: ['Manufacturing', 'Manufactura'], p: ['Machine operators and production and assembly associates.', 'Operadores de máquinas y asociados de producción y ensamble.'] },
+  { k: 'wh', h: ['Warehouse & distribution', 'Almacén y distribución'], p: ['Warehouse associates to pick, pack and ship, and forklift operators.', 'Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas.'] },
+  { k: 'call', h: ['Call centers', 'Centros de llamadas'], p: ['Call center representatives for customer service and phone support.', 'Representantes de centro de llamadas para servicio al cliente y atención telefónica.'] },
+  { k: 'admin', h: ['Administrative & office', 'Administración y oficina'], p: ['Administrative assistants, receptionists and front desk staff.', 'Asistentes administrativos, recepcionistas y personal de recepción.'] },
+  { k: 'sales', h: ['Sales', 'Ventas'], p: ['Sales representatives for customer-facing teams.', 'Representantes de ventas para equipos de atención a clientes.'] },
+  { k: 'multi', h: ['Apartment communities', 'Comunidades de apartamentos'], sub: ['Multifamily', 'Multifamiliar'], p: ['Leasing agents, maintenance technicians, make ready and porters, and property and assistant managers. Where ASAP started in 2010.', 'Agentes de arrendamiento, técnicos de mantenimiento, make ready y porteros, y gerentes y gerentes asistentes de propiedad. Donde ASAP empezó en 2010.'], page: ['Job seekers: free training classes in leasing and management, shaped by real-time client feedback. ASAP is a RealPage Credentialed Vendor and a member of the apartment associations listed on this site.', 'Para quienes buscan empleo: clases gratuitas de arrendamiento y administración, basadas en la retroalimentación de clientes en tiempo real. ASAP es proveedor acreditado de RealPage y miembro de las asociaciones de apartamentos que aparecen en este sitio.'] },
+  { k: 'pay', service: true, h: ['Payrolling services', 'Servicios de nómina (payrolling)'], p: ['You already found the person; ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you can add people without adding payroll work.', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso, para que pueda sumar personas sin sumar trabajo de nómina.'] },
 ];
-function indCard(x, root) {
+function indCard(x, root, page) {
   const ico = `<span class="ind-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${IG[x.k]}</svg></span>`;
-  const body = `${ico}<span class="ind-txt"><span class="ind-h">${t(x.h[0], x.h[1])}${x.sub ? ` <span class="ind-sub">${t(x.sub[0], x.sub[1])}</span>` : ''}</span><span class="ind-p">${t(x.p[0], x.p[1])}</span></span>`;
-  return x.href
-    ? `<li class="ind ind-lead"><a class="ind-in" href="${root}${x.href}">${body}<span class="ind-go">${t('Apartment staffing', 'Personal para apartamentos')} ${arrowIcon}</span></a></li>`
-    : `<li class="ind"><div class="ind-in">${body}</div></li>`;
+  const roles = page && !x.service ? `<ul class="ind-roles">${ROLES.filter(r => r.ind === x.k).map(r => `<li>${t(r.en, r.es)}</li>`).join('')}</ul>` : '';
+  const extra = page && x.page ? `<span class="ind-extra">${t(x.page[0], x.page[1])}</span>` : '';
+  const tag = x.service ? `<span class="ind-tag">${t('Service', 'Servicio')}</span>` : '';
+  return `<li class="ind ind-${x.k}${x.service ? ' ind-svc' : ''}" id="ind-${x.k}"><div class="ind-in">${ico}<span class="ind-txt">${tag}<span class="ind-h">${t(x.h[0], x.h[1])}${x.sub ? ` <span class="ind-sub">${t(x.sub[0], x.sub[1])}</span>` : ''}</span><span class="ind-p">${t(x.p[0], x.p[1])}</span>${roles}${extra}</span>${x.service ? `<a class="ind-go" href="${root}employers/index.html#request">${t('Ask about payrolling', 'Pregunte por el servicio de nómina')} ${arrowIcon}</a>` : ''}</div></li>`;
 }
-// Home: compact section after the apartment story. Page: same grid, a little more air.
+// Home: placed right after the hero so every industry is seen before the apartment film. Page: adds role lists.
 export function industries(root, { page = false } = {}) {
-  const items = INDUSTRIES.map(x => indCard(x, root)).join('');
+  const items = INDUSTRIES.map(x => indCard(x, root, page)).join('');
   if (page) return `<ul class="ind-grid ind-grid-page">${items}</ul>`;
   return `<section class="mist sec ind-sec" aria-labelledby="ind-h">
   <div class="wrap">
     <div class="ind-head">
       <h2 id="ind-h" class="h-sec">${t('Industries we staff', 'Industrias que atendemos')}</h2>
-      <p class="lede">${t('Apartment communities are where we started and remain our lead specialty. We also staff these industries.', 'Las comunidades de apartamentos son donde empezamos y siguen siendo nuestra especialidad principal. También cubrimos personal en estas industrias.')} <a href="${root}industries/index.html">${t('See all industries', 'Ver todas las industrias')}</a></p>
+      <p class="lede">${t('Six industries, plus payrolling services. Every person is personally interviewed and evaluated before they start.', 'Seis industrias, además de servicios de nómina. Cada persona es entrevistada y evaluada en persona antes de empezar.')} <a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')}</a></p>
     </div>
     <ul class="ind-grid">${items}</ul>
   </div>
@@ -482,7 +509,7 @@ export function govSection(root) {
     <div>
       <p class="eyebrow">${t('Government contracts', 'Contratos de gobierno')}</p>
       <h2 id="gov-h" class="h-sec">${t('Registered on SAM.gov for government work.', 'Registrada en SAM.gov para trabajo de gobierno.')}</h2>
-      <p class="lede">${t('Apartment communities are our specialty and always will be. ASAP is also registered on SAM.gov, so agencies and prime contractors can bring us in for government contracts.', 'Las comunidades de apartamentos son nuestra especialidad y siempre lo serán. ASAP también está registrada en SAM.gov, así que agencias y contratistas principales pueden contratarnos para contratos de gobierno.')}</p>
+      <p class="lede">${t('ASAP is registered on SAM.gov, so agencies and prime contractors can bring us in for government contracts.', 'ASAP está registrada en SAM.gov, así que agencias y contratistas principales pueden contratarnos para contratos de gobierno.')}</p>
       <div class="hero-ctas">
         <a class="btn btn-ink" href="${tel(PHONE.main)}"><span>${t('Call about a contract', 'Llama por un contrato')} · ${PHONE.main}</span></a>
         <a class="btn btn-line" href="${root}government-contracts/index.html">${t('Government contracts page', 'Página de contratos de gobierno')}</a>
@@ -505,4 +532,15 @@ export function govNote(root) {
 // one quiet line beside the employer CTA (hero)
 export function govLine(root, cls = '') {
   return `<p class="gov-line ${cls}"><a href="${root}government-contracts/index.html"><span class="gov-line-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="24" height="24">${G.sam}</svg></span><span>${t('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse and payrolling.', 'También atendemos contratos de gobierno: manufactura, centro de llamadas, administrativo, ventas, almacén y servicio de nómina.')}</span>${arrowIcon}</a></p>`;
+}
+
+// ---------- round 4: typographic industry board (Employers hero). Replaces the single apartment still:
+// a Night-language list of every industry plus payrolling, no photo. A later step can swap in footage.
+export function industryBoard(root) {
+  const rows = INDUSTRIES.map(x => `<li class="ib-row${x.service ? ' ib-svc' : ''}"><span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28">${IG[x.k]}</svg></span><span>${t(x.h[0], x.h[1])}</span>${x.service ? `<span class="ib-tag">${t('Service', 'Servicio')}</span>` : ''}</li>`).join('');
+  return `<aside class="ind-board" aria-labelledby="ib-h">
+    <p class="ib-h" id="ib-h">${t('Who we staff', 'A quién cubrimos')}</p>
+    <ul class="ib-list">${rows}</ul>
+    <p class="ib-note"><a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')} ${arrowIcon}</a></p>
+  </aside>`;
 }

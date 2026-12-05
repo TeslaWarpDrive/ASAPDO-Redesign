@@ -20,7 +20,7 @@
       if(!el.hasAttribute('data-en'))el.setAttribute('data-en',el.textContent);
       el.textContent=lang==='es'?el.getAttribute('data-es'):el.getAttribute('data-en');
     });
-    ['placeholder','aria-label','title','alt','content'].forEach(function(a){
+    ['placeholder','aria-label','title','alt','content','label'].forEach(function(a){
       document.querySelectorAll('[data-es-'+a+']').forEach(function(el){
         if(!el.hasAttribute('data-en-'+a))el.setAttribute('data-en-'+a,el.getAttribute(a)||'');
         el.setAttribute(a,lang==='es'?el.getAttribute('data-es-'+a):el.getAttribute('data-en-'+a));
@@ -90,7 +90,7 @@
       if(status){var es=root.getAttribute('data-lang')==='es';
         var rb=box.querySelector('button[data-role="'+state.role+'"]'),ab=box.querySelector('button[data-area="'+state.area+'"]');
         var r=label(rb),a=label(ab);
-        status.textContent=state.role==='all'?(es?'Mostrando los 8 puestos que cubrimos, '+(state.area==='all'?'en todas las áreas.':'en '+a+'.'):'Showing all 8 roles we place, '+(state.area==='all'?'in every area.':'in '+a+'.'))
+        var n=items.length;status.textContent=state.role==='all'?(es?'Mostrando los '+n+' puestos que cubrimos, '+(state.area==='all'?'en todas las áreas.':'en '+a+'.'):'Showing all '+n+' roles we place, '+(state.area==='all'?'in every area.':'in '+a+'.'))
           :(es?r+' emparejado. Abajo, el enlace a las vacantes actuales'+(state.area==='all'?'.':' en '+a+'.'):r+' paired. Below is the link to current openings'+(state.area==='all'?'.':' in '+a+'.'));}
     }
     box.addEventListener('click',function(e){var b=e.target.closest('button[data-role],button[data-area]');if(!b)return;
@@ -119,8 +119,12 @@
 
   /* ---------- demo forms: never submit anywhere ---------- */
   document.querySelectorAll('form[data-demo-form]').forEach(function(f){
-    var role=f.querySelector('#role');var pr=params.get('role');
-    if(role&&pr){[].forEach.call(role.options,function(o){if(o.value===pr)role.value=pr})}
+    var role=f.querySelector('#role'),ind=f.querySelector('#industry');var pr=params.get('role'),pi=params.get('industry'),ps=params.get('service');
+    function syncInd(){if(!role||!ind)return;var o=role.options[role.selectedIndex];if(o&&o.dataset.ind)ind.value=o.dataset.ind}
+    if(role&&pr){[].forEach.call(role.options,function(o){if(o.value===pr)role.value=pr});syncInd()}
+    if(ind&&pi){[].forEach.call(ind.options,function(o){if(o.value===pi)ind.value=pi})}
+    if(role)role.addEventListener('change',syncInd);
+    if(ps){var sv=f.querySelector('input[name="service"][value="'+ps+'"]');if(sv)sv.checked=true}
     var sk=params.get('skills');if(sk){sk.split(',').forEach(function(s){var c=f.querySelector('input[name="skills"][value="'+s+'"]');if(c)c.checked=true})}
     f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;
       var done=f.querySelector('.form-done');done.classList.add('is-shown');done.setAttribute('tabindex','-1');done.focus();});

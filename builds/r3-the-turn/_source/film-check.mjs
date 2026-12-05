@@ -1,7 +1,7 @@
 // Round 3: scrub the B-roll forward and back and capture the pinned frame. node film-check.mjs <width> <outprefix>
 import puppeteer from 'puppeteer-core';
 const [, , w, out] = process.argv; const mob = +w < 600;
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: process.env.CHROME ? ['--no-sandbox'] : [] });
 const p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.setViewport({ width: +w, height: mob ? 844 : 900, isMobile: mob, hasTouch: mob });
 await p.goto('http://127.0.0.1:8755/index.html', { waitUntil: 'networkidle0' });

@@ -23,17 +23,22 @@ export const BRANCHES = [
   { id: 'atl', name: ['Atlanta', 'Atlanta'], addr: '303 Perimeter Center North, Suite 300, Atlanta, GA 30346', note: '', phone: PHONE.main, area: 'atl' },
 ];
 
+// Round 4: multi-industry role table (brief-r4). `ind` keys match INDUSTRIES in components.mjs.
 export const ROLES = [
-  { id: 'leasing', en: 'Leasing Agent', es: 'Agente de arrendamiento', d: ['Tours, applications and move-ins at the leasing office.', 'Recorridos, solicitudes y mudanzas en la oficina de arrendamiento.'] },
-  { id: 'manager', en: 'Manager', es: 'Gerente', d: ['Runs the community: residents, budgets and the on-site team.', 'Dirige la comunidad: residentes, presupuesto y el equipo en sitio.'] },
-  { id: 'asst', en: 'Assistant Manager', es: 'Gerente asistente', d: ['Rent, renewals and day-to-day office operations.', 'Rentas, renovaciones y la operación diaria de la oficina.'] },
-  { id: 'reception', en: 'Receptionist', es: 'Recepcionista', d: ['Front desk, phones, packages and first impressions.', 'Recepción, teléfonos, paquetes y la primera impresión.'] },
-  { id: 'lead', en: 'Lead Maintenance', es: 'Líder de mantenimiento', d: ['Leads service requests, make-readies and the maintenance team.', 'Coordina órdenes de servicio, preparación de unidades y al equipo de mantenimiento.'] },
-  { id: 'gm', en: 'General Maintenance', es: 'Mantenimiento general', d: ['Service requests, repairs and preventive upkeep.', 'Órdenes de servicio, reparaciones y mantenimiento preventivo.'] },
-  { id: 'mr', en: 'Make Ready', es: 'Preparación de unidades (Make Ready)', d: ['Turns vacant units: paint, patch, punch list.', 'Prepara unidades vacías: pintura, resanes y lista de pendientes.'] },
-  { id: 'porter', en: 'Porter / Groundskeeper', es: 'Porter / Jardinero', d: ['Keeps grounds, common areas and vacant units clean.', 'Mantiene limpios los jardines, áreas comunes y unidades vacías.'] },
+  { id: 'machine-operator', ind: 'mfg', en: 'Machine Operator', es: 'Operador de máquinas', d: ['Sets up, runs and watches production machines.', 'Prepara, opera y vigila máquinas de producción.'] },
+  { id: 'production-associate', ind: 'mfg', en: 'Production / Assembly Associate', es: 'Asociado de producción / ensamble', d: ['Builds, assembles and checks product on the line.', 'Fabrica, ensambla y revisa producto en la línea.'] },
+  { id: 'warehouse-associate', ind: 'wh', en: 'Warehouse Associate (pick, pack, ship)', es: 'Asociado de almacén (surtir, empacar, enviar)', d: ['Picks, packs, ships and receives orders.', 'Surte, empaca, envía y recibe pedidos.'] },
+  { id: 'forklift-operator', ind: 'wh', en: 'Forklift Operator', es: 'Operador de montacargas', d: ['Moves, loads and stages product safely.', 'Mueve, carga y acomoda producto de forma segura.'] },
+  { id: 'call-center-rep', ind: 'call', en: 'Call Center Representative', es: 'Representante de centro de llamadas', d: ['Answers customer calls and solves problems by phone.', 'Atiende llamadas de clientes y resuelve dudas por teléfono.'] },
+  { id: 'admin-assistant', ind: 'admin', en: 'Administrative Assistant', es: 'Asistente administrativo', d: ['Data entry, scheduling, filing and office support.', 'Captura de datos, agenda, archivo y apoyo de oficina.'] },
+  { id: 'receptionist', ind: 'admin', en: 'Receptionist / Front Desk', es: 'Recepcionista', d: ['Front desk, phones, visitors and first impressions.', 'Recepción, teléfonos, visitantes y la primera impresión.'] },
+  { id: 'sales-rep', ind: 'sales', en: 'Sales Representative', es: 'Representante de ventas', d: ['Works with customers and helps close sales.', 'Atiende a clientes y ayuda a cerrar ventas.'] },
+  { id: 'leasing-agent', ind: 'multi', en: 'Leasing Agent', es: 'Agente de arrendamiento', d: ['Tours, applications and move-ins at the leasing office.', 'Recorridos, solicitudes y mudanzas en la oficina de arrendamiento.'] },
+  { id: 'maintenance-tech', ind: 'multi', en: 'Maintenance Technician', es: 'Técnico de mantenimiento', d: ['Service requests, repairs and preventive upkeep.', 'Órdenes de servicio, reparaciones y mantenimiento preventivo.'] },
+  { id: 'make-ready', ind: 'multi', en: 'Make Ready / Porter', es: 'Make Ready / Portero', d: ['Turns vacant units and keeps grounds and common areas clean.', 'Prepara unidades vacías y mantiene limpios los jardines y las áreas comunes.'] },
+  { id: 'property-manager', ind: 'multi', en: 'Property / Assistant Manager', es: 'Gerente / gerente asistente de propiedad', d: ['Runs the office: residents, rent, renewals and the on-site team.', 'Dirige la oficina: residentes, rentas, renovaciones y el equipo en sitio.'] },
 ];
-export const SKILLS = [['Bilingual', 'Bilingüe'], ['Tax Credits', 'Créditos fiscales (Tax Credits)'], ['HVAC', 'HVAC'], ['EPA', 'EPA'], ['CPO', 'CPO']];
+export const SKILLS = [['Safety trained', 'Capacitación en seguridad'], ['Forklift certified', 'Certificación de montacargas'], ['Typing', 'Mecanografía'], ['Microsoft Office', 'Microsoft Office'], ['Bilingual', 'Bilingüe'], ['Tax Credits', 'Créditos fiscales'], ['HVAC', 'HVAC'], ['EPA', 'EPA'], ['CPO', 'CPO']];
 export const AREAS = [
   { id: 'dallas', en: 'Dallas', es: 'Dallas', branch: 'dallas' },
   { id: 'fw', en: 'Fort Worth / Mid-Cities', es: 'Fort Worth / Mid-Cities', branch: 'mid' },
@@ -117,7 +122,7 @@ export function footer(root) {
     <div class="foot-brand">
       <div class="foot-marks"><a class="logo-plate logo-plate-lg" href="${root}index.html"><img src="${root}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel, home" loading="lazy"></a>${tmStamp(root, 'tm-brand')}</div>
       <p class="foot-slogan">${t('Right People, Right Now!', '¡La gente correcta, ahora mismo!')}</p>
-      <p>${t('Apartment staffing specialists since 2010, and more. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Especialistas en personal para apartamentos desde 2010, y más. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
+      <p>${t('Staffing for manufacturing, warehouses, call centers, offices, sales and apartment communities since 2010, plus payrolling services. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos desde 2010, además de servicios de nómina. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
     </div>
     <ul class="foot-branches">${br}</ul>
     <div class="foot-links">
@@ -142,6 +147,31 @@ export function footer(root) {
 </footer>`;
 }
 
+// Round 4: structured data on every page. Organization / EmploymentAgency listing every industry, payrolling and the areas served.
+export const SEO_INDUSTRIES = ['Manufacturing staffing', 'Warehouse and distribution staffing', 'Call center staffing', 'Administrative and office staffing', 'Sales staffing', 'Apartment community (multifamily) staffing'];
+export function jsonLd(desc) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'EmploymentAgency'],
+    name: 'ASAP Personnel',
+    legalName: 'ASAP Personnel, Inc.',
+    url: 'https://asapdo.com/',
+    slogan: 'Right People, Right Now!',
+    description: desc,
+    foundingDate: '2010',
+    founder: { '@type': 'Person', name: 'Evelyn Touchette' },
+    telephone: '+1-' + PHONE.main,
+    openingHours: 'Mo-Fr 08:00-17:00',
+    address: { '@type': 'PostalAddress', streetAddress: '3939 Beltline Rd #500', addressLocality: 'Addison', addressRegion: 'TX', postalCode: '75001', addressCountry: 'US' },
+    areaServed: ['Dallas, TX', 'Fort Worth, TX', 'Mid-Cities, TX', 'Houston, TX', 'The Woodlands, TX', 'Atlanta, GA'].map(name => ({ '@type': 'Place', name })),
+    knowsAbout: ['Manufacturing', 'Warehouse and distribution', 'Call centers', 'Administrative and office', 'Sales', 'Apartment communities (multifamily)', 'Payrolling services'],
+    serviceType: ['Temporary staffing', 'Temp-to-hire staffing', 'Direct hire (buy-out)', 'Payrolling services'],
+    makesOffer: SEO_INDUSTRIES.concat(['Payrolling services']).map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    sameAs: [LINKS.fb, LINKS.li, LINKS.ig, LINKS.x],
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export function page({ root, title, desc, body, active, bodyClass = '' }) {
   const H = header(root, active), F = footer(root);
   const d = JSON.stringify(getDict()).replace(/</g, '\\u003c');
@@ -153,9 +183,16 @@ export function page({ root, title, desc, body, active, bodyClass = '' }) {
 <meta name="robots" content="noindex">
 <title>${title}</title>
 <meta name="description" content="${escAttr(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASAP Personnel">
 <meta property="og:title" content="${escAttr(title)}">
 <meta property="og:description" content="${escAttr(desc)}">
 <meta property="og:image" content="${root}assets/img/og-the-turn.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escAttr(title)}">
+<meta name="twitter:description" content="${escAttr(desc)}">
+<meta name="twitter:image" content="${root}assets/img/og-the-turn.jpg">
+<script type="application/ld+json">${jsonLd(desc)}</script>
 <meta name="theme-color" content="#060D22">
 <link rel="icon" href="${root}assets/brand/favicon.png">
 <link rel="preload" href="${root}assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
