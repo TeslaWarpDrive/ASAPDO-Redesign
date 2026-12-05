@@ -1,0 +1,27 @@
+/* Sunup to Sundown design tokens (exported from the theme-factory custom theme) */
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("../fonts/figtree-var.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  /* round 3 "Quiet Daylight" tokens (theme-factory custom theme, _source/theme-quiet-daylight-r3.md) */
+  --navy:#092954; --slate:#3A4C6B;
+  --dawn:#F7EAE1; --dawn-soft:#FBF3EE;
+  --sky:#E6EFF5; --sky-deep:#D3E2EE;
+  --sand:#F4E8D6;
+  --honey:#E2BC72; --honey-deep:#C99A45;
+  --dusk:#1E2550; --dusk-2:#262E5E; --dusk-text:#E8D9BE;
+  --day:#FFFFFF; --mist:#F3F6F9;
+  --line:rgba(9,41,84,.14);
+  --font-display:"Gambetta",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-xs:15px; --fs-s:16px; --fs-ui:17px; --fs-body:19px; --fs-lead:22px; --fs-h4:24px; --fs-h3:26px; --fs-h2:clamp(30px,3.4vw,44px); --fs-h1:clamp(36px,4.8vw,64px);
+  --r-plate:18px; --r-btn:999px; --r-photo:14px;
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:48px; --sp-6:80px; --sp-7:128px;
+  --shadow-plate:0 18px 44px -28px rgba(9,41,84,.42);
+  --shadow-lift:0 12px 28px -18px rgba(9,41,84,.38);
+  --ease-sun:cubic-bezier(.22,.7,.2,1);
+  --wrap:1180px; --measure:62ch;
+}

@@ -1,0 +1,24 @@
+/* Sunup to Sundown design tokens (exported from the theme-factory custom theme) */
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("../fonts/gambetta-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("../fonts/figtree-var.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --navy:#092954; --slate:#33496E;
+  --dawn:#FFD9BF; --dawn-rose:#F7B9A6; --dawn-soft:#FCE3D3;
+  --sky:#A9D6F2; --sky-high:#6FB3E3;
+  --amber:#F3A632; --gold:#FFC65A;
+  --dusk:#232A63; --dusk-plum:#4A3466; --dusk-text:#FFE7C2;
+  --day:#FFFFFF; --mist:#EEF5FB;
+  --line:rgba(9,41,84,.18);
+  --font-display:"Gambetta",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-xs:15px; --fs-s:16px; --fs-body:19px; --fs-lead:24px; --fs-h4:30px; --fs-h3:37px; --fs-h2:clamp(37px,5vw,59px); --fs-h1:clamp(44px,7.4vw,92px);
+  --r-plate:22px; --r-btn:999px; --r-photo:18px;
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:48px; --sp-6:72px; --sp-7:112px;
+  --shadow-lift:0 18px 40px -18px rgba(9,41,84,.45);
+  --ease-sun:cubic-bezier(.22,.7,.2,1);
+  --wrap:1200px; --measure:62ch;
+}

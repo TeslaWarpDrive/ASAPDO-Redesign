@@ -1,0 +1,15 @@
+/* scene colour classes, driven by CSS custom properties set per hour */
+.layer{transform-origin:50% 100%}
+
+.k-far{fill:var(--k-far)}.k-far2{fill:var(--k-far2)}.k-wb{fill:var(--k-wb)}.k-wbs{fill:var(--k-wbs)}.k-trimb{fill:var(--k-trim)}
+.k-winb{fill:var(--k-win)}.k-litb{fill:#FFD27A;opacity:calc(var(--k-lit) * .8)}
+.k-wall{fill:var(--k-wall)}.k-wall2{fill:var(--k-wall2)}.k-shade{fill:var(--k-shade)}.k-roof{fill:var(--k-roof)}.k-roofs{fill:var(--k-roofs)}
+.k-trim{fill:var(--k-trim)}.k-dark{fill:var(--k-dark)}.k-win{fill:var(--k-win)}.k-lit{fill:#FFD27A;opacity:var(--k-lit)}
+.k-glass{fill:var(--k-win)}.k-officeglow{fill:#FFE2A0;opacity:var(--k-office,0)}.k-doorglow{fill:#FFE7B0;opacity:var(--k-office,0)}
+.k-door{fill:#2D4A6E}.k-awning{fill:#F3A632}.k-metal{fill:#AAB4BE}.k-mrglow{fill:#FFF4C8;opacity:var(--k-mr,0)}
+.k-lawn{fill:var(--k-lawn)}.k-path{fill:var(--k-path)}.k-pool{fill:var(--k-pool)}.k-poolline{stroke:#FFFFFF;stroke-width:3;opacity:.6}
+.k-tree{fill:var(--k-tree)}.k-treed{fill:var(--k-treed)}.k-trunk{fill:var(--k-trunk)}
+.k-post{fill:#2A3346}.k-lamp{fill:#FFE6A8}.k-lampglow{fill:#FFD27A;opacity:calc(var(--k-lamp) * .45)}
+.k-fore{fill:var(--k-fore)}.k-fore2{fill:var(--k-fore2)}.k-bloom{fill:var(--k-bloom)}
+.k-cloud{fill:var(--k-cloud)}.k-cloudg{opacity:.88}.k-star{fill:#FFF6DC;opacity:var(--k-star)}
+.p-navy{fill:#14335F}.p-sky{fill:#5E9FD0}.p-amber{fill:#E8962A}.p-white{fill:#F4F6F8}.p-rose{fill:#C9677A}.p-red{fill:#C0392B}.p-pants{fill:#2B3445}.p-shoe{fill:#1A1F29}.p-cap{fill:#0E2A50}.p-box{fill:#C8A27A}
