@@ -401,15 +401,31 @@ ${T('p', 'Openings change every day, so each role links to ASAP’s live job boa
 }
 
 function teamGroup(P) {
-  const people = TEAM.slice();
-  // Evelyn sits front and centre
-  const order = [1, 3, 5, 7, 9, 11, 0, 12, 10, 8, 6, 4, 2].map((i) => people[i]);
-  return `<div class="team-group" data-gather>
-${order.map((m) => `<figure class="tg${m.slug === 'evelyn-touchette' ? ' lead-tg' : ''}" style="margin-top:0;margin-bottom:-18px">
-<div class="ph">${m.slug ? `<img src="${P}assets/img/team/${m.slug}.jpg" alt="${m.name}" width="${m.slug === 'evelyn-touchette' ? 341 : 600}" height="${m.slug === 'evelyn-touchette' ? 376 : 600}" loading="lazy">` : `<div class="initials" role="img" aria-label="${m.name}, photo coming">${m.initials}</div>`}</div>
-</figure>`).join('\n')}
+  // Evelyn is the centrepiece: a larger portrait in the middle column spanning both rows,
+  // her name always shown. The team sits three-and-three on either side of her.
+  // Hover, focus or tap any photo: it lifts, a name plate wipes open under it, and the
+  // matching name in the list below lights up (and the other way round).
+  const by = Object.fromEntries(TEAM.map((m) => [m.slug || m.initials, m]));
+  const lead = by['evelyn-touchette'];
+  const around = ['mary-chrouk', 'tre-straw', 'yessica-mitchell', 'donna-cerros', 'yesenia-torres', 'byron-tan',
+    'pamela-nunnelley', 'sandra-mireles', 'IR', 'lili-lopez', 'korey-flores', 'CE'].map((k) => by[k]);
+  const key = (m) => m.slug || m.initials.toLowerCase();
+  const photo = (m) => m.slug
+    ? `<img src="${P}assets/img/team/${m.slug}.jpg" alt="" width="${m.slug === 'evelyn-touchette' ? 341 : 600}" height="${m.slug === 'evelyn-touchette' ? 376 : 600}" loading="lazy">`
+    : `<div class="initials" aria-hidden="true">${m.initials}</div>`;
+  const plain = (h) => h;
+  const fig = (m) => `<figure class="tg" data-person="${key(m)}" tabindex="0" aria-label="${m.name}, ${plain(m.t)}" data-es-label="${m.name}, ${plain(m.te)}">
+<div class="ph">${photo(m)}</div>
+<figcaption class="tg-plate" aria-hidden="true"><b>${m.name}</b>${S(m.t, m.te)}${m.slug ? '' : `<small>${S('Photo coming', 'Foto próximamente')}</small>`}</figcaption>
+</figure>`;
+  return `<div class="team-group" data-gather data-team>
+<figure class="tg lead-tg" data-person="${key(lead)}" tabindex="0" aria-label="${lead.name}, ${plain(lead.t)}, founder of ASAP Personnel" data-es-label="${lead.name}, ${plain(lead.te)}, fundadora de ASAP Personnel">
+<div class="ph">${photo(lead)}</div>
+<figcaption class="lead-cap" aria-hidden="true"><b>${lead.name}</b>${S('CEO &amp; President', 'Directora general y presidenta')}<small>${S('Founder', 'Fundadora')}</small></figcaption>
+</figure>
+${around.map(fig).join('\n')}
 </div>
-<ul class="team-names">${TEAM.map((m) => `<li><b>${m.name}</b>${S(m.t, m.te)}${m.slug ? '' : ` <span class="ph-note">${S('(photo coming)', '(foto próximamente)')}</span>`}</li>`).join('')}</ul>`;
+<ul class="team-names" data-team-names>${TEAM.map((m) => `<li data-person="${key(m)}"${m.slug === 'evelyn-touchette' ? ' class="lead-name"' : ''}><b>${m.name}</b>${S(m.t, m.te)}${m.slug ? '' : ` <span class="ph-note">${S('(photo coming)', '(foto próximamente)')}</span>`}</li>`).join('')}</ul>`;
 }
 
 function branchCards(P, big = false) {

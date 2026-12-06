@@ -177,20 +177,66 @@ a.badge:hover{border-color:var(--navy);box-shadow:var(--shadow-lift)}
 .foot .seal{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 3px var(--dusk),0 0 0 4px rgba(226,188,114,.6)}
 .foot a.badge:hover{border-color:#fff}
 
-/* team group composition (gathers on scroll) */
-.team-group{position:relative;overflow-x:clip;display:flex;flex-wrap:wrap;justify-content:center;gap:0;max-width:980px;margin:0 auto;padding:10px 0 0}
-.tg{position:relative;width:clamp(96px,13vw,148px);margin:0 -10px -18px;text-align:center;will-change:transform}
-.tg .ph{border-radius:50%;overflow:hidden;aspect-ratio:1;border:4px solid var(--dusk);box-shadow:0 18px 30px -18px rgba(0,0,0,.6);background:#4A5A8A;transition:transform .35s var(--ease-sun),filter .35s}
-.tg img{width:100%;height:100%;object-fit:cover;filter:brightness(.94) saturate(.95);transition:filter .35s}
-.tg:hover .ph{transform:translateY(-4px)}
-.tg:hover img{filter:brightness(1.08) saturate(1.05)}
-.tg.lead-tg{width:clamp(130px,17vw,200px);z-index:3}
+/* team group: Evelyn at the centre, the team three-and-three either side (gathers on scroll).
+   Hover, focus or tap a photo: it lifts, a name plate wipes open under it, the rest of the
+   group steps back, and the matching name in the list lights up (and the other way round). */
+.team-group{--s:clamp(92px,10.4vw,132px);--L:calc(var(--s) * 1.72);position:relative;display:grid;
+  grid-template-columns:repeat(3,var(--s)) var(--L) repeat(3,var(--s));grid-auto-rows:var(--s);
+  justify-content:center;column-gap:0;row-gap:clamp(18px,2.2vw,30px);max-width:1080px;margin:0 auto;padding:18px 0 clamp(64px,7vw,92px)}
+.tg{position:relative;width:calc(var(--s) + 14px);margin:0 -7px;justify-self:center;text-align:center;will-change:transform;outline:none;cursor:default;-webkit-tap-highlight-color:transparent}
+.tg .ph{border-radius:50%;overflow:hidden;aspect-ratio:1;border:4px solid var(--dusk);box-shadow:0 18px 30px -18px rgba(0,0,0,.6);background:#4A5A8A;
+  transition:transform .45s var(--ease-sun),box-shadow .45s var(--ease-sun)}
+.tg img{width:100%;height:100%;object-fit:cover;filter:brightness(.94) saturate(.95);transition:filter .45s var(--ease-sun)}
 .initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:600 clamp(28px,3.4vw,42px) var(--font-display);color:#fff;background:linear-gradient(160deg,#5E6CA8,#3A4680)}
+
+/* Evelyn: larger, centred across both rows, a quiet honey ring, name always shown */
+.tg.lead-tg{grid-column:4;grid-row:1 / span 2;align-self:center;width:var(--L);margin:0 clamp(10px,1.6vw,22px);z-index:3}
+.lead-tg .ph{border:5px solid var(--dusk);box-shadow:0 0 0 2px var(--honey),0 0 0 9px rgba(226,188,114,.13),0 30px 60px -26px rgba(0,0,0,.75)}
+.lead-tg img{filter:none}
+.lead-cap{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);width:max-content;max-width:280px;text-align:center;line-height:1.25}
+.lead-cap b{display:block;font:500 clamp(21px,2vw,25px)/1.15 var(--font-display);color:#fff;letter-spacing:.005em}
+.lead-cap>span{display:block;margin-top:5px;font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--honey)}
+.lead-cap small{display:block;margin-top:3px;font-size:15px;color:var(--dusk-text)}
+
+/* the name plate (opens with the same clip-path wipe as the day plates; never fades) */
+.tg-plate{position:absolute;left:50%;top:calc(100% - 6px);z-index:6;width:max-content;max-width:min(240px,80vw);padding:10px 16px 11px;
+  transform:translateX(calc(-50% + var(--nudge,0px))) translateY(6px);background:#fff;color:var(--navy);border-radius:12px;
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.6);border-top:3px solid var(--honey);text-align:center;line-height:1.25;pointer-events:none;
+  clip-path:inset(0 50% 100% 50% round 12px);transition:clip-path .38s var(--ease-sun),transform .38s var(--ease-sun)}
+.tg-plate b{display:block;font:500 19px/1.15 var(--font-display);color:var(--navy)}
+.tg-plate>span{display:block;margin-top:3px;font-size:15px;font-weight:600;color:var(--slate)}
+.tg-plate small{display:block;margin-top:2px;font-size:13px;color:var(--slate)}
+
+.tg.is-on{z-index:8}
+.tg.is-on .ph{transform:translateY(-6px) scale(1.14);box-shadow:0 0 0 2px var(--honey),0 26px 44px -18px rgba(0,0,0,.75)}
+.tg.lead-tg.is-on .ph{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 3px var(--honey),0 0 0 12px rgba(226,188,114,.18),0 34px 64px -26px rgba(0,0,0,.8)}
+.tg.is-on img{filter:brightness(1.06) saturate(1.04)}
+.tg.is-on .tg-plate{clip-path:inset(0 0 0 0 round 12px);transform:translateX(calc(-50% + var(--nudge,0px))) translateY(10px)}
+.team-group.has-on .tg:not(.is-on) img,.team-group.has-on .tg:not(.is-on) .initials{filter:brightness(.62) saturate(.7)}
+.tg:focus-visible .ph{outline:3px solid var(--honey);outline-offset:4px}
+
+/* names list, linked to the photos */
 .ph-note{font-size:15px}
-.team-names{columns:3 220px;column-gap:28px;margin:56px auto 0;max-width:980px;padding:0;list-style:none}
-.team-names li{break-inside:avoid;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:17px;color:var(--dusk-text)}
+.team-names{columns:3 220px;column-gap:28px;margin:clamp(40px,4vw,56px) auto 0;max-width:980px;padding:0;list-style:none}
+.team-names li{position:relative;break-inside:avoid;padding:8px 0 8px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:17px;color:var(--dusk-text);
+  cursor:default;transition:padding .3s var(--ease-sun),color .3s}
+.team-names li::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--honey);transform:scale(0);transition:transform .3s var(--ease-sun)}
 .team-names li b{color:#fff;font-weight:600}
 .team-names b{display:block;font-size:18px}
+.team-names li.is-on{padding-left:20px;color:#fff}
+.team-names li.is-on::before{transform:scale(1)}
+.team-names li.lead-name b{font-family:var(--font-display);font-weight:500;font-size:21px}
+.team-names li.lead-name>span{color:var(--honey)}
+
+/* phones and small tablets: Evelyn on top, the team four across underneath */
+@media (max-width:760px){
+  .team-group{--s:clamp(72px,21vw,104px);--L:clamp(150px,42vw,190px);grid-template-columns:repeat(4,var(--s));grid-auto-rows:var(--s);row-gap:16px;padding-bottom:56px}
+  .tg.lead-tg{grid-column:1 / -1;grid-row:1;margin:0 auto 92px;align-self:start}
+  .team-group{grid-template-rows:auto}
+  .tg-plate{max-width:200px;padding:9px 12px 10px}
+  .tg-plate b{font-size:17px}
+  .tg-plate>span{font-size:14px}
+}
 
 /* doors */
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -360,7 +406,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--honey-deep);outl
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .btn:hover,.lift:hover,.tg:hover .ph{transform:none}
+  .btn:hover,.lift:hover{transform:none}
+  .tg.is-on .ph,.tg.lead-tg.is-on .ph{transform:none}
   .reviews-head{position:static}
   .founder-long .portrait{position:relative;top:auto}
 }
