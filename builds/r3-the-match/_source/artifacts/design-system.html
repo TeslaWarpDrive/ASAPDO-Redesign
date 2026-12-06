@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Match Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, premium, trust-first service; a private-bank register, never loud
+   IDEA the match card: a property's need (white half) and a candidate (spruce half) joined at one brass seam
+   PICTURE the paired card itself, shown open and locked
+   COLOUR porcelain ground, spruce ink, brass seam only where two things join
+   TYPE Spectral 500/600 display + Figtree text
+   LAYOUT tokens strip, the card component, then components and rules in two columns */
+:root{color-scheme:light;--porcelain:#F5F7FA;--white:#fff;--mist:#E2E8F2;--ink:#0C2144;--spruce:#163D7A;--slate:#3E4A5E;--brass:#B4500F;--brassl:#F7A24B;--line:#CAD3E1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:30px;margin-top:8px}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+p{max-width:64ch;margin:0 0 1em}
+.lede{font-size:20px;color:var(--slate)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.sw div{border-radius:16px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;border:1px solid var(--line)}
+.sw b{font-size:17px;display:block}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:860px;margin:28px 0;position:relative}
+.half{padding:26px;min-height:230px}
+.need{background:#fff;border-radius:22px 0 0 22px;border:1px solid var(--line);border-right:0}
+.cand{background:var(--ink);color:#EAF0F8;border-radius:0 22px 22px 0}
+.pair:before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:2px;background:var(--brass);transform:translateX(-1px);z-index:2}
+.k{font-size:15px;color:var(--slate);margin:0 0 6px}.cand .k{color:#B6C3D8}
+.role{font-family:Spectral,serif;font-size:28px;font-weight:600;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--mist);color:var(--ink);font-size:15px;font-weight:500;margin:0 6px 6px 0}
+.steps{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:10px;align-items:center;font-size:17px;padding:4px 0}
+.tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--brassl);display:inline-grid;place-items:center;color:var(--brassl);font-size:13px}
+.placed{margin-top:-8px;max-width:860px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 26px;display:flex;gap:14px;align-items:center}
+.placed .seal{width:44px;height:44px;border-radius:50%;border:2px solid var(--brass);display:grid;place-items:center;color:var(--brass);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:600 18px Figtree,sans-serif;text-decoration:none;border:2px solid var(--spruce);margin:0 10px 10px 0}
+.b1{background:var(--spruce);color:#fff}.b2{background:#fff;color:var(--spruce)}.b3{border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:500}
+.badge i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brass);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--brass);flex:none}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+ul.rules li{margin-bottom:8px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.need{border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0}.cand{border-radius:0 0 22px 22px}.pair:before{left:14px;right:14px;top:50%;bottom:auto;width:auto;height:2px}}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>The Match: design system for ASAP Personnel, round 3</h1>
+<p class="lede">Theme "Spruce &amp; Brass", locked with theme-factory. Calm and premium: porcelain ground, spruce ink, and one brass seam that appears only where a property and a person are joined.</p>
+<div class="sw">
+<div style="background:#F5F7FA"><b>Porcelain</b>#F5F7FA page</div>
+<div style="background:#fff"><b>Plate white</b>#FFFFFF need cards, logo plate</div>
+<div style="background:#E2E8F2"><b>Mist</b>#E2E8F2 chips, quiet surfaces</div>
+<div style="background:#0C2144;color:#EAF0F8"><b>Spruce ink</b>#0C2144 text 12.9:1, candidate half</div>
+<div style="background:#163D7A;color:#fff"><b>Spruce</b>#163D7A primary buttons</div>
+<div style="background:#3E4A5E;color:#fff"><b>Slate</b>#3E4A5E secondary text 7.3:1</div>
+<div style="background:#B4500F;color:#fff"><b>Brass</b>#B4500F seam, focus, placed tick</div>
+<div style="background:#F7A24B"><b>Brass light</b>#F7A24B seam on dark 7.4:1</div>
+</div></div></section>
+<section class="band" style="background:#fff"><div class="wrap">
+<h2>The match card (signature component)</h2>
+<p>Two half-cards. Each carries radius only on its outer corners, so when they meet they read as one card. The brass seam is the only decorative line in the system.</p>
+<div class="pair" aria-label="Example match card, illustration">
+<div class="half need"><p class="k">The property needs</p><p class="role">Leasing Agent</p><span class="chip">Bilingual</span><span class="chip">Temp-to-hire</span></div>
+<div class="half cand"><p class="k">A candidate, step by step</p><ul class="steps"><li><span class="tick">✓</span>Application</li><li><span class="tick">✓</span>Personal interview</li><li><span class="tick">✓</span>Skills check: bilingual</li></ul></div>
+</div>
+<div class="placed"><span class="seal" aria-hidden="true">✓</span><div><b>Placed.</b> Illustration only: no real person, pay or stats are shown.</div></div>
+</div></section>
+<section class="band"><div class="wrap grid2">
+<div><h2>Type</h2>
+<p style="font-family:Spectral,serif;font-size:46px;font-weight:600;line-height:1.05;margin:0 0 10px">Spectral 600, display</p>
+<p style="font-family:Spectral,serif;font-size:28px;font-weight:500;margin:0 0 10px">Spectral 500, section titles</p>
+<p style="font-size:19px">Figtree 400 at 19px for body copy, line-height 1.6, under 70 characters a line.</p>
+<p style="font-size:15px;color:#3E4A5E">Figtree 500 at 15px: the smallest size anywhere (chips, footnotes).</p>
+<div class="scroll"><table><tr><th>Step</th><th>Size</th><th>Use</th></tr><tr><td>Display</td><td>38–58px</td><td>H1, one per page</td></tr><tr><td>Title</td><td>30–46px</td><td>Section heads</td></tr><tr><td>Lead</td><td>22px</td><td>Intros, card roles</td></tr><tr><td>Body</td><td>19px</td><td>All reading text</td></tr><tr><td>Small</td><td>15–17px</td><td>Chips, labels, footer</td></tr></table></div>
+</div>
+<div><h2>Buttons and trust row</h2>
+<a class="btn b1" href="#">Request staff</a><a class="btn b2" href="#">Find work</a><a class="btn b3" href="#">Call 972-432-6667</a>
+<p style="font-size:16px;color:#3E4A5E">Primary and secondary carry equal weight for the two doors. 52px tall, pill radius, sentence case.</p>
+<div class="badges">
+<span class="badge"><i></i>BBB A+ Accredited Business</span><span class="badge"><i></i>Certified Woman-Owned Business</span><span class="badge"><i></i>Registered on SAM.gov</span><span class="badge"><i></i>RealPage Credentialed Vendor</span><span class="badge"><i></i>American Staffing Association member</span><span class="badge"><i></i>ASAP Personnel® registered trademark</span>
+</div>
+<p style="font-size:16px;color:#3E4A5E;margin-top:10px">Badges are finished text badges in this system: a brass ring mark plus the organization's name. Each carries an HTML comment marking where ASAP's official seal file (BBB Dynamic Seal, ASA member logo, certifier mark) is swapped in before go-live. Official seals are never copied or redrawn. The BBB badge links to the BBB profile.</p>
+</div></div></section>
+<section class="band" style="background:#fff"><div class="wrap grid2">
+<div><h2>Layout</h2><ul class="rules">
+<li>12-column grid, 1200px max, 24px gutters; the seam sits on the centre line on wide screens.</li>
+<li>Paired layouts: question on the left, answer on the right (need and person, area and branch, chip and listing).</li>
+<li>Phone: pairs stack, the seam turns horizontal. First screen shows the H1 with "apartment", both doors and tap-to-call.</li>
+<li>Logo PNG exactly as supplied, always on a white plate.</li></ul></div>
+<div><h2>Motion</h2><ul class="rules">
+<li>One signature moment on Home: pinned pairing, scroll-scrubbed, fully reversible.</li>
+<li>Secondary: job chips pair with listings (FLIP), trust row settles onto the seam, area pairs with its branch, EN/ES crossfade, header condenses.</li>
+<li>Ease cubic-bezier(.22,.7,.2,1), 500–700ms. Nothing bounces, nothing loops.</li>
+<li>prefers-reduced-motion shows every finished state with no pinning.</li></ul></div>
+</div></section>
+</body></html>

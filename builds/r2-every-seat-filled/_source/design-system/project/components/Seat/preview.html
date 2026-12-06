@@ -1,0 +1,16 @@
+<!-- @dsCard group="Signature" height=230 -->
+<!doctype html><html><head><style>
+body{margin:0;padding:24px;font-family:var(--font-body);background:var(--mist)}
+.row{display:grid;grid-template-columns:repeat(3,220px);gap:20px}
+.seat{border-radius:var(--radius-m);padding:16px;min-height:150px;text-align:left;font:inherit;background:transparent;border:2px dashed var(--seat-dash);color:var(--slate)}
+.seat h3{font:700 22px/1.15 var(--font-display);margin:0 0 8px;color:var(--navy)}
+.filled{background:var(--paper);border:2px solid var(--paper);box-shadow:var(--lift)}
+.sel{border:2px solid var(--blue);background:var(--blue-tint)}
+.st{font:600 16px/1 var(--font-body);display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:var(--radius-s);background:var(--green-tint);color:var(--green-ink)}
+.sel .st{background:var(--blue);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{font:600 15px/1 var(--font-body);padding:6px 8px;border-radius:var(--radius-s);background:var(--blue-tint);color:var(--navy)}
+</style></head><body><div class="row">
+<button class="seat" aria-pressed="false"><h3>Lead Maintenance</h3>Open seat</button>
+<button class="seat filled" aria-pressed="false"><h3>Lead Maintenance</h3><span class="st">&#10003; Filled</span><div class="chips"><span class="chip">HVAC</span><span class="chip">EPA</span></div></button>
+<button class="seat filled sel" aria-pressed="true"><h3>Leasing Agent</h3><span class="st">&#10003; Requested</span><div class="chips"><span class="chip">Bilingual</span><span class="chip">Tax Credits</span></div></button>
+</div></body></html>
