@@ -139,13 +139,55 @@
     }
   }
 
+  /* ---------- team: tie each name to its photo (hover, keyboard focus, tap) ---------- */
+  $$('[data-team]').forEach(function (group) {
+    var list = group.parentNode.querySelector('[data-team-names]');
+    var figs = $$('.tg', group);
+    var rows = list ? $$('li[data-person]', list) : [];
+    var current = null;
+    function nudge(fig) {
+      // keep the name plate on screen at the edges of narrow layouts
+      var plate = fig.querySelector('.tg-plate'); if (!plate) return;
+      fig.style.setProperty('--nudge', '0px');
+      var f = fig.getBoundingClientRect(), w = plate.offsetWidth, pad = 10;
+      var left = f.left + f.width / 2 - w / 2, right = left + w, max = document.documentElement.clientWidth - pad, n = 0;
+      if (left < pad) n = pad - left; else if (right > max) n = max - right;
+      fig.style.setProperty('--nudge', n + 'px');
+    }
+    function on(id) {
+      if (current === id) return;
+      current = id;
+      group.classList.toggle('has-on', !!id);
+      figs.forEach(function (f) { var hit = f.getAttribute('data-person') === id; f.classList.toggle('is-on', hit); if (hit) nudge(f); });
+      rows.forEach(function (r) { r.classList.toggle('is-on', r.getAttribute('data-person') === id); });
+    }
+    function off() { on(null); }
+    figs.forEach(function (f) {
+      var id = f.getAttribute('data-person');
+      f.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(id); });
+      f.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && document.activeElement !== f) off(); });
+      f.addEventListener('focus', function () { on(id); });
+      f.addEventListener('blur', function () { if (current === id) off(); });
+      f.addEventListener('click', function (e) { e.stopPropagation(); on(id); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { off(); f.blur(); } });
+    });
+    rows.forEach(function (r) {
+      var id = r.getAttribute('data-person');
+      r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(id); });
+      r.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
+      r.addEventListener('click', function (e) { e.stopPropagation(); on(current === id ? null : id); });
+    });
+    document.addEventListener('click', function () { if (document.activeElement && group.contains(document.activeElement)) document.activeElement.blur(); off(); });
+    window.addEventListener('resize', function () { figs.forEach(function (f) { if (f.classList.contains('is-on')) nudge(f); }); });
+  });
+
   /* ---------- scroll-linked secondary effects (GSAP) ---------- */
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
   // the team gathers into one group as you arrive
   $$('[data-gather]').forEach(function (group) {
-    var people = $$('.tg', group);
+    var people = $$('.tg:not(.lead-tg)', group);
     people.forEach(function (p, i) {
       var a = (i * 137.5) * Math.PI / 180, d = 60 + (i % 3) * 24;
       gsap.fromTo(p, { x: Math.cos(a) * d, y: Math.sin(a) * d * 0.5 + 30, opacity: 0.4 },
