@@ -202,3 +202,4 @@ Build: `cd _source && node build/site.mjs` (writes all 11 pages). OG image: `pyt
 ## 6 Dec 2026
 - WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
 - Credentials arc: the four logo plates share one size and logo box; federal seal on top, BBB | Woman-Owned and RealPage | ASA mirrored (cred.js lays them out by pair, not angle). Phones and tablets: seal first, then two equal pairs.
+- Federal Contractor badge now links to the public DLA CAGE record (https://cage.dla.mil/Search/Details?id=2098088: CAGE 6LMN3, UEI JMNYVB2WKJH7, Active, SAM expiration 09/23/2027). SAM.gov needs a login; visitors only click "I Agree" on the DLA banner, then land on the record.

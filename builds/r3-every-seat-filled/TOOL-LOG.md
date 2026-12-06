@@ -88,3 +88,4 @@ ASAP is now presented as a staffing company for manufacturing, warehouse and dis
 
 ## 6 Dec 2026
 - WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
+- Federal Contractor badge now links to the public DLA CAGE record (https://cage.dla.mil/Search/Details?id=2098088: CAGE 6LMN3, UEI JMNYVB2WKJH7, Active, SAM expiration 09/23/2027). SAM.gov needs a login; visitors only click "I Agree" on the DLA banner, then land on the record.
