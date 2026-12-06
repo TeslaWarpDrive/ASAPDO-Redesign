@@ -272,7 +272,7 @@ const MARK = {
 const BADGES = [
   { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'official BBB Dynamic Seal for ASAP (BBB ID 90251690), hotlinked from seal-dallas.bbb.org' },
   { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'official WBENC "Women Owned" logo (wbenc.org), black artwork on a light plate, used per Bradley; certifier to be verified before launch' },
-  { id: 'sam', icon: null, en: FED.title, es: FED.title, seal: "final gold Registered Federal Contractor seal (r2-assets/marks, original art, no government insignia), linked to official CAGE record (DLA)" },
+  { id: 'sam', icon: null, en: FED.title, es: FED.title, seal: "final gold Registered Federal Contractor seal (r2-assets/marks, original art, no government insignia), shown as plain IDs, no link (Bradley, 6 Dec)" },
   { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'official RealPage logo (realpage.com), on a light plate' },
   { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'official ASA logo (americanstaffing.net), white artwork on a navy plate; the members-only "ASA Member" lockup can replace it' },
   { id: 'tm', icon: null, en: ['Registered Trademark', 'ASAP Personnel®'], es: ['Marca registrada', 'ASAP Personnel®'], seal: "final gold registered-trademark shield (r2-assets/marks, original art), U.S. Reg. No. 8,164,721, linked to USPTO TSDR serial 99065897" },
@@ -285,7 +285,7 @@ function tmBadge(P) {
   return `<a class="badge badge-tm" href="${TSDR_URL}" ${ext}><span class="mark-tm">${tmShield(P)}</span><span class="b-txt"><b data-es="Marca registrada">Registered Trademark</b><span class="fed-data tm-data"><span class="nw">ASAP PERSONNEL®</span><span class="sep"> · </span><span class="nw"><span data-es="Reg. EE. UU. N.º">U.S. Reg. No.</span> 8,164,721</span></span></span>${T('span', ' (USPTO trademark records, opens in a new tab)', ' (registros de marcas de la USPTO, se abre en una pestaña nueva)', 'class="vh"')}</a>`;
 }
 function fedBadge(P) {
-  return `<a class="badge badge-fed" href="${SAM_URL}" ${ext}><span class="mark-fed">${fedSeal(P)}</span><span class="b-txt"><b data-es="${esc(FED.title[1])}">${FED.title[0]}</b><span data-es="${esc(FED.desig[1])}">${FED.desig[0]}</span>${fedData(true)}</span>${fedVh()}</a>`;
+  return `<span class="badge badge-fed"><span class="mark-fed">${fedSeal(P)}</span><span class="b-txt"><b data-es="${esc(FED.title[1])}">${FED.title[0]}</b><span data-es="${esc(FED.desig[1])}">${FED.desig[0]}</span>${fedData(true)}</span></span>`;
 }
 function badges(P, mode = '') {
   const dark = mode === 'compact';
@@ -340,7 +340,7 @@ function credPlate(P, c) {
   if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33" loading="lazy">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
   if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87" loading="lazy">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
   if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56" loading="lazy">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
-  return `<!-- MARK sam: final gold Registered Federal Contractor seal (r2-assets/marks), linked to official CAGE record (DLA) --><a class="cp cp-own cp-fed" href="${SAM_URL}" ${ext} data-cred="${c.id}" data-at="${c.at}">${fedSeal(P, 140)}<span class="cp-t">${T('b', FED.title[0], FED.title[1])}${T('span', FED.desig[0], FED.desig[1])}${fedData(true)}</span>${fedVh()}</a>`;
+  return `<!-- MARK sam: final gold Registered Federal Contractor seal (r2-assets/marks), IDs as plain text, no link (Bradley, 6 Dec) --><div class="cp cp-own cp-fed" data-cred="${c.id}" data-at="${c.at}">${fedSeal(P, 140)}<span class="cp-t">${T('b', FED.title[0], FED.title[1])}${T('span', FED.desig[0], FED.desig[1])}${fedData(true)}</span></div>`;
 }
 function credSection(P) {
   return `<section class="cred" id="credentials" aria-labelledby="cred-h">
@@ -820,7 +820,6 @@ ${T('p', 'Registered on SAM.gov. ASAP also staffs a set of roles for government 
 <div><dt data-es="Activa hasta">Active through</dt><dd data-es="Septiembre de 2027">September 2027</dd></div>
 <div class="gf-3"><dt>NAICS</dt><dd>561320 · <span data-es="Servicios de personal temporal">Temporary Help Services</span></dd></div>
 </dl>
-<p class="gov-sam"><a href="${SAM_URL}" ${ext}>${S('Official CAGE record (DLA)', 'Registro oficial CAGE (DLA)')}</a>${fedVh()}</p>
 </div>
 </div>
 <div class="gov-roles">

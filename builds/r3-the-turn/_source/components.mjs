@@ -349,7 +349,7 @@ const G = {
 export const CREDS = [
   { slot: 'bbb', g: 'bbb', href: BBB_URL, mark: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70, plate: 'light' }, h: ['BBB Accredited Business · A+', 'Empresa acreditada por el BBB · A+'], s: ['Since 2014', 'Desde 2014'], d: ['Accredited by the Better Business Bureau on 8/11/2014 and rated A+. The profile is public.', 'Acreditada por el Better Business Bureau el 11/8/2014, con calificación A+. El perfil es público.'] },
   { slot: 'woman-owned', g: 'wob', mark: { src: 'wbenc-women-owned.png', w: 1013, h: 450, plate: 'light' }, h: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], s: ['Led by Evelyn Touchette', 'Dirigida por Evelyn Touchette'], d: ['ASAP is a certified woman-owned business, founded and led by a woman minority business owner.', 'ASAP es una empresa certificada propiedad de una mujer, fundada y dirigida por una empresaria de una minoría.'] },
-  { slot: 'federal', g: 'fed', href: FED_URL, fed: true, h: ['Registered Federal Contractor', 'Contratista federal registrado'], s: FED_DESIG, d: ['Registered in the federal System for Award Management (SAM.gov), so agencies and prime contractors can contract with ASAP.', 'Registrada en el sistema federal de adjudicaciones (SAM.gov), para que agencias y contratistas principales puedan contratar a ASAP.'] },
+  { slot: 'federal', g: 'fed', fed: true, h: ['Registered Federal Contractor', 'Contratista federal registrado'], s: FED_DESIG, d: ['Registered in the federal System for Award Management (SAM.gov), so agencies and prime contractors can contract with ASAP.', 'Registrada en el sistema federal de adjudicaciones (SAM.gov), para que agencias y contratistas principales puedan contratar a ASAP.'] },
   { slot: 'realpage', g: 'rp', mark: { src: 'realpage-logo.svg', w: 1348, h: 296, plate: 'light' }, h: ['RealPage', 'RealPage'], s: ['Credentialed Vendor', 'Proveedor acreditado'], d: ['Credentialed through RealPage’s vendor credentialing program.', 'Acreditada mediante el programa de acreditación de proveedores de RealPage.'] },
   { slot: 'asa', g: 'asa', mark: { src: 'asa-logo.svg', w: 333, h: 81, plate: 'dark' }, h: ['American Staffing Association', 'American Staffing Association'], s: ['Member', 'Miembro'], d: ['A member of the national association for the staffing industry.', 'Miembro de la asociación nacional de la industria del personal.'] },
   { slot: 'trademark', g: 'tm', h: ['ASAP Personnel®', 'ASAP Personnel®'], s: ['Registered trademark', 'Marca registrada'], d: ['The ASAP Personnel name and logo are a registered trademark.', 'El nombre y el logotipo de ASAP Personnel son una marca registrada.'] },
@@ -365,7 +365,7 @@ function badge(c, { story = false, root = './' } = {}) {
   return `<li class="cred${c.fed ? ' cred-fed' : ''}">
       <${tag} class="cred-in"${href}>
         ${vis}
-        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS}</span><span class="sr-only"> ${t('(opens the official CAGE record in a new tab)', '(abre el registro oficial CAGE en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
+        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
       </${tag}>
       ${story && !c.fed ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
     </li>`;
@@ -396,7 +396,7 @@ const SC = [
   { k: 'rp', img: ['realpage-logo.svg', 1348, 296, 'RealPage'], plate: 'light', cap: ['Credentialed Vendor', 'Proveedor acreditado'], n: ['RealPage Credentialed Vendor', 'Proveedor acreditado de RealPage'], l: ['Vetted through the vendor program many operators already use.', 'Verificada en el programa de proveedores que muchos operadores ya usan.'] },
   { k: 'asa', img: ['assoc-asa-logo.png', 464, 348, 'American Staffing Association'], plate: 'light', cap: ['Member', 'Miembro'], n: ['American Staffing Association member', 'Miembro de la American Staffing Association'], l: ['Part of the national association for staffing firms.', 'Parte de la asociación nacional de empresas de personal.'] },
   { k: 'wob', img: ['wbenc-women-owned.png', 1013, 450, 'Women Owned (WBENC)'], plate: 'light', cap: ['Certified', 'Certificada'], n: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], l: ['Founded and led by Evelyn Touchette.', 'Fundada y dirigida por Evelyn Touchette.'] },
-  { k: 'fed', seal: true, href: FED_URL, plate: 'seal', n: ['Registered Federal Contractor', 'Contratista federal registrado'], l: FED_DESIG, ids: true },
+  { k: 'fed', seal: true, plate: 'seal', n: ['Registered Federal Contractor', 'Contratista federal registrado'], l: FED_DESIG, ids: true },
 ];
 export function showcase(root) {
   // federal seal on the vertical axis at the top; BBB | Woman-Owned and RealPage | ASA mirror each other (6 Dec)
@@ -519,7 +519,7 @@ export function govSection(root) {
       <h3>${t('Roles for government contracts', 'Puestos para contratos de gobierno')}</h3>
       <ul class="gov-roles">${chips}</ul>
       <dl class="gov-facts">
-        <div><dt>SAM.gov</dt><dd><a href="${FED_URL}" rel="noopener" target="_blank">${t('Registered Federal Contractor', 'Contratista federal registrado')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></a></dd></div>
+        <div><dt>SAM.gov</dt><dd>${t('Registered Federal Contractor', 'Contratista federal registrado')}</dd></div>
         <div><dt>${t('Ownership', 'Propiedad')}</dt><dd>${t('Certified Woman-Owned Business', 'Empresa certificada propiedad de mujeres')}</dd></div>
       </dl>
     </div>

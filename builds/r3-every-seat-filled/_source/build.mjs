@@ -233,7 +233,7 @@ const CREDS = [
     mark: { src: 'blue-seal-96-50-bbb-90251690.png', w: 96, h: 50, alt: 'ASAP Personnel BBB Business Review', plate: 'light', big: { src: 'blue-seal-120-61-bbb-90251690.png', w: 137, h: 70 } } },
   { id: 'woman-owned', mono: 'W', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'],
     mark: { src: 'wbenc-women-owned.png', w: 108, h: 48, alt: 'Women Owned (WBENC)', plate: 'light', big: { w: 144, h: 64 } } },
-  { id: 'sam', own: 1, en: ['Registered Federal Contractor', FED_DES[0]], es: ['Contratista federal registrado', FED_DES[1]], href: SAM_URL, ids: 1 },
+  { id: 'sam', own: 1, en: ['Registered Federal Contractor', FED_DES[0]], es: ['Contratista federal registrado', FED_DES[1]], ids: 1 },
   { id: 'realpage', mono: 'RP', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'],
     mark: { src: 'realpage-logo.svg', w: 100, h: 22, alt: 'RealPage', plate: 'light', big: { w: 120, h: 26 } } },
   { id: 'asa', mono: 'ASA', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'],
@@ -256,9 +256,9 @@ const badge = (c, P = '', big = false) => {
       ${ownImg(c.id, P, big)}` : c.mark ? `<!-- Official mark (${c.id}): exact file from the organization; confirm usage with ASAP before launch -->
       ${markImg(c.mark, P)}` : `<!-- ${c.id}: our own badge; no official mark exists for it -->
       <span class="badge__seal" data-seal="${c.id}" aria-hidden="true">${c.mono}</span>`;
-  const inner = `${lead}<span class="badge__t"><strong${es(c.es[0])}>${c.en[0]}</strong><span${es(c.es[1])}>${c.en[1]}</span>${c.ids ? fedData() : ''}${c.own ? NEWTAB : ''}</span>`;
+  const inner = `${lead}<span class="badge__t"><strong${es(c.es[0])}>${c.en[0]}</strong><span${es(c.es[1])}>${c.en[1]}</span>${c.ids ? fedData() : ''}${c.own && c.href ? NEWTAB : ''}</span>`;
   const href = c.href === 'GOV' ? `${P}government-contracts/index.html` : c.href;
-  return href ? `<li${c.own ? ` class="badges__own badges__own--${c.id}"` : ''}><a class="badge${c.mark ? ' badge--mark' : ''}${c.own ? ' badge--own' : ''}" href="${href}"${c.own ? ' target="_blank"' : ''}${c.href && c.href.startsWith('http') ? ' rel="noopener"' : ''}>${inner}</a></li>` : `<li><span class="badge${c.mark ? ' badge--mark' : ''}">${inner}</span></li>`;
+  return href ? `<li${c.own ? ` class="badges__own badges__own--${c.id}"` : ''}><a class="badge${c.mark ? ' badge--mark' : ''}${c.own ? ' badge--own' : ''}" href="${href}"${c.own ? ' target="_blank"' : ''}${c.href && c.href.startsWith('http') ? ' rel="noopener"' : ''}>${inner}</a></li>` : `<li${c.own ? ` class="badges__own badges__own--${c.id}"` : ''}><span class="badge${c.mark ? ' badge--mark' : ''}${c.own ? ' badge--own' : ''}">${inner}</span></li>`;
 };
 const trust = (P = '', cls = '') => `<section class="trust ${cls}" aria-label="Credentials" data-es-aria-label="Credenciales">
   <canvas aria-hidden="true"></canvas><span class="trust__line trust__line--t" aria-hidden="true"></span><span class="trust__line trust__line--b" aria-hidden="true"></span>
@@ -603,9 +603,9 @@ function seal(P) {
         <ul class="sealm__list">${legend.map(([h, hes, p, pes, href, l, les, fed], i) => {
           const c = CREDS[[1, 3, 2, 0][i]];
           const plate = c.mark ? (c.id === 'bbb' ? `<a class="sealm__mark" href="${BBB}" rel="noopener">${markImg(c.mark, P, true)}</a>` : `<span class="sealm__mark">${markImg(c.mark, P, true)}</span>`)
-            : fed ? `<a class="sealm__mark sealm__mark--own" href="${SAM_URL}" target="_blank" rel="noopener">${ownImg('sam', P, true)}${NEWTAB}</a>`
+            : fed ? `<span class="sealm__mark sealm__mark--own">${ownImg('sam', P, true)}</span>`
             : `<span class="sealm__mark" aria-hidden="true"><span class="mark mark--clean mark--big"><span class="badge__seal">${c.mono}</span></span></span>`;
-          return `<li class="is-on" data-seal-item="${i}"><i aria-hidden="true"></i><div class="sealm__item${fed ? ' sealm__item--own' : ''}">${plate}<div><h3${es(hes)}>${h}</h3><p${es(pes)}>${p}${href && !fed ? ` <a href="${href}"${es(les)}>${l}</a>` : ''}</p>${fed ? `<p class="sealm__data">${fedData()} <a href="${href}"${es(les)}>${l}</a></p>` : ''}</div></div></li>`;
+          return `<li class="is-on" data-seal-item="${i}"><i aria-hidden="true"></i><div class="sealm__item${fed ? ' sealm__item--own' : ''}">${plate}<div><h3${es(hes)}>${h}</h3><p${es(pes)}>${p}${href && !fed ? ` <a href="${href}"${es(les)}>${l}</a>` : ''}</p>${fed ? `<p class="sealm__data">${fedData()}</p>` : ''}</div></div></li>`;
         }).join('')}</ul>
       </div>
     </div>
@@ -936,7 +936,6 @@ ${govSection(P, true)}
     <dl class="samfacts">
       ${[['Legal name', 'Razón social', 'ASAP PERSONNEL, INC.'], ['UEI', 'UEI', 'JMNYVB2WKJH7'], ['CAGE code', 'Código CAGE', '6LMN3'], ['NAICS', 'NAICS', '561320 Temporary Help Services', '561320 Servicios de ayuda temporal'], ['Registered', 'Registrada', 'Since 2011', 'Desde 2011'], ['Status', 'Estado', 'Active through September 2027', 'Activa hasta septiembre de 2027']].map(([k, kes, v, ves]) => `<div><dt${es(kes)}>${k}</dt><dd${ves ? es(ves) : ''}>${v}</dd></div>`).join('')}
     </dl>
-    <p class="samfacts__link"><a href="${SAM_URL}" rel="noopener"${es('Registro oficial CAGE (DLA)')}>Official CAGE record (DLA)</a></p>
   </div>
   <ul class="badges badges--stack">${[2, 1, 0].map((i) => badge(CREDS[i], P, true)).join('')}</ul>
 </div></section>`);
