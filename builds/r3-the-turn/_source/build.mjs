@@ -263,7 +263,6 @@ ${credentials({ variant: 'band', root })}
         <div class="w2"><dt>NAICS</dt><dd>${t('561320 Temporary Help Services', '561320 Servicios de personal temporal')}</dd></div>
         <div><dt>${t('Registered since', 'Registrada desde')}</dt><dd>2011</dd></div>
         <div><dt>${t('Active through', 'Activa hasta')}</dt><dd>${t('September 2027', 'septiembre de 2027')}</dd></div>
-        <div><dt>${t('Cert. No.', 'N.º de cert.')}</dt><dd><!-- Evelyn's actual WBENC certificate number goes here (replace the dashes). Never invent a number. -->WBENC&nbsp;#——</dd></div>
         <div><dt>BBB</dt><dd><a href="${BBB_URL}" rel="noopener" target="_blank">${t('Accredited, A+', 'Acreditada, A+')}</a></dd></div>
       </dl>
     </div>

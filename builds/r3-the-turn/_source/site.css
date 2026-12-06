@@ -547,10 +547,9 @@ a.cred-in:hover .seal { box-shadow: inset 0 0 0 1.5px var(--blue-light); }
 .sc-gl strong { color: #fff; font: 650 16px/1.2 var(--sans); white-space: nowrap; }
 .sc-cap { font: 600 12.5px/1.2 var(--sans); letter-spacing: .01em; color: var(--slate); white-space: nowrap; }
 .sc-plate-dark .sc-cap, .sc-plate-glass .sc-cap { color: var(--moon); }
-.sc-bbb .sc-plate { padding: 8px; } .sc-bbb img { height: 92px; }
-.sc-rp img { height: 26px; }
-.sc-asa img { height: 40px; }
-.sc-wob img { height: 50px; }
+/* every logo plate is the same size with the same logo box, so the ring reads as mirrored pairs (6 Dec) */
+.sc-plate-light { width: 176px; height: 124px; padding: 10px 12px; gap: 8px; }
+.sc-plate-light img { width: 150px; height: 72px; object-fit: contain; }
 .sc-mark.locked .sc-plate-light, .sc:not(.live) .sc-plate-light { box-shadow: 0 0 0 3px rgba(169,181,255,.35), 0 18px 40px -18px rgba(0,0,0,.6); }
 a.sc-plate:focus-visible { outline-offset: 4px; }
 .sc-mark:focus-within { opacity: 1 !important; }

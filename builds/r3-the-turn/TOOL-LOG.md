@@ -128,3 +128,7 @@ The first round-3 pass drew all six badges in this build's own line style, with 
 - Privacy page body (the SMS terms are real; the privacy policy text is a placeholder).
 - Blog article body (marked as a placeholder draft).
 - Team: Isabel Rivera and Clarissa Espinoza are shown as initials tiles with "Photo coming soon"; no AI faces are used.
+
+## 6 Dec 2026
+- WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
+- Seal ring: federal seal moved to the top of the ring; all four logo plates now the same size (176x124, 150x72 logo box); ASA uses the full-colour lockup on a white plate like the others.

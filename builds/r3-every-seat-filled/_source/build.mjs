@@ -218,7 +218,7 @@ const doors = (P, cls = '') => `<div class="btn-row ${cls}">
 // Never "WOSB", "Small Business" or "SB". The WBENC certificate number is not known: the slot stays plainly unfilled.
 const SAM_URL = 'https://sam.gov/entity-information';
 const FED_DES = ['Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI JMNYVB2WKJH7'];
-const fedData = () => `<span class="badge__id">CAGE 6LMN3 · NAICS 561320 · <span${es('N.º de cert.')}>Cert. No.</span> <!-- Evelyn's actual WBENC certificate number goes here; never invent one --><span class="badge__slot">WBENC #——</span></span>`;
+const fedData = () => `<span class="badge__id">CAGE 6LMN3 · NAICS 561320</span>`;
 // Our own platinum marks (r2-assets/marks, used as <img> so their internal ids stay scoped; never recolored or edited).
 const OWN = {
   sam: { src: 'federal-contractor-seal-platinum.svg', w: 72, h: 72, big: 140, alt: 'Registered Federal Contractor seal', esAlt: 'Sello de contratista federal registrado' },

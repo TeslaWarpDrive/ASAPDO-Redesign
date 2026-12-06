@@ -198,3 +198,7 @@ Build: `cd _source && node build/site.mjs` (writes all 11 pages). OG image: `pyt
   - No overflow.
   - The only console errors are the BBB seal hotlinks (blocked in the sandbox; they fall back to the local copies).
   - Shots: `_qa/r4-day-{1440,390}-{0600,0700,0800,0900,1100,1400,1600,1830}.jpg`, `-0800-back`, `-0900-es`, `-note`, `-footer-credit`, `-reduced-motion-stack`.
+
+## 6 Dec 2026
+- WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
+- Credentials arc: the four logo plates share one size and logo box; federal seal on top, BBB | Woman-Owned and RealPage | ASA mirrored (cred.js lays them out by pair, not angle). Phones and tablets: seal first, then two equal pairs.

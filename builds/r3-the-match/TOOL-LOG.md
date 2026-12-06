@@ -180,3 +180,7 @@ Repositioned from apartment staffing to a multi-industry staffing company (brief
   - ES toggle: film labels, chip and H2 switch. `?motion=reduce`: film not live, last stills, static pairs with stills.
   - scrollWidth = viewport at both sizes. No page errors. Console/request failures are only the BBB seal hotlink, Google Fonts (sandbox has no route) and aborted `blob:` range reads from the video element while seeking (benign; both clips stay at readyState 4).
   - Screenshots: `_qa/r4-film-{1440,390}-*.jpg` (scrub stops, ES, reduced) and `_qa/r4-film-match-{1440,390}-*.jpg`.
+
+## 6 Dec 2026
+- WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
+- Palette retoned to Harbor Navy & Signal Orange; BBB uses the official horizontal seal on a white plate in the trust rows.

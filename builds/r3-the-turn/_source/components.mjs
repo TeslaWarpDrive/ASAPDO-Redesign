@@ -326,7 +326,7 @@ export const FED_URL = 'https://sam.gov/entity-information';
 // Never 'WOSB', 'Small Business' or 'SB'. The WBENC certificate number is a plainly unfilled slot until Evelyn supplies it.
 export const FED_DESIG = ['Certified Woman-Owned Business · SAM.gov UEI&nbsp;JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI&nbsp;JMNYVB2WKJH7'];
 export const FED_IDS = 'CAGE&nbsp;6LMN3 · NAICS&nbsp;561320';
-export const fedCert = () => `<!-- Evelyn's actual WBENC certificate number goes here (replace the dashes). Never invent a number. --><span class="fed-cert">${t('Cert. No.', 'N.º de cert.')} WBENC&nbsp;#——</span>`;
+export const fedCert = () => ''; // 6 Dec: WBENC certificate number removed everywhere (no public source to confirm it); add it back only from Evelyn's certificate
 // Trademark stamp (footer, every page; BADGES.md UPDATE 7c). Own shield design, not on or touching the logo.
 // USPTO: serial 99065897, Reg. No. 8,164,721, registered Mar 10, 2026, Principal Register, service mark (checked on TSDR, Dec 4).
 export const TM_URL = 'https://tsdr.uspto.gov/#caseNumber=99065897&amp;caseType=SERIAL_NO&amp;searchType=statusSearch';
@@ -365,7 +365,7 @@ function badge(c, { story = false, root = './' } = {}) {
   return `<li class="cred${c.fed ? ' cred-fed' : ''}">
       <${tag} class="cred-in"${href}>
         ${vis}
-        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS} · ${fedCert()}</span><span class="sr-only"> ${t('(opens SAM.gov in a new tab)', '(abre SAM.gov en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
+        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS}</span><span class="sr-only"> ${t('(opens SAM.gov in a new tab)', '(abre SAM.gov en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
       </${tag}>
       ${story && !c.fed ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
     </li>`;
@@ -392,14 +392,16 @@ export function credentials({ variant = 'band', heading = true, extra = '', root
 // into one seal ring around "Since 2010 · Staffing specialists"; the legend lights in step. Runs backward on
 // scroll up. Reduced motion or no JS: the finished seal, no pin.
 const SC = [
-  { k: 'bbb', href: BBB_URL, img: ['blue-seal-153-100-bbb-90251690.png', 153, 100, 'ASAP Personnel BBB Business Review: BBB Accredited Business, rating A+'], plate: 'light', n: ['BBB Accredited Business, A+', 'Empresa acreditada por el BBB, A+'], l: ['Accredited since 2014 and rated A+.', 'Acreditada desde 2014, con calificación A+.'] },
+  { k: 'bbb', href: BBB_URL, img: ['blue-seal-153-100-bbb-90251690.png', 153, 100, 'ASAP Personnel BBB Business Review: BBB Accredited Business, rating A+'], plate: 'light', cap: ['Accredited since 2014', 'Acreditada desde 2014'], n: ['BBB Accredited Business, A+', 'Empresa acreditada por el BBB, A+'], l: ['Accredited since 2014 and rated A+.', 'Acreditada desde 2014, con calificación A+.'] },
   { k: 'rp', img: ['realpage-logo.svg', 1348, 296, 'RealPage'], plate: 'light', cap: ['Credentialed Vendor', 'Proveedor acreditado'], n: ['RealPage Credentialed Vendor', 'Proveedor acreditado de RealPage'], l: ['Vetted through the vendor program many operators already use.', 'Verificada en el programa de proveedores que muchos operadores ya usan.'] },
-  { k: 'asa', img: ['asa-logo.svg', 333, 81, 'American Staffing Association'], plate: 'dark', cap: ['Member', 'Miembro'], n: ['American Staffing Association member', 'Miembro de la American Staffing Association'], l: ['Part of the national association for staffing firms.', 'Parte de la asociación nacional de empresas de personal.'] },
+  { k: 'asa', img: ['assoc-asa-logo.png', 464, 348, 'American Staffing Association'], plate: 'light', cap: ['Member', 'Miembro'], n: ['American Staffing Association member', 'Miembro de la American Staffing Association'], l: ['Part of the national association for staffing firms.', 'Parte de la asociación nacional de empresas de personal.'] },
   { k: 'wob', img: ['wbenc-women-owned.png', 1013, 450, 'Women Owned (WBENC)'], plate: 'light', cap: ['Certified', 'Certificada'], n: ['Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer'], l: ['Founded and led by Evelyn Touchette.', 'Fundada y dirigida por Evelyn Touchette.'] },
   { k: 'fed', seal: true, href: FED_URL, plate: 'seal', n: ['Registered Federal Contractor', 'Contratista federal registrado'], l: FED_DESIG, ids: true },
 ];
 export function showcase(root) {
-  const A = [-90, -18, 54, 126, 198];
+  // federal seal on the vertical axis at the top; BBB | Woman-Owned and RealPage | ASA mirror each other (6 Dec)
+  const ANG = { fed: -90, bbb: -18, rp: 54, asa: 126, wob: 198 };
+  const A = SC.map(m => ANG[m.k]);
   const marks = SC.map((m, i) => {
     let inner;
     if (m.seal) inner = `<img src="${root}${SEAL_SRC}" width="140" height="140" alt="Registered Federal Contractor seal" loading="lazy" decoding="async">`;
@@ -409,7 +411,7 @@ export function showcase(root) {
     const href = !m.href ? '' : m.k === 'bbb' ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : ` href="${m.href}" rel="noopener" target="_blank" aria-label="Registered Federal Contractor: SAM.gov entity information (opens in a new tab)"${tattr('aria-label', 'Registered Federal Contractor: SAM.gov entity information (opens in a new tab)', 'Contratista federal registrado: información de entidades en SAM.gov (se abre en otra pestaña)')}`;
     return `<li class="sc-mark sc-${m.k}" style="--a:${A[i]}deg"><${tag} class="sc-plate sc-plate-${m.plate}"${href}>${inner}</${tag}></li>`;
   }).join('');
-  const legend = SC.map((m, i) => `<li${m.ids ? ' class="sc-li-fed"' : ''}><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span>${m.ids ? `<span class="sc-ids">${FED_IDS} · ${fedCert()}</span>` : ''}</span></li>`).join('');
+  const legend = SC.map((m, i) => `<li${m.ids ? ' class="sc-li-fed"' : ''}><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span>${m.ids ? `<span class="sc-ids">${FED_IDS}</span>` : ''}</span></li>`).join('');
   return `<section class="sc night" id="credentials" aria-labelledby="sc-h" data-sc>
   <div class="sc-track" data-sc-track>
     <div class="sc-pin">

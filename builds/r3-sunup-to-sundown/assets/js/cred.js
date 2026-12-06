@@ -17,23 +17,28 @@
   var W = 0, H = 0, R = 130, slots = [], cur = 1;
   function layout() {
     W = sky.clientWidth;
-    var mobile = W < 700;
+    var mobile = W < 960; // below this the five plates cannot sit on one arc without touching, so they stack in mirrored pairs
     var sz = plates.map(function (p) { return [p.offsetWidth, p.offsetHeight]; });
     R = mobile ? 84 : Math.max(104, Math.min(130, W * 0.11));
     slots = [];
     if (!mobile) {
+      // desktop: federal seal at the top of the arc, then two mirrored pairs (inner: Woman-Owned | RealPage, outer: BBB | ASA)
       sky.style.height = '';
       H = sky.clientHeight;
       var maxW = Math.max.apply(null, sz.map(function (s) { return s[0]; }));
-      var rx = W / 2 - maxW / 2 - 4, ry = H - sz[0][1] / 2 - 6;
+      var maxH = Math.max.apply(null, sz.map(function (s) { return s[1]; }));
+      var side = Math.max(sz[0][0], sz[1][0], sz[3][0], sz[4][0]);
+      var rx = W / 2 - side / 2 - 4, ry = H - maxH / 2 - 6;
+      var inner = sz[2][0] / 2 + 28 + side / 2;
+      var dx = [-rx, -inner, 0, inner, rx];
       plates.forEach(function (p, i) {
-        var a = parseFloat(p.getAttribute('data-at')) * Math.PI / 180;
-        slots.push({ x: W / 2 + Math.cos(a) * rx, y: Math.min(H - Math.sin(a) * ry, H - sz[i][1] / 2 - 16), w: sz[i][0], h: sz[i][1] });
+        var t = Math.min(1, Math.abs(dx[i]) / rx), yy = H - ry * Math.sqrt(1 - t * t);
+        slots.push({ x: W / 2 + dx[i], y: Math.min(yy, H - sz[i][1] / 2 - 16), w: sz[i][0], h: sz[i][1] });
       });
       if (path) path.setAttribute('d', 'M' + (W / 2 - rx).toFixed(1) + ' ' + H + ' A ' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (W / 2 + rx).toFixed(1) + ' ' + H);
     } else {
-      // phones: BBB and Woman-Owned side by side, the federal contractor plate full width, then RealPage and ASA
-      var g = 12, c = (W - 12) / 4, y = 0, rows = [[0, 1], [2], [3, 4]];
+      // phones: the federal contractor plate full width on top, then BBB | Woman-Owned and RealPage | ASA as equal pairs
+      var g = 12, c = (W - 12) / 4, y = 0, rows = [[2], [0, 1], [3, 4]];
       rows.forEach(function (row) {
         var hh = Math.max.apply(null, row.map(function (i) { return sz[i] ? sz[i][1] : 0; }));
         if (row.length === 1) slots[row[0]] = { x: W / 2, y: y + hh / 2, w: sz[row[0]][0], h: hh };
