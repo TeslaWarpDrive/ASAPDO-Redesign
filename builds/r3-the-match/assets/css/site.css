@@ -772,6 +772,3 @@ html.rm .hb-rows li{opacity:1;transform:none}html.rm .hb-seam{transform:none}
 .np-ic svg{width:17px;height:17px}
 .np-tag{position:absolute;right:10px;bottom:10px;z-index:1;font-size:15px;color:rgba(255,255,255,.88)}
 @media (max-width:700px){.np-tag{display:none}.np-ind{font-size:15px;bottom:8px;left:10px}.np-ic{width:24px;height:24px}}
-
-/* 6 Dec: verify line under the federal IDs */
-.badge .fed-txt>.fed-verify,.fed-inline .fed-txt>.fed-verify{display:block;margin-top:2px}

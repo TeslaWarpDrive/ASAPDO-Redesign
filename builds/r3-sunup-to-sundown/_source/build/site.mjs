@@ -250,7 +250,7 @@ const BBB_URL = 'https://www.bbb.org/us/tx/addison/profile/employment-agencies/a
 // Woman-owned uses the WBENC "Women Owned" logo (black artwork, light plate), per Bradley's decision; certifier to be verified before launch.
 // Registered Federal Contractor: original seal art (r2-assets/marks; no government seal, eagle or flag artwork). Linked to SAM.gov
 // entity information. Designation per BADGES.md updates 7 and 7b; never "WOSB", "Small Business" or "SB".
-const SAM_URL = 'https://cage.dla.mil/';
+const SAM_URL = 'https://cage.dla.mil/Search/Details?id=2098088';
 // Final marks (r2-assets/marks, Bradley Dec 4): gold for this golden-hour template, used as supplied via <img>.
 function fedSeal(P, size = 72, lazy = true) {
   return `<img class="fed-seal" src="${P}assets/img/marks/federal-contractor-seal-gold.svg" alt="Registered Federal Contractor seal" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
@@ -260,8 +260,8 @@ const FED = {
   desig: ['Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI JMNYVB2WKJH7'],
 };
 // muted data line; the WBENC certificate number slot is deliberately unfilled
-const fedData = (cert = false) => `<span class="fed-data">CAGE 6LMN3 · NAICS 561320</span><span class="fed-data fed-verify" data-es="Verifíquelo en cage.dla.mil: haga clic en “I Agree” y busque 6LMN3.">Verify at cage.dla.mil: click “I Agree,” then search 6LMN3.</span>`;
-const fedVh = () => T('span', ' (official CAGE site, opens in a new tab)', ' (sitio oficial de CAGE, se abre en una pestaña nueva)', 'class="vh"');
+const fedData = (cert = false) => `<span class="fed-data">CAGE 6LMN3 · NAICS 561320${cert ? `` : ''}</span>`;
+const fedVh = () => T('span', ' (official CAGE record, opens in a new tab)', ' (registro oficial CAGE, se abre en una pestaña nueva)', 'class="vh"');
 const BBB_SEAL = (P, name, w, h, lazy = true) => `<img src="https://seal-dallas.bbb.org/seals/${name}-bbb-90251690.png" onerror="this.onerror=null;this.src='${P}assets/img/marks/${name}-bbb-90251690.png'" alt="ASAP Personnel BBB Business Review" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 const MARK = {
   bbb: (P, dark) => dark ? BBB_SEAL(P, 'blue-seal-160-82-whitetxt', 160, 82) : BBB_SEAL(P, 'blue-seal-120-61', 137, 70),
@@ -272,7 +272,7 @@ const MARK = {
 const BADGES = [
   { id: 'bbb', icon: 'shield', en: ['BBB Accredited Business', 'A+ rating, accredited since 2014'], es: ['Negocio acreditado por el BBB', 'Calificación A+, acreditado desde 2014'], href: BBB_URL, seal: 'official BBB Dynamic Seal for ASAP (BBB ID 90251690), hotlinked from seal-dallas.bbb.org' },
   { id: 'wob', icon: 'ribbon', en: ['Certified Woman-Owned Business', 'For over 10 years'], es: ['Empresa certificada propiedad de una mujer', 'Por más de 10 años'], seal: 'official WBENC "Women Owned" logo (wbenc.org), black artwork on a light plate, used per Bradley; certifier to be verified before launch' },
-  { id: 'sam', icon: null, en: FED.title, es: FED.title, seal: "final gold Registered Federal Contractor seal (r2-assets/marks, original art, no government insignia), linked to official CAGE site (DLA)" },
+  { id: 'sam', icon: null, en: FED.title, es: FED.title, seal: "final gold Registered Federal Contractor seal (r2-assets/marks, original art, no government insignia), linked to official CAGE record (DLA)" },
   { id: 'realpage', icon: 'check', en: ['RealPage', 'Credentialed Vendor'], es: ['RealPage', 'Proveedor acreditado'], seal: 'official RealPage logo (realpage.com), on a light plate' },
   { id: 'asa', icon: 'group', en: ['American Staffing Association', 'Member'], es: ['American Staffing Association', 'Miembro'], seal: 'official ASA logo (americanstaffing.net), white artwork on a navy plate; the members-only "ASA Member" lockup can replace it' },
   { id: 'tm', icon: null, en: ['Registered Trademark', 'ASAP Personnel®'], es: ['Marca registrada', 'ASAP Personnel®'], seal: "final gold registered-trademark shield (r2-assets/marks, original art), U.S. Reg. No. 8,164,721, linked to USPTO TSDR serial 99065897" },
@@ -340,7 +340,7 @@ function credPlate(P, c) {
   if (c.id === 'realpage') return `${note('realpage', 'official RealPage logo, light plate')}<div class="cp cp-realpage" data-cred="realpage" data-at="${c.at}"><img src="${P}assets/img/marks/realpage-logo.svg" alt="RealPage" width="150" height="33" loading="lazy">${T('span', 'Credentialed Vendor', 'Proveedor acreditado', 'class="cp-l"')}</div>`;
   if (c.id === 'asa') return `${note('asa', 'official ASA full-colour lockup (as shown on asapdo.com), on white')}<div class="cp cp-asa" data-cred="asa" data-at="${c.at}"><img src="${P}assets/img/marks/assoc-asa-logo.png" alt="American Staffing Association" width="116" height="87" loading="lazy">${T('span', 'Member', 'Miembro', 'class="cp-l"')}</div>`;
   if (c.id === 'wob') return `${note('wob', 'official WBENC "Women Owned" logo, light plate, used per Bradley; certifier to be verified before launch')}<div class="cp cp-wob" data-cred="wob" data-at="${c.at}"><img src="${P}assets/img/marks/wbenc-women-owned.png" alt="Women Owned (WBENC)" width="126" height="56" loading="lazy">${T('span', 'Certified Woman-Owned Business', 'Empresa certificada propiedad de una mujer', 'class="cp-l"')}</div>`;
-  return `<!-- MARK sam: final gold Registered Federal Contractor seal (r2-assets/marks), linked to official CAGE site (DLA) --><a class="cp cp-own cp-fed" href="${SAM_URL}" ${ext} data-cred="${c.id}" data-at="${c.at}">${fedSeal(P, 140)}<span class="cp-t">${T('b', FED.title[0], FED.title[1])}${T('span', FED.desig[0], FED.desig[1])}${fedData(true)}</span>${fedVh()}</a>`;
+  return `<!-- MARK sam: final gold Registered Federal Contractor seal (r2-assets/marks), linked to official CAGE record (DLA) --><a class="cp cp-own cp-fed" href="${SAM_URL}" ${ext} data-cred="${c.id}" data-at="${c.at}">${fedSeal(P, 140)}<span class="cp-t">${T('b', FED.title[0], FED.title[1])}${T('span', FED.desig[0], FED.desig[1])}${fedData(true)}</span>${fedVh()}</a>`;
 }
 function credSection(P) {
   return `<section class="cred" id="credentials" aria-labelledby="cred-h">
@@ -820,7 +820,7 @@ ${T('p', 'Registered on SAM.gov. ASAP also staffs a set of roles for government 
 <div><dt data-es="Activa hasta">Active through</dt><dd data-es="Septiembre de 2027">September 2027</dd></div>
 <div class="gf-3"><dt>NAICS</dt><dd>561320 · <span data-es="Servicios de personal temporal">Temporary Help Services</span></dd></div>
 </dl>
-<p class="gov-sam"><a href="${SAM_URL}" ${ext}>${S('Official CAGE site (DLA)', 'Sitio oficial de CAGE (DLA)')}</a>${fedVh()}</p>
+<p class="gov-sam"><a href="${SAM_URL}" ${ext}>${S('Official CAGE record (DLA)', 'Registro oficial CAGE (DLA)')}</a>${fedVh()}</p>
 </div>
 </div>
 <div class="gov-roles">
