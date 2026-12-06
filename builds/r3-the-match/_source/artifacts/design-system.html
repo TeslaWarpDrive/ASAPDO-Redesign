@@ -10,7 +10,7 @@
    COLOUR porcelain ground, spruce ink, brass seam only where two things join
    TYPE Spectral 500/600 display + Figtree text
    LAYOUT tokens strip, the card component, then components and rules in two columns */
-:root{color-scheme:light;--porcelain:#F3F5F4;--white:#fff;--mist:#DFE7E3;--ink:#14302B;--spruce:#1F4A42;--slate:#3D4E49;--brass:#80601F;--brassl:#D9B76E;--line:#C9D5D0}
+:root{color-scheme:light;--porcelain:#F5F7FA;--white:#fff;--mist:#E2E8F2;--ink:#0C2144;--spruce:#163D7A;--slate:#3E4A5E;--brass:#B4500F;--brassl:#F7A24B;--line:#CAD3E1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
@@ -25,9 +25,9 @@ p{max-width:64ch;margin:0 0 1em}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:860px;margin:28px 0;position:relative}
 .half{padding:26px;min-height:230px}
 .need{background:#fff;border-radius:22px 0 0 22px;border:1px solid var(--line);border-right:0}
-.cand{background:var(--ink);color:#E9EFEC;border-radius:0 22px 22px 0}
+.cand{background:var(--ink);color:#EAF0F8;border-radius:0 22px 22px 0}
 .pair:before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:2px;background:var(--brass);transform:translateX(-1px);z-index:2}
-.k{font-size:15px;color:var(--slate);margin:0 0 6px}.cand .k{color:#B7C7C0}
+.k{font-size:15px;color:var(--slate);margin:0 0 6px}.cand .k{color:#B6C3D8}
 .role{font-family:Spectral,serif;font-size:28px;font-weight:600;margin:0 0 12px}
 .chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--mist);color:var(--ink);font-size:15px;font-weight:500;margin:0 6px 6px 0}
 .steps{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:10px;align-items:center;font-size:17px;padding:4px 0}
@@ -49,14 +49,14 @@ ul.rules li{margin-bottom:8px}
 <h1>The Match: design system for ASAP Personnel, round 3</h1>
 <p class="lede">Theme "Spruce &amp; Brass", locked with theme-factory. Calm and premium: porcelain ground, spruce ink, and one brass seam that appears only where a property and a person are joined.</p>
 <div class="sw">
-<div style="background:#F3F5F4"><b>Porcelain</b>#F3F5F4 page</div>
+<div style="background:#F5F7FA"><b>Porcelain</b>#F5F7FA page</div>
 <div style="background:#fff"><b>Plate white</b>#FFFFFF need cards, logo plate</div>
-<div style="background:#DFE7E3"><b>Mist</b>#DFE7E3 chips, quiet surfaces</div>
-<div style="background:#14302B;color:#E9EFEC"><b>Spruce ink</b>#14302B text 12.9:1, candidate half</div>
-<div style="background:#1F4A42;color:#fff"><b>Spruce</b>#1F4A42 primary buttons</div>
-<div style="background:#3D4E49;color:#fff"><b>Slate</b>#3D4E49 secondary text 7.3:1</div>
-<div style="background:#80601F;color:#fff"><b>Brass</b>#80601F seam, focus, placed tick</div>
-<div style="background:#D9B76E"><b>Brass light</b>#D9B76E seam on dark 7.4:1</div>
+<div style="background:#E2E8F2"><b>Mist</b>#E2E8F2 chips, quiet surfaces</div>
+<div style="background:#0C2144;color:#EAF0F8"><b>Spruce ink</b>#0C2144 text 12.9:1, candidate half</div>
+<div style="background:#163D7A;color:#fff"><b>Spruce</b>#163D7A primary buttons</div>
+<div style="background:#3E4A5E;color:#fff"><b>Slate</b>#3E4A5E secondary text 7.3:1</div>
+<div style="background:#B4500F;color:#fff"><b>Brass</b>#B4500F seam, focus, placed tick</div>
+<div style="background:#F7A24B"><b>Brass light</b>#F7A24B seam on dark 7.4:1</div>
 </div></div></section>
 <section class="band" style="background:#fff"><div class="wrap">
 <h2>The match card (signature component)</h2>
@@ -72,16 +72,16 @@ ul.rules li{margin-bottom:8px}
 <p style="font-family:Spectral,serif;font-size:46px;font-weight:600;line-height:1.05;margin:0 0 10px">Spectral 600, display</p>
 <p style="font-family:Spectral,serif;font-size:28px;font-weight:500;margin:0 0 10px">Spectral 500, section titles</p>
 <p style="font-size:19px">Figtree 400 at 19px for body copy, line-height 1.6, under 70 characters a line.</p>
-<p style="font-size:15px;color:#3D4E49">Figtree 500 at 15px: the smallest size anywhere (chips, footnotes).</p>
+<p style="font-size:15px;color:#3E4A5E">Figtree 500 at 15px: the smallest size anywhere (chips, footnotes).</p>
 <div class="scroll"><table><tr><th>Step</th><th>Size</th><th>Use</th></tr><tr><td>Display</td><td>38–58px</td><td>H1, one per page</td></tr><tr><td>Title</td><td>30–46px</td><td>Section heads</td></tr><tr><td>Lead</td><td>22px</td><td>Intros, card roles</td></tr><tr><td>Body</td><td>19px</td><td>All reading text</td></tr><tr><td>Small</td><td>15–17px</td><td>Chips, labels, footer</td></tr></table></div>
 </div>
 <div><h2>Buttons and trust row</h2>
 <a class="btn b1" href="#">Request staff</a><a class="btn b2" href="#">Find work</a><a class="btn b3" href="#">Call 972-432-6667</a>
-<p style="font-size:16px;color:#3D4E49">Primary and secondary carry equal weight for the two doors. 52px tall, pill radius, sentence case.</p>
+<p style="font-size:16px;color:#3E4A5E">Primary and secondary carry equal weight for the two doors. 52px tall, pill radius, sentence case.</p>
 <div class="badges">
 <span class="badge"><i></i>BBB A+ Accredited Business</span><span class="badge"><i></i>Certified Woman-Owned Business</span><span class="badge"><i></i>Registered on SAM.gov</span><span class="badge"><i></i>RealPage Credentialed Vendor</span><span class="badge"><i></i>American Staffing Association member</span><span class="badge"><i></i>ASAP Personnel® registered trademark</span>
 </div>
-<p style="font-size:16px;color:#3D4E49;margin-top:10px">Badges are finished text badges in this system: a brass ring mark plus the organization's name. Each carries an HTML comment marking where ASAP's official seal file (BBB Dynamic Seal, ASA member logo, certifier mark) is swapped in before go-live. Official seals are never copied or redrawn. The BBB badge links to the BBB profile.</p>
+<p style="font-size:16px;color:#3E4A5E;margin-top:10px">Badges are finished text badges in this system: a brass ring mark plus the organization's name. Each carries an HTML comment marking where ASAP's official seal file (BBB Dynamic Seal, ASA member logo, certifier mark) is swapped in before go-live. Official seals are never copied or redrawn. The BBB badge links to the BBB profile.</p>
 </div></div></section>
 <section class="band" style="background:#fff"><div class="wrap grid2">
 <div><h2>Layout</h2><ul class="rules">
