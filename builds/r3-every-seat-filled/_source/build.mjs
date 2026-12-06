@@ -216,9 +216,9 @@ const doors = (P, cls = '') => `<div class="btn-row ${cls}">
 
 // Registered Federal Contractor (update 7/7b): our own seal-style mark, no government artwork. Public SAM.gov IDs approved by Bradley.
 // Never "WOSB", "Small Business" or "SB". The WBENC certificate number is not known: the slot stays plainly unfilled.
-const SAM_URL = 'https://cage.dla.mil/Search/Details?id=2098088';
+const SAM_URL = 'https://cage.dla.mil/';
 const FED_DES = ['Certified Woman-Owned Business · SAM.gov UEI JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI JMNYVB2WKJH7'];
-const fedData = () => `<span class="badge__id">CAGE 6LMN3 · NAICS 561320</span>`;
+const fedData = () => `<span class="badge__id">CAGE 6LMN3 · NAICS 561320</span><span class="badge__id badge__verify"${es('Verifíquelo en cage.dla.mil: haga clic en “I Agree” y busque 6LMN3.')}>Verify at cage.dla.mil: click “I Agree,” then search 6LMN3.</span>`;
 // Our own platinum marks (r2-assets/marks, used as <img> so their internal ids stay scoped; never recolored or edited).
 const OWN = {
   sam: { src: 'federal-contractor-seal-platinum.svg', w: 72, h: 72, big: 140, alt: 'Registered Federal Contractor seal', esAlt: 'Sello de contratista federal registrado' },
@@ -936,7 +936,7 @@ ${govSection(P, true)}
     <dl class="samfacts">
       ${[['Legal name', 'Razón social', 'ASAP PERSONNEL, INC.'], ['UEI', 'UEI', 'JMNYVB2WKJH7'], ['CAGE code', 'Código CAGE', '6LMN3'], ['NAICS', 'NAICS', '561320 Temporary Help Services', '561320 Servicios de ayuda temporal'], ['Registered', 'Registrada', 'Since 2011', 'Desde 2011'], ['Status', 'Estado', 'Active through September 2027', 'Activa hasta septiembre de 2027']].map(([k, kes, v, ves]) => `<div><dt${es(kes)}>${k}</dt><dd${ves ? es(ves) : ''}>${v}</dd></div>`).join('')}
     </dl>
-    <p class="samfacts__link"><a href="${SAM_URL}" rel="noopener"${es('Registro oficial CAGE (DLA)')}>Official CAGE record (DLA)</a></p>
+    <p class="samfacts__link"><a href="${SAM_URL}" rel="noopener"${es('Sitio oficial de CAGE (DLA)')}>Official CAGE site (DLA)</a></p>
   </div>
   <ul class="badges badges--stack">${[2, 1, 0].map((i) => badge(CREDS[i], P, true)).join('')}</ul>
 </div></section>`);

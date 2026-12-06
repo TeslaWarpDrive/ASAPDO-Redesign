@@ -225,7 +225,7 @@ resetI18n();
   const body = `
 <section class="page-hero paper" aria-labelledby="gv-h">
   <div class="wrap gov-hero">
-    <a class="gov-hero-seal" href="${FED_URL}" rel="noopener" target="_blank"><img src="${root}${SEAL_SRC}" width="200" height="200" alt="Registered Federal Contractor seal"><span class="sr-only"> ${t('(official CAGE record, opens in a new tab)', '(registro oficial CAGE, se abre en otra pestaña)')}</span></a>
+    <a class="gov-hero-seal" href="${FED_URL}" rel="noopener" target="_blank"><img src="${root}${SEAL_SRC}" width="200" height="200" alt="Registered Federal Contractor seal"><span class="sr-only"> ${t('(official CAGE site, opens in a new tab)', '(sitio oficial de CAGE, se abre en otra pestaña)')}</span></a>
     <p class="eyebrow">${t('Government contracts', 'Contratos de gobierno')}</p>
     <h1 id="gv-h" class="h-page">${t('Registered on SAM.gov for government contracts.', 'Registrada en SAM.gov para contratos de gobierno.')}</h1>
     <p class="lede">${t('ASAP Personnel is registered on SAM.gov, so agencies and prime contractors can bring us in for government work in the industries below.', 'ASAP Personnel está registrada en SAM.gov, así que agencias y contratistas principales pueden contratarnos para trabajo de gobierno en las industrias de abajo.')}</p>
@@ -259,7 +259,7 @@ ${credentials({ variant: 'band', root })}
         <div><dt>${t('Legal name', 'Razón social')}</dt><dd>ASAP PERSONNEL, INC.</dd></div>
         <div><dt>UEI</dt><dd>JMNYVB2WKJH7</dd></div>
         <div><dt>CAGE</dt><dd>6LMN3</dd></div>
-        <div class="wide"><dt>${t('Status', 'Estatus')}</dt><dd><a href="${FED_URL}" rel="noopener" target="_blank">${t('Registered Federal Contractor', 'Contratista federal registrado')}<span class="sr-only"> ${t('(official CAGE record, opens in a new tab)', '(registro oficial CAGE, se abre en otra pestaña)')}</span></a> · ${t('Certified Woman-Owned Business', 'Empresa certificada propiedad de mujeres')}</dd></div>
+        <div class="wide"><dt>${t('Status', 'Estatus')}</dt><dd><a href="${FED_URL}" rel="noopener" target="_blank">${t('Registered Federal Contractor', 'Contratista federal registrado')}<span class="sr-only"> ${t('(official CAGE site, opens in a new tab)', '(sitio oficial de CAGE, se abre en otra pestaña)')}</span></a> · ${t('Certified Woman-Owned Business', 'Empresa certificada propiedad de mujeres')}</dd></div>
         <div class="w2"><dt>NAICS</dt><dd>${t('561320 Temporary Help Services', '561320 Servicios de personal temporal')}</dd></div>
         <div><dt>${t('Registered since', 'Registrada desde')}</dt><dd>2011</dd></div>
         <div><dt>${t('Active through', 'Activa hasta')}</dt><dd>${t('September 2027', 'septiembre de 2027')}</dd></div>

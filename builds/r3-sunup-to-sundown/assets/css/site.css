@@ -765,3 +765,6 @@ a.badge:hover .mark-fed::after,a.badge:hover .mark-tm::after{transition:backgrou
 @media (min-width:761px){.film-stock{
   -webkit-mask-image:radial-gradient(ellipse calc(var(--o,0)*52%) calc(var(--o,0)*52%) at 50% 50%,#000 58%,transparent 100%);
   mask-image:radial-gradient(ellipse calc(var(--o,0)*52%) calc(var(--o,0)*52%) at 50% 50%,#000 58%,transparent 100%)}}
+
+/* 6 Dec: verify line under the federal IDs */
+.fed-verify{margin-top:2px}

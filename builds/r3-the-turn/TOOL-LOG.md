@@ -132,4 +132,5 @@ The first round-3 pass drew all six badges in this build's own line style, with 
 ## 6 Dec 2026
 - WBENC certificate number removed everywhere (the "Cert. No. WBENC #——" slot). No public source lists it; add it back only from Evelyn's certificate. The Certified Woman-Owned line stays.
 - Seal ring: federal seal moved to the top of the ring; all four logo plates now the same size (176x124, 150x72 logo box); ASA uses the full-colour lockup on a white plate like the others.
-- Federal Contractor badge now links to the public DLA CAGE record (https://cage.dla.mil/Search/Details?id=2098088: CAGE 6LMN3, UEI JMNYVB2WKJH7, Active, SAM expiration 09/23/2027). SAM.gov needs a login; visitors only click "I Agree" on the DLA banner, then land on the record.
+- Federal Contractor badge now links to the public DLA CAGE record (https://cage.dla.mil/: CAGE 6LMN3, UEI JMNYVB2WKJH7, Active, SAM expiration 09/23/2027). SAM.gov needs a login; visitors only click "I Agree" on the DLA banner, then land on the record.
+- Fed badge (Bradley chose 6 Dec): links to https://cage.dla.mil/ with a visible line "Verify at cage.dla.mil: click “I Agree,” then search 6LMN3." CAGE drops deep links for visitors arriving from another site, so no record deep link.

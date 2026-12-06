@@ -321,7 +321,7 @@ export const BLOG = [
 // Woman-owned uses the WBENC "Women Owned" logo (Bradley's decision; certifier to be verified before launch).
 // SAM.gov has no seal, so it keeps the clean line badge.
 // Concept mockup: usage of every mark must be confirmed with ASAP and each organization before launch.
-export const FED_URL = 'https://cage.dla.mil/Search/Details?id=2098088';
+export const FED_URL = 'https://cage.dla.mil/';
 // Designation and reference data for the Registered Federal Contractor mark (BADGES.md UPDATE 7 / 7b).
 // Never 'WOSB', 'Small Business' or 'SB'. The WBENC certificate number is a plainly unfilled slot until Evelyn supplies it.
 export const FED_DESIG = ['Certified Woman-Owned Business · SAM.gov UEI&nbsp;JMNYVB2WKJH7', 'Empresa certificada propiedad de mujeres · SAM.gov UEI&nbsp;JMNYVB2WKJH7'];
@@ -365,7 +365,7 @@ function badge(c, { story = false, root = './' } = {}) {
   return `<li class="cred${c.fed ? ' cred-fed' : ''}">
       <${tag} class="cred-in"${href}>
         ${vis}
-        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS}</span><span class="sr-only"> ${t('(opens the official CAGE record in a new tab)', '(abre el registro oficial CAGE en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
+        <span class="cred-txt"><strong>${t(c.h[0], c.h[1])}</strong><span>${t(c.s[0], c.s[1])}</span>${c.fed ? `<span class="cred-ids">${FED_IDS}</span><span class="cred-ids cred-verify">${t('Verify at cage.dla.mil: click “I Agree,” then search 6LMN3.', 'Verifíquelo en cage.dla.mil: haga clic en “I Agree” y busque 6LMN3.')}</span><span class="sr-only"> ${t('(opens the official CAGE site in a new tab)', '(abre el sitio oficial de CAGE en otra pestaña)')}</span>` : ''}${c.href && !c.fed ? `<span class="cred-link">${t('View profile', 'Ver perfil')}<span class="sr-only"> ${t('(opens in a new tab)', '(se abre en otra pestaña)')}</span></span>` : ''}</span>
       </${tag}>
       ${story && !c.fed ? `<p>${t(c.d[0], c.d[1])}</p>` : ''}
     </li>`;
@@ -408,10 +408,10 @@ export function showcase(root) {
     else if (m.img) inner = `<img src="${root}assets/badges/${m.img[0]}" width="${m.img[1]}" height="${m.img[2]}" alt="${m.img[3]}" loading="lazy" decoding="async">${m.cap ? `<span class="sc-cap">${t(m.cap[0], m.cap[1])}</span>` : ''}`;
     else inner = `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${G[m.g]}</svg><span class="sc-gl"><strong>${t(m.t[0], m.t[1])}</strong><span class="sc-cap">${t(m.cap[0], m.cap[1])}</span></span>`;
     const tag = m.href ? 'a' : 'span';
-    const href = !m.href ? '' : m.k === 'bbb' ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : ` href="${m.href}" rel="noopener" target="_blank" aria-label="Registered Federal Contractor: official CAGE record (opens in a new tab)"${tattr('aria-label', 'Registered Federal Contractor: official CAGE record (opens in a new tab)', 'Contratista federal registrado: registro oficial CAGE (se abre en otra pestaña)')}`;
+    const href = !m.href ? '' : m.k === 'bbb' ? ` href="${m.href}" rel="noopener" target="_blank" aria-label="ASAP Personnel BBB Business Review (opens in a new tab)"${tattr('aria-label', 'ASAP Personnel BBB Business Review (opens in a new tab)', 'Reseña de ASAP Personnel en el BBB (se abre en otra pestaña)')}` : ` href="${m.href}" rel="noopener" target="_blank" aria-label="Registered Federal Contractor: official CAGE site (opens in a new tab)"${tattr('aria-label', 'Registered Federal Contractor: official CAGE site (opens in a new tab)', 'Contratista federal registrado: sitio oficial de CAGE (se abre en otra pestaña)')}`;
     return `<li class="sc-mark sc-${m.k}" style="--a:${A[i]}deg"><${tag} class="sc-plate sc-plate-${m.plate}"${href}>${inner}</${tag}></li>`;
   }).join('');
-  const legend = SC.map((m, i) => `<li${m.ids ? ' class="sc-li-fed"' : ''}><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span>${m.ids ? `<span class="sc-ids">${FED_IDS}</span>` : ''}</span></li>`).join('');
+  const legend = SC.map((m, i) => `<li${m.ids ? ' class="sc-li-fed"' : ''}><span class="sc-num" aria-hidden="true">${i + 1}</span><span><strong>${t(m.n[0], m.n[1])}</strong> <span class="sc-l">${t(m.l[0], m.l[1])}</span>${m.ids ? `<span class="sc-ids">${FED_IDS}</span><span class="sc-ids">${t('Verify at cage.dla.mil: click “I Agree,” then search 6LMN3.', 'Verifíquelo en cage.dla.mil: haga clic en “I Agree” y busque 6LMN3.')}</span>` : ''}</span></li>`).join('');
   return `<section class="sc night" id="credentials" aria-labelledby="sc-h" data-sc>
   <div class="sc-track" data-sc-track>
     <div class="sc-pin">
