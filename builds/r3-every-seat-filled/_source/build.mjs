@@ -86,6 +86,7 @@ const NAV = [
   ['industries', 'Industries', 'Industrias'],
   ['about', 'About', 'Nosotros'],
   ['locations', 'Locations', 'Oficinas'],
+  ['index.html#ai', 'AI consulting', 'Consultoría IA'],
   ['current-employees', 'Current employees', 'Empleados actuales'],
 ];
 const NAV_MORE = [['government-contracts', 'Government contracts', 'Contratos de gobierno'], ['blog', 'Blog', 'Blog'], ['contact', 'Contact', 'Contacto'], ['privacy', 'Privacy and SMS terms', 'Privacidad y términos SMS']];
@@ -102,8 +103,8 @@ const LD = {
   openingHours: 'Mo-Fr 08:00-17:00',
   address: { '@type': 'PostalAddress', streetAddress: '3939 Beltline Rd #500', addressLocality: 'Addison', addressRegion: 'TX', postalCode: '75001', addressCountry: 'US' },
   areaServed: ['Dallas, TX', 'Fort Worth, TX', 'Mid-Cities, TX', 'Houston, TX', 'The Woodlands, TX', 'Atlanta, GA'].map((n) => ({ '@type': 'Place', name: n })),
-  knowsAbout: ['Manufacturing staffing', 'Warehouse and distribution staffing', 'Call center staffing', 'Administrative and office staffing', 'Sales staffing', 'Apartment community (multifamily) staffing', 'Payrolling services', 'Temporary staffing', 'Temp-to-hire staffing'],
-  makesOffer: [...IND_ORDER.map(([, n]) => `${n} staffing`), 'Payrolling services (employer of record)'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, serviceType: n } })),
+  knowsAbout: ['Manufacturing staffing', 'Warehouse and distribution staffing', 'Call center staffing', 'Administrative and office staffing', 'Sales staffing', 'Apartment community (multifamily) staffing', 'Payrolling services', 'AI and automation consulting', 'Temporary staffing', 'Temp-to-hire staffing'],
+  makesOffer: [...IND_ORDER.map(([, n]) => `${n} staffing`), 'Payrolling services (employer of record)', 'AI and automation consulting'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, serviceType: n } })),
   sameAs: ['https://www.facebook.com/ASAPPersonnelIncDallas', 'https://www.linkedin.com/company/asappersonnelinc', 'https://www.instagram.com/asapdallastx', 'https://x.com/ASAPersonnelinc'],
 };
 function head(P, title, desc) {
@@ -135,7 +136,7 @@ function head(P, title, desc) {
 }
 
 function header(P, active) {
-  const link = ([slug, en, esS]) => `<a href="${P}${slug}/index.html"${active === slug ? ' aria-current="page"' : ''}${es(esS)}>${en}</a>`;
+  const link = ([slug, en, esS]) => `<a href="${P}${slug.includes('#') ? slug : slug + '/index.html'}"${active === slug ? ' aria-current="page"' : ''}${es(esS)}>${en}</a>`;
   return `<a class="skip" href="#main"${es('Saltar al contenido')}>Skip to content</a>
 <header class="hdr">
   <div class="wrap hdr__in">
@@ -174,6 +175,7 @@ function footer(P) {
       </ul></div>
       <div><h2${es('Empresa')}>Company</h2><ul>
         <li><a href="${P}industries/index.html"${es('Industrias')}>Industries</a></li>
+        <li><a href="${P}index.html#ai"${es(AI.name[1])}>${AI.name[0]}</a></li>
         <li><a href="${P}about/index.html"${es('Nosotros y equipo')}>About and team</a></li>
         <li><a href="${P}locations/index.html"${es('Oficinas')}>Locations</a></li>
         <li><a href="${P}blog/index.html">Blog</a></li>
@@ -727,6 +729,30 @@ const govSection = (P, full = false) => `<section class="section section--mist g
 </div></section>`;
 // Round 4: compact list of industries + payrolling (replaces apartment photos on About and Locations).
 const indList = (P) => `<div class="stack"><h2${es('Industrias que cubrimos')}>Industries we staff</h2><ul class="gov__roles gov__roles--ind">${[...INDUSTRIES.map((it) => [it.id, it.en[0], it.es[0]]), ['payrolling', PAYROLL.en[0], PAYROLL.es[0]]].map(([id, en, e]) => `<li><a href="${P}industries/index.html#${id}"${es(e)}>${en}</a></li>`).join('')}</ul></div>`;
+// Round 5 (8 Dec): AI & Automation Consulting, a separate second niche beside staffing (copy in _source/ai-copy.json).
+// Built as three seats that fill as you scroll, the site's own metaphor, plus an inquiry form. No deliverable list, by design.
+const AI = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'ai-copy.json'), 'utf8'));
+const aiSection = (P) => `<section class="section ai" id="ai" aria-labelledby="ai-h"><div class="wrap ai__grid">
+  <div class="ai__copy">
+    <p class="ai__kick"><span${es(AI.kicker[1])}>${AI.kicker[0]}</span><b${es(AI.name[1])}>${AI.name[0]}</b></p>
+    <h2 id="ai-h"${es(AI.h2[1])}>${AI.h2[0]}</h2>
+    <p class="lede"${es(AI.body[1])}>${AI.body[0]}</p>
+    <ol class="ai__seats">${AI.steps.map(([h, hEs, p, pEs], i) => `<li class="ai__seat" style="--i:${i}"><span class="ai__n" aria-hidden="true">${i + 1}</span><span><strong${es(hEs)}>${h}</strong><span${es(pEs)}>${p}</span></span></li>`).join('')}</ol>
+    <p class="ai__honest"${es(AI.honest[1])}>${AI.honest[0]}</p>
+  </div>
+  <form class="ai__form" data-plain novalidate aria-labelledby="ai-fh">
+    <div class="form-body req__grid">
+      <h3 id="ai-fh" class="full"${es(AI.formH[1])}>${AI.formH[0]}</h3>
+      <div><label for="ai-name"${es('Su nombre')}>Your name</label><input id="ai-name" type="text" autocomplete="name"></div>
+      <div><label for="ai-co"${es('Empresa')}>Company</label><input id="ai-co" type="text" autocomplete="organization"></div>
+      <div><label for="ai-email"${es('Correo electrónico')}>Email</label><input id="ai-email" type="email" autocomplete="email"></div>
+      <div><label for="ai-phone"${es('Teléfono')}>Phone</label><input id="ai-phone" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="ai-need"${es(AI.need[1])}>${AI.need[0]}</label><textarea id="ai-need"></textarea></div>
+      <div class="full"><button class="btn" type="submit"${es(AI.submit[1])}>${AI.submit[0]}</button></div>
+    </div>
+    <div class="form-done" role="status"><strong${es('Gracias.')}>Thank you.</strong><span${es(AI.done[1])}>${AI.done[0]}</span></div>
+  </form>
+</div></section>`;
 /* ---------- pages ---------- */
 const pages = {};
 
@@ -753,6 +779,7 @@ ${chart()}
 ${industries(P)}
 ${requestForm(P, true)}
 ${journey()}
+${aiSection(P)}
 <section class="section" aria-labelledby="doors-h">
   <div class="wrap">
     <h2 id="doors-h" class="vh"${es('Dos puertas')}>Two doors</h2>
@@ -983,7 +1010,7 @@ ${phead(P, ['Contact', 'Contacto'], 'Talk to the branch nearest you.', 'Hable co
 <section class="section"><div class="wrap split" style="align-items:start">
   <form class="req__panel" data-plain novalidate>
     <div class="form-body req__grid">
-      <div class="full"><label for="c-who"${es('Soy')}>I am</label><select id="c-who" name="who"><option${es('Un empleador')}>An employer</option><option${es('Buscando trabajo')}>Looking for work</option><option${es('Un empleado actual de ASAP')}>A current ASAP employee</option><option${es('Otro')}>Other</option></select></div>
+      <div class="full"><label for="c-who"${es('Soy')}>I am</label><select id="c-who" name="who"><option${es('Un empleador')}>An employer</option><option${es('Buscando trabajo')}>Looking for work</option><option${es('Un empleado actual de ASAP')}>A current ASAP employee</option><option${es('Interesado en consultoría de IA y automatización')}>Interested in AI and automation consulting</option><option${es('Otro')}>Other</option></select></div>
       <div><label for="c-name"${es('Nombre')}>Name</label><input id="c-name" type="text" autocomplete="name"></div>
       <div><label for="c-phone"${es('Teléfono')}>Phone</label><input id="c-phone" type="tel" autocomplete="tel"></div>
       <div class="full"><label for="c-email"${es('Correo electrónico')}>Email</label><input id="c-email" type="email" autocomplete="email"></div>

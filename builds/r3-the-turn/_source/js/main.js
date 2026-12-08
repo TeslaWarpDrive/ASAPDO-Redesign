@@ -185,6 +185,15 @@ if (FINE.matches && !RM.matches) {
   });
 }
 
+// ---------- Round 5: AI steps draw in along their rail once on screen. Reduced motion: shown at once.
+{
+  const ai = $('[data-ai]');
+  if (ai) {
+    if (RM.matches || !('IntersectionObserver' in window)) ai.classList.add('in');
+    else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ai.classList.add('in'); io.disconnect(); } }), { rootMargin: '0px 0px -5% 0px' }); io.observe(ai); }
+  }
+}
+
 // ---------- forms: front end only, never submit
 $$('[data-form]').forEach(f => {
   f.addEventListener('submit', e => {

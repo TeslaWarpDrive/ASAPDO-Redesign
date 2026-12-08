@@ -291,7 +291,7 @@ export function contactForm() {
   </div>
   <div class="field"><label for="c-email">${t('Email', 'Correo electrónico')}</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
   <div class="field"><label for="c-about">${t('I am', 'Soy')}</label>
-    <select id="c-about" name="about"><option>${t('Looking for work', 'Busco trabajo')}</option><option>${t('An employer', 'Un empleador')}</option><option>${t('A current ASAP employee', 'Empleado(a) actual de ASAP')}</option><option>${t('Something else', 'Otra cosa')}</option></select></div>
+    <select id="c-about" name="about"><option>${t('Looking for work', 'Busco trabajo')}</option><option>${t('An employer', 'Un empleador')}</option><option>${t('A current ASAP employee', 'Empleado(a) actual de ASAP')}</option><option>${t('Interested in AI and automation consulting', 'Interesado(a) en consultoría de IA y automatización')}</option><option>${t('Something else', 'Otra cosa')}</option></select></div>
   <div class="field"><label for="c-msg">${t('Message', 'Mensaje')}</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
   <label class="consent"><input type="checkbox" name="sms"><span>${t(SMS[0], SMS[1])}</span></label>
   <p class="form-error" data-error hidden role="alert"></p>
@@ -543,4 +543,45 @@ export function industryBoard(root) {
     <ul class="ib-list">${rows}</ul>
     <p class="ib-note"><a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')} ${arrowIcon}</a></p>
   </aside>`;
+}
+
+// ---------- Round 5 (8 Dec): AI & Automation Consulting, a separate second niche beside staffing.
+// Night chapter: three numbered steps on a rail that draws in, plus an inquiry card. No deliverable list, by design.
+import { readFileSync as _rf } from 'node:fs';
+const AI = JSON.parse(_rf(new URL('./ai-copy.json', import.meta.url), 'utf8'));
+const amp = s => s.replace(/&/g, '&amp;');
+export function aiSection() {
+  const steps = AI.steps.map(([h, hEs, p, pEs], i) => `<li class="ai-step" style="--i:${i}"><span class="ai-num" aria-hidden="true">0${i + 1}</span><div><h3>${t(h, hEs)}</h3><p>${t(p, pEs)}</p></div></li>`).join('');
+  return `<section class="night sec ai-sec" id="ai" aria-labelledby="ai-h">
+  <div class="ai-glow" aria-hidden="true"></div>
+  <div class="wrap ai-grid">
+    <div class="ai-copy">
+      <p class="ai-eyebrow">${t(AI.kicker[0], AI.kicker[1])} <span class="ai-pill">${t(amp(AI.name[0]), AI.name[1])}</span></p>
+      <h2 id="ai-h" class="ai-h">${t(AI.h2[0], AI.h2[1])}</h2>
+      <p class="lede">${t(AI.body[0], AI.body[1])}</p>
+      <ol class="ai-steps" data-ai>${steps}</ol>
+      <p class="ai-honest">${t(AI.honest[0], AI.honest[1])}</p>
+    </div>
+    <div class="ai-card">
+      <h3 class="ai-card-h">${t(AI.formH[0], AI.formH[1])}</h3>
+      <form class="req-form ai-form" data-form novalidate>
+        <div class="field-row">
+          <div class="field"><label for="ai-name">${t('Your name', 'Tu nombre')}</label><input id="ai-name" name="name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="ai-co">${t('Company', 'Empresa')}</label><input id="ai-co" name="company" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="ai-email">${t('Email', 'Correo electrónico')}</label><input id="ai-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="ai-phone">${t('Phone', 'Teléfono')}</label><input id="ai-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="ai-need">${t(AI.need[0], AI.need[1])}</label><textarea id="ai-need" name="need" rows="4"></textarea></div>
+        <p class="form-error" data-error hidden role="alert"></p>
+        <button class="btn btn-blue btn-lg" type="submit">${t(AI.submit[0], AI.submit[1])}</button>
+        <div class="form-done" data-done hidden tabindex="-1">
+          <h3>${t('Thank you.', 'Gracias.')}</h3>
+          <p>${t(AI.done[0], AI.done[1])}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>`;
 }

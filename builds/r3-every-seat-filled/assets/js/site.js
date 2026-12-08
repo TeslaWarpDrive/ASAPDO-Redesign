@@ -279,5 +279,12 @@
     });
   });
 
+  // Round 5: the AI section's three seats fill once the section is on screen (finished state with reduced motion).
+  var ai = document.querySelector('.ai');
+  if (ai) {
+    if (reduce || !('IntersectionObserver' in window)) ai.classList.add('ai--still');
+    else { var aio = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { ai.classList.add('is-in'); aio.disconnect(); } }); }, { threshold: 0.35 }); aio.observe(ai); }
+  }
+
   if (ESF.lang === 'es') swapLang('es');
 })();

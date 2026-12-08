@@ -35,6 +35,7 @@ const NAV = [
   ['about', 'About', 'Nosotros'],
   ['locations', 'Locations', 'Sucursales'],
   ['current-employees', 'Current employees', 'Empleados actuales'],
+  ['index.html#ai', 'AI consulting', 'Consultoría IA'],
   ['blog', 'Blog', 'Blog'],
   ['contact', 'Contact', 'Contacto'],
 ];
@@ -107,8 +108,8 @@ function jsonLd({ title, desc, article }) {
     address: { '@type': 'PostalAddress', streetAddress: '3939 Beltline Rd #500', addressLocality: 'Addison', addressRegion: 'TX', postalCode: '75001', addressCountry: 'US' },
     openingHours: 'Mo-Fr 08:00-17:00',
     areaServed: ['Dallas, TX', 'Fort Worth, TX', 'Mid-Cities, TX', 'Houston, TX', 'The Woodlands, TX', 'Atlanta, GA'].map((n) => ({ '@type': 'City', name: n })),
-    knowsAbout: INDUSTRIES.map((x) => x.en[0]),
-    makesOffer: INDUSTRIES.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.service ? x.en[0] : x.en[0] + ' staffing', serviceType: x.service ? 'Payrolling' : 'Temporary, temp-to-hire and buy out staffing', description: x.en[1] } })),
+    knowsAbout: INDUSTRIES.map((x) => x.en[0]).concat('AI and automation consulting'),
+    makesOffer: INDUSTRIES.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.service ? x.en[0] : x.en[0] + ' staffing', serviceType: x.service ? 'Payrolling' : 'Temporary, temp-to-hire and buy out staffing', description: x.en[1] } })).concat({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI and automation consulting' } }),
     location: BRANCHES.map((b) => ({ '@type': 'Place', name: 'ASAP Personnel ' + b.name, address: b.map, telephone: b.phone })),
     sameAs: [LINKS.facebook, LINKS.linkedin, LINKS.instagram, LINKS.x],
   };
@@ -156,7 +157,7 @@ ${jsonLd({ title, desc, article })}
 <div class="wrap">
 <a class="logo" href="${P}index.html"><img src="${P}assets/img/asap-logo.png" alt="ASAP Personnel" width="1420" height="513"></a>
 <nav class="nav" id="nav" aria-label="Main">
-${NAV.map(([slug, en, es]) => `<a href="${P}${slug}/index.html"${current === slug ? ' aria-current="page"' : ''} data-es="${es}">${en}</a>`).join('\n')}
+${NAV.map(([slug, en, es]) => `<a href="${P}${slug.includes('#') ? slug : slug + '/index.html'}"${current === slug ? ' aria-current="page"' : ''} data-es="${es}">${en}</a>`).join('\n')}
 </nav>
 <div class="head-tools">
 <button class="lang" type="button" aria-pressed="false" aria-label="EN ES, English / Español"><span class="l-en on">EN</span> <span class="l-es">ES</span></button>
@@ -197,6 +198,7 @@ ${T('h2', 'Employers', 'Empleadores')}
 <li><a href="${P}employers/index.html" data-es="Cómo trabajamos">How we work</a></li>
 <li><a href="${P}industries/index.html" data-es="Industrias que atendemos">Industries we staff</a></li>
 <li><a href="${P}employers/index.html#government" data-es="Contratos gubernamentales">Government contracts</a></li>
+<li><a href="${P}index.html#ai" data-es="Consultoría en IA y automatización">AI &amp; Automation Consulting</a></li>
 <li><a href="${P}locations/index.html" data-es="Sucursales">Locations</a></li>
 </ul>
 </div>
@@ -635,6 +637,46 @@ function indPanel() {
 // ---------- pages ----------
 const pages = {};
 
+// Round 5 (8 Dec): AI & Automation Consulting, a separate second niche beside staffing (copy in build/ai-copy.json).
+// Dusk panel: three steps sit on a sun arc (rise, noon, set), the site's own day metaphor. No deliverable list, by design.
+const AI = JSON.parse(fs.readFileSync(new URL('./ai-copy.json', import.meta.url), 'utf8'));
+function aiSection() {
+  const arc = `<svg class="ai-arc" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M10 190 Q300 -60 590 190" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 8" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<section class="section section-dusk ai" id="ai" aria-labelledby="ai-h">
+<div class="wrap">
+<div class="ai-head">
+<p class="ai-kick">${S(AI.kicker[0], AI.kicker[1])} <span class="ai-tag">${S(amp(AI.name[0]), AI.name[1])}</span></p>
+${T('h2', AI.h2[0], AI.h2[1], 'id="ai-h"')}
+${T('p', AI.body[0], AI.body[1], 'class="lead"')}
+</div>
+<div class="ai-sky">${arc}
+<ol class="ai-steps" data-ai>${AI.steps.map(([h, hEs, p, pEs], i) => `<li class="ai-step" style="--i:${i}"><span class="ai-sun" aria-hidden="true"></span>${T('h3', h, hEs)}${T('p', p, pEs)}</li>`).join('')}</ol>
+</div>
+<div class="ai-low">
+${T('p', AI.honest[0], AI.honest[1], 'class="ai-honest"')}
+<div class="ai-formwrap">
+<form class="form" id="ai-form" data-local data-done="ai-done">
+${T('h3', AI.formH[0], AI.formH[1])}
+<div class="grid2">
+<div class="field"><label for="ai-name">${S('Your name', 'Su nombre')}</label><input type="text" id="ai-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="ai-co">${S('Company', 'Empresa')}</label><input type="text" id="ai-co" name="company" autocomplete="organization"></div>
+<div class="field"><label for="ai-email">${S('Email', 'Correo electrónico')}</label><input type="email" id="ai-email" name="email" required autocomplete="email"></div>
+<div class="field"><label for="ai-phone">${S('Phone', 'Teléfono')}</label><input type="tel" id="ai-phone" name="phone" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="ai-need">${S(AI.need[0], AI.need[1])}</label><textarea id="ai-need" name="need"></textarea></div>
+<div><button class="btn btn-amber" type="submit">${S(AI.submit[0], AI.submit[1])}</button></div>
+</form>
+<div class="done" id="ai-done" hidden tabindex="-1" role="status">
+${T('h3', 'Thank you.', 'Gracias.')}
+${T('p', AI.done[0], AI.done[1])}
+<div class="btn-row"><button class="btn btn-line" type="button" data-reset="ai-form">${S('Write another message', 'Escribir otro mensaje')}</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>`;
+}
+
 pages['index.html'] = (P = '') => head({ title: HOME_TITLE, desc: HOME_DESC, depth: 0, current: '' }) + `
 ${theDay(P)}
 ${proofBand(P, { id: 'after-day' })}
@@ -658,6 +700,7 @@ ${T('p', '4-hour minimum billed per assignment. Cancel by 6 PM the day before.',
 </div>
 </section>
 ${industriesSection(P)}
+${aiSection()}
 <section class="section section-mist" id="jobs" tabindex="-1">
 <div class="wrap">
 <div class="sec-head">
@@ -961,7 +1004,7 @@ ${branchCards(P)}
 <fieldset>${T('legend', 'About you', 'Sobre usted')}
 <div class="grid2">
 <div class="field"><label for="c-name">${S('Name', 'Nombre')}</label><input type="text" id="c-name" name="name" required autocomplete="name"></div>
-<div class="field"><label for="c-who">${S('I am', 'Soy')}</label><select id="c-who" name="who"><option data-es="Busco trabajo">Looking for work</option><option data-es="Un empleador">An employer</option><option data-es="Empleado actual de ASAP">A current ASAP employee</option><option data-es="Otro">Something else</option></select></div>
+<div class="field"><label for="c-who">${S('I am', 'Soy')}</label><select id="c-who" name="who"><option data-es="Busco trabajo">Looking for work</option><option data-es="Un empleador">An employer</option><option data-es="Empleado actual de ASAP">A current ASAP employee</option><option data-es="Interesado en consultoría de IA y automatización">Interested in AI and automation consulting</option><option data-es="Otro">Something else</option></select></div>
 <div class="field"><label for="c-email">${S('Email', 'Correo electrónico')}</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
 <div class="field"><label for="c-phone">${S('Phone', 'Teléfono')}</label><input type="tel" id="c-phone" name="phone" autocomplete="tel"></div>
 </div>

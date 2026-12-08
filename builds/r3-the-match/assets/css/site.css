@@ -81,7 +81,7 @@ html.lang-swap main,html.lang-swap .site-footer{opacity:.0}
 .call-btn{min-height:48px;padding:0 18px;font-size:17px}
 .menu-btn{display:none;min-height:48px;min-width:48px;border-radius:999px;border:1px solid var(--line);background:var(--white);font:600 16px var(--f-body);color:var(--ink);padding:0 16px;cursor:pointer}
 .mobile-nav{display:none}
-@media (max-width:1300px){
+@media (max-width:1400px){
   .mainnav{display:none}
   .menu-btn{display:inline-flex;align-items:center}
   .hdr-actions{margin-left:auto}
@@ -772,3 +772,25 @@ html.rm .hb-rows li{opacity:1;transform:none}html.rm .hb-seam{transform:none}
 .np-ic svg{width:17px;height:17px}
 .np-tag{position:absolute;right:10px;bottom:10px;z-index:1;font-size:15px;color:rgba(255,255,255,.88)}
 @media (max-width:700px){.np-tag{display:none}.np-ind{font-size:15px;bottom:8px;left:10px}.np-ic{width:24px;height:24px}}
+
+/* ---------- Round 5: AI & Automation Consulting (ink band; three steps joined on one brass seam) ---------- */
+.ai{scroll-margin-top:110px}
+.ai h2{font-size:clamp(40px,5.4vw,66px);line-height:1.02;margin:14px 0 0}
+.ai .lede{color:var(--on-dark)}
+.ai-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px;font-size:17px;color:var(--on-dark-2)}
+.ai-tag{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:var(--r-pill,999px);border:1px solid var(--brass-l);color:#fff;font-weight:600}
+.ai-steps{list-style:none;margin:clamp(12px,2vw,24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);position:relative}
+.ai-steps::before{content:"";position:absolute;left:28px;right:calc((100% - 2*clamp(18px,3vw,40px))/3 - 28px);top:27px;height:2px;background:var(--brass-l);transform-origin:left center;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.ai-steps.in::before{transform:scaleX(1)}
+.ai-step{position:relative}
+.ai-ring{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);border:1.5px solid var(--brass-l);box-shadow:0 0 0 5px var(--ink),inset 0 0 0 4px var(--ink),inset 0 0 0 5px rgba(247,162,75,.55);color:#fff;font:600 22px/1 var(--f-display);margin-bottom:18px;transform:scale(.6);opacity:0;transition:transform .6s var(--ease) calc(.2s + var(--i)*.3s),opacity .6s var(--ease) calc(.2s + var(--i)*.3s)}
+.ai-steps.in .ai-ring{transform:none;opacity:1}
+.ai-step h3{font:600 clamp(24px,2.2vw,28px)/1.15 var(--f-display);margin:0 0 8px}
+.ai-step p{margin:0;color:var(--on-dark-2)}
+.ai-low{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(40px,6vw,72px)}
+.ai-honest{margin:0;padding-left:20px;border-left:3px solid var(--cta);font:500 clamp(22px,2vw,26px)/1.4 var(--f-display);color:#fff}
+.ai .form{color:var(--ink)}
+.ai .form h3{color:var(--ink)}
+.ai-form-h{font:600 clamp(26px,2.4vw,32px)/1.15 var(--f-display);margin:0 0 20px}
+@media (max-width:860px){.ai-steps{grid-template-columns:1fr}.ai-steps::before{left:27px;right:auto;top:28px;bottom:64px;width:2px;height:auto;transform-origin:top center;transform:scaleY(0)}.ai-steps.in::before{transform:scaleY(1)}.ai-step{display:grid;grid-template-columns:56px 1fr;column-gap:18px}.ai-ring{grid-row:span 2;margin:0}.ai-low{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ai-steps::before,.ai-ring{transition:none}}

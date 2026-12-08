@@ -1,0 +1,17 @@
+{
+ "kicker": ["Also from ASAP", "También de ASAP"],
+ "name": ["AI & Automation Consulting", "Consultoría en IA y automatización"],
+ "h2": ["Less busywork. More business.", "Menos trabajo repetitivo. Más negocio."],
+ "body": ["Beyond staffing, ASAP helps businesses find where AI and automation can take repetitive work off their team's plate, then helps put the right pieces in place. It starts with a conversation about how your business runs today.", "Además del personal, ASAP ayuda a las empresas a encontrar dónde la IA y la automatización pueden quitarle trabajo repetitivo a su equipo, y luego a poner en marcha las piezas correctas. Todo empieza con una conversación sobre cómo funciona su negocio hoy."],
+ "steps": [
+  ["Find the time sinks", "Encontrar lo que consume tiempo", "A plain-English look at where your team's hours go and what could be automated.", "Una revisión en lenguaje sencillo de en qué se van las horas de su equipo y qué se podría automatizar."],
+  ["Choose what fits", "Elegir lo que encaja", "Advice on AI and automation tools that suit how you already work, not the other way around.", "Recomendaciones de herramientas de IA y automatización que se adaptan a su forma de trabajar, y no al revés."],
+  ["Put it to work", "Ponerlo a trabajar", "Help setting it up and getting your team comfortable using it.", "Ayuda para configurarlo y para que su equipo se sienta cómodo usándolo."]
+ ],
+ "honest": ["Not sure if we can help? Ask anyway. If it's outside our lane, we'll tell you upfront and point you to someone who can.", "¿No sabe si podemos ayudarle? Pregunte de todos modos. Si está fuera de nuestro alcance, se lo diremos desde el principio y le recomendaremos a alguien que pueda."],
+ "formH": ["Tell us what you need", "Díganos qué necesita"],
+ "need": ["What would you like to take off your team's plate?", "¿Qué le gustaría quitarle de encima a su equipo?"],
+ "submit": ["Start the conversation", "Empezar la conversación"],
+ "done": ["This preview doesn't send forms, so nothing was sent. Call 972-432-6667 to reach ASAP today.", "Esta versión de vista previa no envía formularios, así que no se envió nada. Llame al 972-432-6667 para hablar con ASAP hoy."],
+ "nav": ["AI consulting", "Consultoría IA"]
+}

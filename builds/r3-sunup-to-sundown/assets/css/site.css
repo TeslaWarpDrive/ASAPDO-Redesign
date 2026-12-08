@@ -765,3 +765,28 @@ a.badge:hover .mark-fed::after,a.badge:hover .mark-tm::after{transition:backgrou
 @media (min-width:761px){.film-stock{
   -webkit-mask-image:radial-gradient(ellipse calc(var(--o,0)*52%) calc(var(--o,0)*52%) at 50% 50%,#000 58%,transparent 100%);
   mask-image:radial-gradient(ellipse calc(var(--o,0)*52%) calc(var(--o,0)*52%) at 50% 50%,#000 58%,transparent 100%)}}
+
+/* ---------- Round 5: AI & Automation Consulting (dusk panel, steps on a sun arc) ---------- */
+.ai{scroll-margin-top:90px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--dusk) 0%,var(--dusk-2) 100%)}
+.ai-head{max-width:760px;display:grid;gap:16px}
+.ai-head h2{color:#fff;font-size:clamp(38px,5vw,64px);line-height:1.04}
+.ai-head .lead{margin:0}
+.ai-kick{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;font-weight:600;font-size:17px;color:var(--dusk-text)}
+.ai-tag{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--honey);color:var(--navy);font-weight:700}
+.ai-sky{position:relative;margin-top:clamp(40px,6vw,72px)}
+.ai-arc{position:absolute;left:0;right:0;top:-8px;width:100%;height:150px;color:var(--honey);opacity:.55}
+.ai-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);position:relative}
+.ai-step{padding-top:var(--y);--y:63px;display:grid;gap:8px;align-content:start;justify-items:center;text-align:center}
+.ai-step:nth-child(2){--y:19px}
+.ai-step p{max-width:32ch}
+.ai-step h3{color:#fff;font-size:var(--fs-h3);margin:0}
+.ai-step p{color:var(--dusk-text);margin:0}
+.ai-sun{position:relative;display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFE2A8,var(--honey) 60%,var(--honey-deep));box-shadow:0 0 0 8px rgba(226,188,114,.16),0 0 40px rgba(226,188,114,.45);margin-bottom:10px;transform:translateY(40px);opacity:0;transition:transform .9s var(--ease-sun) calc(var(--i)*.25s),opacity .9s var(--ease-sun) calc(var(--i)*.25s)}
+.ai-steps.in .ai-sun{transform:none;opacity:1}
+.ai-low{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(48px,6vw,80px)}
+.ai-honest{margin:0;padding:22px 24px;border-radius:var(--r-plate);border:1px solid rgba(232,217,190,.35);color:#fff;font-weight:600;font-size:var(--fs-lead);line-height:1.45;font-family:var(--font-display)}
+.ai-formwrap{background:#fff;color:var(--navy);border-radius:var(--r-plate);padding:clamp(22px,3vw,36px);box-shadow:var(--shadow-plate)}
+.ai-formwrap h3{color:var(--navy);margin:0}
+.ai-formwrap .done{border:0;padding:0}
+@media (max-width:900px){.ai-steps{grid-template-columns:1fr}.ai-step,.ai-step:nth-child(2){--y:0px;grid-template-columns:44px 1fr;column-gap:16px;justify-items:start;text-align:left}.ai-step .ai-sun{grid-row:span 2;margin:0}.ai-arc{display:none}.ai-low{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ai-sun{transition:none;transform:none;opacity:1}}

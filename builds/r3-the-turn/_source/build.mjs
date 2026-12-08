@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { t, tattr, page, resetI18n, LINKS, PHONE, tel, BRANCHES, ROLES, REVIEWS } from './lib.mjs';
-import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, credentials, showcase, industries, industryBoard, INDUSTRIES, govSection, FED_URL, FED_IDS, fedCert, SEAL_SRC, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
+import { heroButtons, bento, film, statement, jobs, reviews, founderTeaser, twoDoors, branches, requestForm, contactForm, BLOG, arrowIcon, aiSection, credentials, showcase, industries, industryBoard, INDUSTRIES, govSection, FED_URL, FED_IDS, fedCert, SEAL_SRC, govNote, govLine, GOV_ROLES, CREDS, BBB_URL } from './components.mjs';
 
 const OUT = path.resolve(import.meta.dirname, '..');
 function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('wrote', rel, (html.length / 1024).toFixed(1) + 'k'); }
@@ -39,6 +39,7 @@ ${statement('Six industries, one standard: every person we send is personally in
 ${film(root)}
 ${showcase(root)}
 ${twoDoors(root)}
+${aiSection()}
 ${jobs(root)}
 ${founderTeaser(root)}
 ${reviews(3, [0, 1, 3])}

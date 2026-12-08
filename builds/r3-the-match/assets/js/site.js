@@ -117,6 +117,11 @@
     var pre=box.querySelector('.area-btn[aria-pressed="true"]')||btns[0];show(pre,false);
   });
 
+  /* ---------- Round 5: AI steps join along the seam once on screen (finished state with reduced motion) ---------- */
+  var aiSteps=document.querySelector('[data-ai]');
+  if(aiSteps){if(RM.matches||!('IntersectionObserver' in window))aiSteps.classList.add('in');
+    else{var aio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){aiSteps.classList.add('in');aio.disconnect()}})},{rootMargin:'0px 0px -10% 0px'});aio.observe(aiSteps)}}
+
   /* ---------- demo forms: never submit anywhere ---------- */
   document.querySelectorAll('form[data-demo-form]').forEach(function(f){
     var role=f.querySelector('#role'),ind=f.querySelector('#industry');var pr=params.get('role'),pi=params.get('industry'),ps=params.get('service');

@@ -187,13 +187,14 @@ NAV = [
  ('government', ('Government','Gobierno')),
  ('about', ('About','Nosotros')),
  ('locations', ('Locations','Sucursales')),
+ ('index.html#ai', ('AI consulting','Consultoría IA')),
  ('blog', ('Blog','Blog')),
  ('contact', ('Contact','Contacto')),
 ]
 
 import json
 SERVICES = ['Manufacturing staffing','Warehouse and distribution staffing','Call center staffing','Administrative and office staffing','Sales staffing',
-            'Apartment community (multifamily) staffing','Payrolling services']
+            'Apartment community (multifamily) staffing','Payrolling services','AI and automation consulting']
 _ld = {
  "@context": "https://schema.org", "@type": "EmploymentAgency", "name": "ASAP Personnel", "legalName": "ASAP PERSONNEL, INC.",
  "url": "https://asapdo.com/",
@@ -252,8 +253,9 @@ def head(title, desc, pre, extra=''):
 
 def header(pre, cur):
     AC = ' aria-current="page"'
-    links = ''.join(f'<a href="{pre}{k}/index.html"{AC if k==cur else ""}>{t(*lab)}</a>' for k,lab in NAV)
-    mlinks = ''.join(f'<li><a href="{pre}{k}/index.html">{t(*lab)}</a></li>' for k,lab in NAV) + f'<li><a href="{pre}current-employees/index.html">{t("Current employees","Empleados actuales")}</a></li>'
+    href = lambda k: f'{pre}{k}' if '#' in k else f'{pre}{k}/index.html'
+    links = ''.join(f'<a href="{href(k)}"{AC if k==cur else ""}>{t(*lab)}</a>' for k,lab in NAV)
+    mlinks = ''.join(f'<li><a href="{href(k)}">{t(*lab)}</a></li>' for k,lab in NAV) + f'<li><a href="{pre}current-employees/index.html">{t("Current employees","Empleados actuales")}</a></li>'
     return f'''<div class="utility"><div class="wrap"><span class="hours">{t("Mon–Fri, 8:00 AM–5:00 PM","Lun–vie, 8:00 AM–5:00 PM")}</span>
 <nav aria-label="Current employees"><a href="{pre}current-employees/index.html">{t("Current employees","Empleados actuales")}</a><a href="{TIMESHEET}" rel="noopener">{t("Time sheet","Hoja de horas")}</a><a href="{LOGIN}" rel="noopener">{t("Employee login","Acceso de empleados")}</a></nav></div></div>
 <header class="site-header"><div class="wrap">
@@ -286,6 +288,7 @@ def footer(pre, scripts=''):
 <li><a href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a></li>
 <li><a href="{pre}industries/index.html">{t("Industries we staff","Industrias que atendemos")}</a></li>
 <li><a href="{pre}government/index.html">{t("Government contracts","Contratos de gobierno")}</a></li>
+<li><a href="{pre}index.html#ai">{t("AI &amp; Automation Consulting","Consultoría en IA y automatización")}</a></li>
 <li><a href="{pre}about/index.html">{t("About and team","Nosotros y equipo")}</a></li>
 <li><a href="{pre}locations/index.html">{t("Locations","Sucursales")}</a></li>
 <li><a href="{pre}blog/index.html">Blog</a></li>
@@ -561,6 +564,33 @@ def hero_board():
             f'<div class="hb-pay">{PAYROLL_IC}<span>{t("Already found the person? Payrolling services.","¿Ya encontró a la persona? Servicios de nómina.")}</span></div></div>'
             f'<p class="caption hb-cap">{t("Example roles, not live openings.","Puestos de ejemplo, no vacantes en vivo.")}</p>')
 
+# ---------- Round 5 (8 Dec): AI & Automation Consulting, a separate second niche beside staffing ----------
+# Three steps joined on one brass seam (the site's "two halves meet" motif), plus an inquiry form. No deliverable list, by design.
+import os as _os
+AI = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'ai-copy.json'), encoding='utf8'))
+def ai_section(pre):
+    amp = lambda x: x.replace('&', '&amp;')
+    steps = ''.join(f'<li class="ai-step" style="--i:{i}"><span class="ai-ring" aria-hidden="true">{i+1}</span><h3>{t(h, hes)}</h3><p>{t(p, pes)}</p></li>' for i,(h,hes,p,pes) in enumerate(AI['steps']))
+    return f'''<section class="band band--ink ai" id="ai" aria-labelledby="ai-h"><div class="wrap">
+<div class="sec-head"><div><p class="ai-kicker">{t(AI["kicker"][0], AI["kicker"][1])} <span class="ai-tag">{t(amp(AI["name"][0]), AI["name"][1])}</span></p>
+<h2 id="ai-h">{t(AI["h2"][0], AI["h2"][1])}</h2></div>
+<div><p class="lede">{t(AI["body"][0], AI["body"][1])}</p></div></div>
+<ol class="ai-steps" data-ai>{steps}</ol>
+<div class="ai-low">
+<p class="ai-honest">{t(AI["honest"][0], AI["honest"][1])}</p>
+<form class="form" data-demo-form novalidate>
+<h3 class="ai-form-h">{t(AI["formH"][0], AI["formH"][1])}</h3>
+<div class="form-grid">
+<div class="field"><label for="ai-name">{t("Your name","Su nombre")} <span class="req">*</span></label><input id="ai-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="ai-co">{t("Company","Empresa")}</label><input id="ai-co" name="company" autocomplete="organization"></div>
+<div class="field"><label for="ai-email">{t("Email","Correo electrónico")} <span class="req">*</span></label><input id="ai-email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="ai-phone">{t("Phone","Teléfono")}</label><input id="ai-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field full"><label for="ai-need">{t(AI["need"][0], AI["need"][1])}</label><textarea id="ai-need" name="need"></textarea></div>
+<div class="full"><button class="btn btn--solid" type="submit">{t(AI["submit"][0], AI["submit"][1])}</button></div></div>
+<div class="form-done" role="status"><span class="placed-seal">{ICON['check']}</span><p><b>{t("Thank you.","Gracias.")}</b> {t(AI["done"][0], AI["done"][1])}</p></div></form>
+</div>
+</div></section>'''
+
 def home(pre):
     return f'''
 <section class="hero"><div class="wrap">
@@ -575,6 +605,7 @@ def home(pre):
 {industries_section(pre)}
 {signature(pre)}
 {film(pre)}
+{ai_section(pre)}
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("Why employers call ASAP","Por qué los empleadores llaman a ASAP")}</h2><p class="lede">{t("The same standards in every industry. These are the facts behind every match.","Los mismos estándares en cada industria. Estos son los hechos detrás de cada emparejamiento.")}</p></div>{proof()}</div></section>
 {credentials(pre)}
@@ -846,7 +877,7 @@ def contact(pre):
 <div class="field"><label for="c-name">{t("Name","Nombre")} <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="c-phone">{t("Phone","Teléfono")} <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
 <div class="field full"><label for="c-email">{t("Email","Correo electrónico")}</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
-<div class="field full"><label for="c-about">{t("I am","Soy")}</label><select id="c-about" name="about"><option data-es="Un empleador">An employer</option><option data-es="Un empleador interesado en servicios de nómina">An employer interested in payrolling services</option><option data-es="Una persona que busca empleo">Someone looking for work</option><option data-es="Un empleado actual de ASAP">A current ASAP employee</option><option data-es="Interesado en contratos de gobierno">Interested in government contracts</option></select></div>
+<div class="field full"><label for="c-about">{t("I am","Soy")}</label><select id="c-about" name="about"><option data-es="Un empleador">An employer</option><option data-es="Un empleador interesado en servicios de nómina">An employer interested in payrolling services</option><option data-es="Una persona que busca empleo">Someone looking for work</option><option data-es="Un empleado actual de ASAP">A current ASAP employee</option><option data-es="Interesado en contratos de gobierno">Interested in government contracts</option><option data-es="Interesado en consultoría de IA y automatización">Interested in AI and automation consulting</option></select></div>
 <div class="field full"><label for="c-msg">{t("Message","Mensaje")}</label><textarea id="c-msg" name="msg"></textarea></div>
 <div class="full"><label class="consent"><input type="checkbox" name="sms"><span>{t(SMS, SMS_ES)}</span></label></div>
 <div class="full"><button class="btn btn--solid" type="submit">{t("Send message","Enviar mensaje")}</button></div></div>

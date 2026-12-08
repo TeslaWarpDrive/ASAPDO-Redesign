@@ -106,6 +106,13 @@
     apply();
   });
 
+  /* ---------- Round 5: AI steps, suns rise along the arc once on screen (finished state with reduced motion) ---------- */
+  var aiSteps = document.querySelector('[data-ai]');
+  if (aiSteps) {
+    if (reduce || !('IntersectionObserver' in window)) aiSteps.classList.add('in');
+    else { var aio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { aiSteps.classList.add('in'); aio.disconnect(); } }); }, { rootMargin: '0px 0px -10% 0px' }); aio.observe(aiSteps); }
+  }
+
   /* ---------- forms: front end only, calm confirmation ---------- */
   $$('form[data-local]').forEach(function (f) {
     f.addEventListener('submit', function (e) {

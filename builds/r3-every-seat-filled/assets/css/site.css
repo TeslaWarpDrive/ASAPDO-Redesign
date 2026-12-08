@@ -59,8 +59,9 @@ p{margin:0 0 1em;max-width:68ch}
 .logo{display:block;flex:none;background:#fff;padding:4px 0}
 .logo img{width:auto;height:56px;transition:height .25s var(--ease)}
 .hdr.is-condensed .logo img{height:44px}
-.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
-.nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:17px;padding:12px 12px;border-radius:var(--r-s);min-height:48px;display:inline-flex;align-items:center}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+@media (max-width:1380px){.hdr__call--wide{display:none}}
+.nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:17px;padding:12px 10px;white-space:nowrap;border-radius:var(--r-s);min-height:48px;display:inline-flex;align-items:center}
 .nav a:hover,.nav a[aria-current=page]{background:var(--blue-tint)}
 .nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--blue)}
 .hdr__tools{display:flex;gap:8px;align-items:center}
@@ -70,7 +71,7 @@ p{margin:0 0 1em;max-width:68ch}
 .menu-btn{display:none;min-height:48px;min-width:48px;border-radius:var(--r-m);border:0;background:var(--navy);color:#fff;font:600 16px var(--body);padding:0 14px;cursor:pointer}
 .hdr__doors{display:none}
 .mnav{display:none}
-@media (max-width:1100px){
+@media (max-width:1200px){
   .nav,.hdr__call--wide{display:none}
   .menu-btn{display:inline-flex;align-items:center}
   .hdr__tools{margin-left:auto}
@@ -797,3 +798,23 @@ a.sealm__mark:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .gov__roles--ind a{display:flex;align-items:center;min-height:52px;padding:10px 18px;color:var(--navy);text-decoration:none}
 .gov__roles--ind a:hover{background:var(--blue-tint);border-radius:var(--r-m)}
 .wk__win--panel.is-big .wk__role{display:none}
+
+/* ---------- Round 5: AI & Automation Consulting (a second niche beside staffing) ---------- */
+.ai{scroll-margin-top:90px;background:linear-gradient(180deg,var(--paper) 0,var(--mist) 100%);border-top:1px solid var(--hairline)}
+.ai__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ai__copy{display:flex;flex-direction:column;gap:18px}
+.ai__kick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font:600 17px/1.2 var(--body);color:var(--slate)}
+.ai__kick b{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--navy);color:#fff;font:700 16px/1 var(--display)}
+.ai h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;letter-spacing:-.02em}
+.ai__seats{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.ai__seat{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-m);border:2px dashed var(--seat-dash);background:transparent;color:var(--navy);transition:border-color .45s var(--ease) calc(var(--i)*.18s),background-color .45s var(--ease) calc(var(--i)*.18s),box-shadow .45s var(--ease) calc(var(--i)*.18s)}
+.ai__seat strong{display:block;font:700 20px/1.2 var(--display);margin-bottom:4px}
+.ai__seat span span{display:block;color:var(--slate);font-size:18px;line-height:1.45}
+.ai__n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--seat-dash);font:800 18px/1 var(--display);color:var(--slate);transition:all .45s var(--ease) calc(var(--i)*.18s)}
+.ai.is-in .ai__seat,.ai--still .ai__seat{border:2px solid transparent;background:#fff;box-shadow:var(--lift)}
+.ai.is-in .ai__n,.ai--still .ai__n{background:var(--green-tint);border-color:var(--green);color:var(--green-ink)}
+.ai__honest{margin:4px 0 0;padding:14px 18px;border-left:4px solid var(--green);background:#fff;border-radius:0 var(--r-m) var(--r-m) 0;font:600 18px/1.45 var(--body);color:var(--navy)}
+.ai__form{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-l);padding:clamp(20px,3vw,36px);box-shadow:var(--lift);position:sticky;top:110px}
+.ai__form h3{font-size:clamp(24px,2.4vw,30px)}
+@media (max-width:900px){.ai__grid{grid-template-columns:1fr}.ai__form{position:static}}
+@media (prefers-reduced-motion:reduce){.ai__seat,.ai__n{transition:none}}

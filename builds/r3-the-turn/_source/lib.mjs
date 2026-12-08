@@ -83,10 +83,11 @@ export function header(root, active) {
     ['industries', 'Industries', 'Industrias'],
     ['about', 'About', 'Nosotros'],
     ['locations', 'Locations', 'Oficinas'],
+    ['index.html#ai', 'AI consulting', 'Consultoría IA'],
     ['blog', 'Blog', 'Blog'],
     ['contact', 'Contact', 'Contacto'],
   ];
-  const links = nav.map(([slug, en, es]) => `<li><a href="${root}${slug}/index.html"${active === slug ? ' aria-current="page"' : ''}>${t(en, es)}</a></li>`).join('');
+  const links = nav.map(([slug, en, es]) => `<li><a href="${root}${slug.includes('#') ? slug : slug + '/index.html'}"${active === slug ? ' aria-current="page"' : ''}>${t(en, es)}</a></li>`).join('');
   return `<a class="skip" href="#main">${t('Skip to content', 'Saltar al contenido')}</a>
 <header class="site-header" data-header>
   <div class="hdr-inner">
@@ -131,6 +132,7 @@ export function footer(root) {
         <li><a href="${root}employers/index.html">${t('Employers', 'Empleadores')}</a></li>
         <li><a href="${root}employers/index.html#request">${t('Request staff', 'Solicitar personal')}</a></li>
         <li><a href="${root}industries/index.html">${t('Industries', 'Industrias')}</a></li>
+        <li><a href="${root}index.html#ai">${t('AI &amp; Automation Consulting', 'Consultoría en IA y automatización')}</a></li>
         <li><a href="${root}government-contracts/index.html">${t('Government contracts', 'Contratos de gobierno')}</a></li>
         <li><a href="${root}about/index.html">${t('About and team', 'Nosotros y equipo')}</a></li>
         <li><a href="${root}blog/index.html">Blog</a></li>
@@ -164,9 +166,9 @@ export function jsonLd(desc) {
     openingHours: 'Mo-Fr 08:00-17:00',
     address: { '@type': 'PostalAddress', streetAddress: '3939 Beltline Rd #500', addressLocality: 'Addison', addressRegion: 'TX', postalCode: '75001', addressCountry: 'US' },
     areaServed: ['Dallas, TX', 'Fort Worth, TX', 'Mid-Cities, TX', 'Houston, TX', 'The Woodlands, TX', 'Atlanta, GA'].map(name => ({ '@type': 'Place', name })),
-    knowsAbout: ['Manufacturing', 'Warehouse and distribution', 'Call centers', 'Administrative and office', 'Sales', 'Apartment communities (multifamily)', 'Payrolling services'],
+    knowsAbout: ['Manufacturing', 'Warehouse and distribution', 'Call centers', 'Administrative and office', 'Sales', 'Apartment communities (multifamily)', 'Payrolling services', 'AI and automation consulting'],
     serviceType: ['Temporary staffing', 'Temp-to-hire staffing', 'Direct hire (buy-out)', 'Payrolling services'],
-    makesOffer: SEO_INDUSTRIES.concat(['Payrolling services']).map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    makesOffer: SEO_INDUSTRIES.concat(['Payrolling services', 'AI and automation consulting']).map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
     sameAs: [LINKS.fb, LINKS.li, LINKS.ig, LINKS.x],
   };
   return JSON.stringify(data).replace(/</g, '\\u003c');
