@@ -210,6 +210,7 @@ ${body}
 ${F}
 <script type="application/json" id="i18n-es">${d}</script>
 <script type="module" src="${root}assets/site.js"></script>
+<script src="${root}assets/hdr-fit.js" defer></script>
 </body>
 </html>`;
 }

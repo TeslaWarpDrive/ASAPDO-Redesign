@@ -92,7 +92,6 @@ html.lang-swap main,html.lang-swap .site-footer{opacity:.0}
 }
 @media (max-width:560px){
   .brand img{width:118px}
-  .call-btn .call-label{display:none}
   .call-btn{padding:0 14px}
   .utility .hours{display:none}
   .site-header .wrap{gap:10px}
@@ -794,3 +793,8 @@ html.rm .hb-rows li{opacity:1;transform:none}html.rm .hb-seam{transform:none}
 .ai-form-h{font:600 clamp(26px,2.4vw,32px)/1.15 var(--f-display);margin:0 0 20px}
 @media (max-width:860px){.ai-steps{grid-template-columns:1fr}.ai-steps::before{left:27px;right:auto;top:28px;bottom:64px;width:2px;height:auto;transform-origin:top center;transform:scaleY(0)}.ai-steps.in::before{transform:scaleY(1)}.ai-step{display:grid;grid-template-columns:56px 1fr;column-gap:18px}.ai-ring{grid-row:span 2;margin:0}.ai-low{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ai-steps::before,.ai-ring{transition:none}}
+
+/* r6: keep phone/menu inside the header on narrow phones */
+@media (max-width:640px){.call-btn .call-label{display:none}}
+/* r6 header fit guard (see assets/js/hdr-fit.js) */
+html.hdr-fit-1 .call-btn .call-label{display:none}html.hdr-fit-1 .call-btn{padding:0 14px}html.hdr-fit-2 .mainnav{display:none}html.hdr-fit-2 .menu-btn{display:inline-flex;align-items:center}html.hdr-fit-2 .hdr-actions{margin-left:auto}html.hdr-fit-2 .mobile-nav{display:block;background:var(--white);border-bottom:1px solid var(--line)}html.hdr-fit-2 .mobile-nav[hidden]{display:none}html.hdr-fit-2 .mobile-nav ul{list-style:none;margin:0;padding:8px var(--gut) 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}html.hdr-fit-2 .mobile-nav a{display:flex;align-items:center;min-height:48px;font-weight:500;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--mist)}

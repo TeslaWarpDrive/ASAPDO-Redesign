@@ -309,7 +309,7 @@ def footer(pre, scripts=''):
 </div>
 <div class="foot-base"><p>© ASAP Personnel.</p><p><a href="{pre}privacy/index.html">{t("Privacy and SMS terms","Privacidad y términos de SMS")}</a></p></div>
 </div></footer>
-<script src="{pre}assets/js/site.js" defer></script>{scripts}
+<script src="{pre}assets/js/site.js" defer></script><script src="{pre}assets/js/hdr-fit.js" defer></script>{scripts}
 </body></html>
 '''
 

@@ -68,7 +68,7 @@ html[lang="es"] .placeholder::before { content: 'Provisional · '; }
 
 /* ---------- header */
 .site-header { position: sticky; top: 0; z-index: 50; padding: 12px var(--gutter); pointer-events: none; }
-.hdr-inner { pointer-events: auto; max-width: calc(var(--wrap) + 40px); margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 8px 8px 8px 10px; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-radius: 999px; box-shadow: 0 0 0 1px rgba(10,18,48,.08), 0 10px 30px -18px rgba(6,13,34,.5); }
+.hdr-inner { pointer-events: auto; max-width: 1420px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 8px 8px 8px 10px; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-radius: 999px; box-shadow: 0 0 0 1px rgba(10,18,48,.08), 0 10px 30px -18px rgba(6,13,34,.5); }
 .logo-plate { display: block; background: #fff; border-radius: 999px; padding: 6px 14px; flex: none; }
 .logo-plate img { width: 128px; height: auto; }
 .main-nav { flex: 1; }
@@ -88,7 +88,7 @@ html[lang="es"] .placeholder::before { content: 'Provisional · '; }
 .mobile-nav a:hover { background: var(--mist); }
 /* Round 5: the AI link makes eight nav items, so the header steps down earlier. */
 @media (max-width: 1500px) { .main-nav a { padding: 0 11px; } }
-@media (max-width: 1400px) { .employee-link { display: none; } .call-num { display: none; } .btn-call { padding: 0; width: 48px; } .btn-call .sr-only { position: absolute !important; } }
+@media (max-width: 1540px) { .employee-link { display: none; } .call-num { display: none; } .btn-call { padding: 0; width: 48px; } .btn-call .sr-only { position: absolute !important; } }
 @media (max-width: 1180px) {
   .main-nav { display: none; } .menu-btn { display: inline-flex; } .hdr-inner { justify-content: space-between; }
   .call-num { display: none; } .btn-call { padding: 0; width: 48px; } .btn-call .sr-only { position: absolute !important; }
@@ -804,3 +804,11 @@ a.sc-plate:focus-visible { outline-offset: 4px; }
 .ai-form { margin-top: 20px; gap: 18px; }
 @media (max-width: 960px) { .ai-grid { grid-template-columns: 1fr; } .ai-card { position: static; } }
 @media (prefers-reduced-motion: reduce) { .ai-steps::before, .ai-step { transition: none; } }
+
+/* r6 header fit guard (see assets/hdr-fit.js): steps down only when the header items don't fit */
+html.hdr-fit-1 .employee-link, html.hdr-fit-1 .call-num { display: none; }
+html.hdr-fit-1 .btn-call { padding: 0; width: 48px; }
+html.hdr-fit-1 .btn-call .sr-only { position: absolute !important; }
+html.hdr-fit-2 .main-nav { display: none; }
+html.hdr-fit-2 .menu-btn { display: inline-flex; }
+html.hdr-fit-2 .hdr-inner { justify-content: space-between; }

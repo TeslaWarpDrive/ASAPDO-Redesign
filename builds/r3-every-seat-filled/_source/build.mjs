@@ -199,6 +199,7 @@ function footer(P) {
 <script src="${P}assets/js/ScrollTrigger.min.js" defer></script>
 <script src="${P}assets/js/Flip.min.js" defer></script>
 <script src="${P}assets/js/site.js" defer></script>
+<script src="${P}assets/js/hdr-fit.js" defer></script>
 <script src="${P}assets/js/walkin.js" defer></script>
 <script src="${P}assets/js/chart.js" defer></script>
 <script src="${P}assets/js/moments.js" defer></script>

@@ -225,6 +225,7 @@ ${credit ? `<span class="media-credit">${S('Stock footage:', 'Video de archivo:'
 <script defer src="${P}assets/js/ScrollTrigger.min.js"></script>
 ${extraScripts}
 <script defer src="${P}assets/js/site.js"></script>
+<script defer src="${P}assets/js/hdr-fit.js"></script>
 </body>
 </html>
 `;

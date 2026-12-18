@@ -818,3 +818,5 @@ a.sealm__mark:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ai__form h3{font-size:clamp(24px,2.4vw,30px)}
 @media (max-width:900px){.ai__grid{grid-template-columns:1fr}.ai__form{position:static}}
 @media (prefers-reduced-motion:reduce){.ai__seat,.ai__n{transition:none}}
+/* r6 header fit guard (see assets/js/hdr-fit.js) */
+html.hdr-fit-1 .hdr__call--wide{display:none}html.hdr-fit-2 .nav{display:none}html.hdr-fit-2 .menu-btn{display:inline-flex;align-items:center}html.hdr-fit-2 .hdr__tools{margin-left:auto}html.hdr-fit-2 .mnav{border-top:1px solid var(--hairline);background:#fff}html.hdr-fit-2 .mnav.is-open{display:block}html.hdr-fit-2 .mnav ul{list-style:none;margin:0;padding:8px var(--gut) 20px}html.hdr-fit-2 .mnav a{display:flex;min-height:52px;align-items:center;font-weight:600;font-size:19px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--hairline)}
