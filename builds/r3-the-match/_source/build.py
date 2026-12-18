@@ -124,16 +124,16 @@ _IC = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 # key, icon, (name en, es), (short en, es), (copy en, es)
 IND = [
  ('manufacturing', _IC('<path d="M3 21V10l6 4v-4l6 4V5h3l1 16z"/><path d="M3 21h18"/>'),
-  ('Manufacturing','Manufactura'), ('Manufacturing','Manufactura'),
+  ('Manufacturing &amp; light industrial','Manufactura e industria ligera'), ('Manufacturing','Manufactura'),
   ('Machine operators and production and assembly associates for plants and shops.','Operadores de máquinas y asociados de producción y ensamble para plantas y talleres.')),
  ('warehouse', _IC('<path d="M3 9l9-5 9 5v12H3z"/><path d="M7 21v-8h10v8M7 17h10"/>'),
-  ('Warehouse &amp; distribution','Almacén y distribución'), ('Warehouse','Almacén'),
+  ('Warehouse &amp; logistics','Almacén y logística'), ('Warehouse','Almacén'),
   ('Warehouse associates to pick, pack and ship, and certified forklift operators.','Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas certificados.')),
  ('call-centers', _IC('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/>'),
-  ('Call centers','Centros de llamadas'), ('Call centers','Centros de llamadas'),
+  ('Call centers &amp; customer service','Centros de llamadas y servicio al cliente'), ('Call centers','Centros de llamadas'),
   ('Call center representatives for customer calls, including bilingual reps.','Representantes de centros de llamadas para atender clientes, incluidos representantes bilingües.')),
  ('administrative', _IC('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
-  ('Administrative &amp; office','Administración y oficina'), ('Office','Oficina'),
+  ('Administrative &amp; clerical','Administración y oficina'), ('Office','Oficina'),
   ('Administrative assistants, receptionists and front desk staff.','Asistentes administrativos, recepcionistas y personal de recepción.')),
  ('sales', _IC('<path d="M20 12l-8 8-9-9V4h7z"/><path d="M7.5 7.5h.01"/>'),
   ('Sales','Ventas'), ('Sales','Ventas'),
@@ -279,7 +279,7 @@ def footer(pre, scripts=''):
 <section aria-label="Credentials" class="band--ink" style="background:none">{badges(pre, True)}{assoc_row(pre, "assoc-panel--foot")}</section>
 <div class="foot-top">
 <div><a class="foot-logo" href="{pre}index.html"><img src="{pre}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel home"></a>
-<p>{t("Staffing for manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. A Certified Woman-Owned Business.","Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Empresa certificada propiedad de una mujer.")}</p>
+<p>{t("Staffing and workforce solutions for manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. A Certified Woman-Owned Business.","Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Empresa certificada propiedad de una mujer.")}</p>
 <p>{t("Mon–Fri, 8:00 AM–5:00 PM","Lun–vie, 8:00 AM–5:00 PM")}</p></div>
 <div><h2>{t("Branches","Sucursales")}</h2>{br}</div>
 <div><h2>{t("Site","Sitio")}</h2><ul>
@@ -464,8 +464,8 @@ def proof():
     return f'''<div class="proof">
 <div><b>{t("Six industries","Seis industrias")}</b><p>{t("Manufacturing, warehouse, call center, office, sales and apartment community teams, plus payrolling.","Equipos de manufactura, almacén, centros de llamadas, oficina, ventas y comunidades de apartamentos, además de nómina.")}</p></div>
 <div><b>{t("RealPage Credentialed","Acreditada en RealPage")}</b><p>{t("A RealPage Credentialed Vendor.","Proveedor acreditado de RealPage.")}</p></div>
-<div><b>{t("Insured","Asegurada")}</b><p>{t("General liability and workers' compensation insurance, plus payroll services.","Seguro de responsabilidad general y de compensación laboral, además de servicios de nómina.")}</p></div>
-<div><b>{t("Interviewed","Entrevistados")}</b><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
+<div><b>{t("W-2 &amp; insured","W-2 y asegurados")}</b><p>{t("Associates on our payroll, with general liability and workers' compensation insurance.","Personal en nuestra nómina, con seguro de responsabilidad general y de compensación laboral.")}</p></div>
+<div><b>{t("Pre-screened","Preseleccionados")}</b><p>{t("Every candidate personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
 </div>
 ''' ''
 
@@ -596,7 +596,7 @@ def home(pre):
 <section class="hero"><div class="wrap">
 <div><p class="hero-kicker">{t("Staffing agency in Dallas, Fort Worth, Houston and Atlanta","Agencia de personal en Dallas, Fort Worth, Houston y Atlanta")}</p>
 <h1>{t("Staffing, matched person to place.","Personal: la persona indicada para cada lugar.")}</h1>
-<p class="lede">{t("The right person for every kind of work: manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Every candidate personally interviewed.","La persona indicada para cada tipo de trabajo: manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Cada candidato, entrevistado en persona.")}</p>
+<p class="lede">{t("The right person for every kind of work: manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands and Atlanta. Temporary staffing, temp-to-hire and payrolling, with every candidate pre-screened in person.","La persona indicada para cada tipo de trabajo: manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Dallas, Fort Worth / Mid-Cities, Houston, The Woodlands y Atlanta. Personal temporal, temporal con contratación y servicio de nómina, con cada candidato preseleccionado en persona.")}</p>
 <div class="btn-row"><a class="btn btn--solid" href="{pre}employers/index.html#request">{t("Request staff","Solicitar personal")}</a><a class="btn btn--line" href="{pre}job-seekers/index.html#jobs">{t("Find work","Buscar empleo")}</a>{call_btn()}</div>
 {GOV_LINE(pre)}</div>
 <div class="hero-visual">{hero_board()}</div>
@@ -638,7 +638,7 @@ def industry_list(pre, cls='', page=False):
 
 def industries_section(pre):
     return (f'<section class="band band--white industries" aria-labelledby="ind-h"><div class="wrap">'
-            f'<div class="sec-head"><h2 id="ind-h">{t("Industries we staff","Industrias que atendemos")}</h2><p class="lede">{t("Six industries, one way of working: every candidate personally interviewed and evaluated. Plus payrolling for people you already found.","Seis industrias, una sola forma de trabajar: cada candidato entrevistado y evaluado en persona. Además, nómina para personas que usted ya encontró.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div>'
+            f'<div class="sec-head"><h2 id="ind-h">{t("Industries we staff","Industrias que atendemos")}</h2><p class="lede">{t("Six industries, one way of working: every candidate pre-screened, personally interviewed and evaluated. Plus payrolling for people you already found.","Seis industrias, una sola forma de trabajar: cada candidato entrevistado y evaluado en persona. Además, nómina para personas que usted ya encontró.")} <a href="{pre}industries/index.html">{t("All industries","Todas las industrias")}</a></p></div>'
             f'{industry_list(pre)}</div></section>')
 
 def industries(pre):
@@ -669,7 +669,7 @@ def job_seekers(pre):
 <section class="band band--white"><div class="wrap"><div class="sec-head"><h2>{t("How it works","Cómo funciona")}</h2><p class="lede">{t("Three steps, the same ones every ASAP candidate takes.","Tres pasos, los mismos que da cada candidato de ASAP.")}</p></div>
 <ol class="process"><li><h3>{t("Apply","Aplica")}</h3><p>{t("Apply online on our job board or in the ASAP app.","Aplica en línea en nuestra bolsa de trabajo o en la app de ASAP.")}</p></li>
 <li><h3>{t("Personal interview","Entrevista personal")}</h3><p>{t("A recruiter meets you, gets to know your skills and where you want to work.","Un reclutador te conoce, conoce tus habilidades y dónde quieres trabajar.")}</p></li>
-<li><h3>{t("Get matched","Te emparejamos")}</h3><p>{t("We pair you with a job that fits. Temporary, temp-to-hire or buy out.","Te emparejamos con un empleo que encaje. Temporal, temporal con contratación o contratación directa.")}</p></li></ol></div></section>
+<li><h3>{t("Get matched","Te emparejamos")}</h3><p>{t("We match you to an assignment that fits: temporary, temp-to-hire or a buyout onto the company's own payroll.","Te emparejamos con un empleo que encaje. Temporal, temporal con contratación o contratación directa.")}</p></li></ol></div></section>
 <section class="band" id="jobs"><div class="wrap">{jobs_board(pre)}</div></section>
 <section class="band band--white"><div class="wrap split"><div><h2>{t("New to a line of work? Start here.","¿Nuevo en un tipo de trabajo? Empieza aquí.")}</h2>
 <p>{t("Temp-to-hire is a real way in: you work the role first, and many assignments can lead to a permanent job, whether it is on a production line, in a warehouse, at a call center or in an office.","La opción temporal con contratación es una puerta real: trabajas el puesto primero y muchas asignaciones pueden llevar a un empleo permanente, ya sea en una línea de producción, un almacén, un centro de llamadas o una oficina.")}</p>
@@ -698,7 +698,7 @@ def request_form(pre):
 <div class="field"><label for="industry">{t("Industry","Industria")} <span class="req">*</span></label><select id="industry" name="industry" required><option value="" data-es="Elige una industria">Choose an industry</option>{inds}</select></div>
 <div class="field"><label for="role">{t("Role needed","Puesto que necesitas")} <span class="req">*</span></label><select id="role" name="role" required><option value="" data-es="Elige un puesto">Choose a role</option>{roles}</select></div>
 <div class="field"><label for="start">{t("Start date","Fecha de inicio")} <span class="req">*</span></label><input id="start" name="start" type="date" required></div>
-<div class="field"><label for="atype">{t("Assignment type","Tipo de asignación")}</label><select id="atype" name="atype"><option data-es="Temporal">Temporary</option><option data-es="Temporal con opción a contratación">Temp-to-hire</option><option data-es="Contratación directa (buy out)">Buy out</option></select></div>
+<div class="field"><label for="atype">{t("Assignment type","Tipo de asignación")}</label><select id="atype" name="atype"><option data-es="Personal temporal">Temporary staffing</option><option data-es="Temporal con opción a contratación">Temp-to-hire</option><option data-es="Buyout (pasar a su nómina)">Buyout (convert to your payroll)</option></select></div>
 <fieldset class="field full"><legend>{t("Extra skills","Habilidades adicionales")}</legend><div class="checks">{skills}</div></fieldset>
 <div class="field"><label for="schedule">{t("Schedule","Horario")}</label><input id="schedule" name="schedule" type="text" placeholder="Mon–Fri, 9 AM–6 PM" data-es-placeholder="Lun–vie, 9 AM–6 PM"></div>
 <div class="field"><label for="length">{t("Assignment length","Duración de la asignación")}</label><input id="length" name="length" type="text" placeholder="e.g. 2 weeks" data-es-placeholder="p. ej. 2 semanas"></div>
@@ -718,20 +718,20 @@ def request_form(pre):
 
 def employers(pre):
     return page_hero(pre, t("Hire staff","Contratar personal"), t("Request staff for your team, in the work you do.","Solicite personal para su equipo, en el trabajo que usted hace."),
-        t("Machine operators, warehouse and forklift crews, call center reps, administrative staff, sales reps and apartment community teams. Temporary, temp-to-hire or buy out, plus payrolling services for people you already found.","Operadores de máquinas, personal de almacén y montacargas, representantes de centros de llamadas, personal administrativo, representantes de ventas y equipos para comunidades de apartamentos. Temporal, temporal con contratación o contratación directa, además de servicios de nómina para personas que usted ya encontró."),
+        t("Machine operators, warehouse and forklift crews, call center reps, administrative staff, sales reps and apartment community teams. Temporary staffing, temp-to-hire or buyout, plus payrolling services (employer of record) for people you already found.","Operadores de máquinas, personal de almacén y montacargas, representantes de centros de llamadas, personal administrativo, representantes de ventas y equipos para comunidades de apartamentos. Temporal, temporal con contratación o contratación directa, además de servicios de nómina para personas que usted ya encontró."),
         None, t("The six industries ASAP staffs.","Las seis industrias que atiende ASAP."),
         f'<div class="btn-row"><a class="btn btn--solid" href="#request">{t("Request staff","Solicitar personal")}</a>{call_btn()}</div>{GOV_LINE(pre)}') + f'''
 {trust_section(pre)}
 <section class="band"><div class="wrap"><div class="sec-head"><h2>{t("What you get with every placement","Lo que recibes con cada colocación")}</h2><p class="lede">{t("The same standards in every industry we staff.","Los mismos estándares en cada industria que atendemos.")}</p></div>
 <div class="grid-3">
-<div class="card"><h3>{t("Screened in person","Evaluados en persona")}</h3><p>{t("Every candidate is personally interviewed and evaluated before placement.","Cada candidato es entrevistado y evaluado en persona antes de ser colocado.")}</p></div>
-<div class="card"><h3>{t("Covered","Cubiertos")}</h3><p>{t("General liability and workers' compensation insurance.","Seguro de responsabilidad general y compensación laboral.")}</p></div>
-<div class="card"><h3>{t("Payrolling","Servicios de nómina")}</h3><p>{t("Already found the person? ASAP becomes the employer of record and handles pay, payroll taxes, workers' compensation and onboarding paperwork.","¿Ya encontró a la persona? ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.")}</p></div>
+<div class="card"><h3>{t("Pre-screened talent","Talento preseleccionado")}</h3><p>{t("Every candidate is personally interviewed and evaluated by our recruiters before placement, so you get qualified people who are ready to work.","Nuestros reclutadores entrevistan y evalúan en persona a cada candidato antes de ser colocado, para que reciba personal calificado.")}</p></div>
+<div class="card"><h3>{t("W-2 employees, fully insured","Empleados W-2, totalmente asegurados")}</h3><p>{t("Our associates are on our payroll, not yours. General liability and workers' compensation insurance, and payroll taxes handled.","Nuestro personal está en nuestra nómina, no en la suya. Seguro de responsabilidad general y de compensación laboral, e impuestos de nómina cubiertos.")}</p></div>
+<div class="card"><h3>{t("Payrolling &amp; employer of record","Nómina y empleador oficial")}</h3><p>{t("Already found the person? ASAP becomes the employer of record and handles pay, payroll taxes, workers' compensation and onboarding paperwork.","¿Ya encontró a la persona? ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.")}</p></div>
 <div class="card"><h3>{t("Credentialed","Acreditados")}</h3><p>{t("BBB Accredited with an A+ rating, a member of the American Staffing Association, and a RealPage Credentialed Vendor.","Acreditada por BBB con calificación A+, miembro de la American Staffing Association y proveedor acreditado de RealPage.")}</p></div>
-<div class="card"><h3>{t("Flexible","Flexibles")}</h3><p>{t("Temporary, temp-to-hire or buy out, whatever your team needs.","Temporal, temporal con contratación o contratación directa, según lo que necesite su equipo.")}</p></div>
+<div class="card"><h3>{t("Flexible staffing","Personal flexible")}</h3><p>{t("Scale up for peak season, backfill an absence or cover a special project. Temporary staffing, temp-to-hire to try before you hire, or a buyout onto your own payroll.","Crezca en temporada alta, cubra una ausencia o un proyecto especial. Personal temporal, temporal con contratación para probar antes de contratar, o buyout a su propia nómina.")}</p></div>
 <div class="card"><h3>{t("Clear terms","Términos claros")}</h3><p>{t("4-hour minimum billed per assignment. Cancellations by 6 PM the day before.","Mínimo de 4 horas facturadas por asignación. Cancelaciones antes de las 6 PM del día anterior.")}</p></div>
 </div></div></section>
-<section class="band band--white" id="request"><div class="wrap"><div class="sec-head"><h2>{t("Request staff","Solicitar personal")}</h2><p class="lede">{t("Tell us the industry, the role and the work site, or choose payrolling. Your nearest branch picks it up. In a hurry? Call.","Díganos la industria, el puesto y el lugar de trabajo, o elija servicios de nómina. Su sucursal más cercana se encarga. ¿Tiene prisa? Llame.")}</p></div>{request_form(pre)}</div></section>
+<section class="band band--white" id="request"><div class="wrap"><div class="sec-head"><h2>{t("Place a job order","Haga una orden de trabajo")}</h2><p class="lede">{t("Tell us the industry, the position, headcount and work site, or choose payrolling. Your nearest branch picks it up. In a hurry? Call.","Díganos la industria, el puesto, cuántas personas y el lugar de trabajo, o elija servicios de nómina. Su sucursal más cercana se encarga. ¿Tiene prisa? Llame.")}</p></div>{request_form(pre)}</div></section>
 <section class="band" id="apartments"><div class="wrap split"><div><h2>{t("Apartment communities","Comunidades de apartamentos")}</h2>
 <p>{t("Leasing agents, maintenance technicians, make ready and porters, and property and assistant managers for multifamily communities. Skills on request include Tax Credits, HVAC, EPA and CPO. ASAP also runs leasing and management training classes for the apartment industry, shaped by real-time client feedback.","Agentes de arrendamiento, técnicos de mantenimiento, make ready y porteros, y gerentes de propiedad para comunidades multifamiliares. Habilidades a solicitud: créditos fiscales, HVAC, EPA y CPO. ASAP también imparte clases de arrendamiento y administración para la industria de apartamentos, basadas en comentarios de clientes en tiempo real.")}</p></div>
 <div><a class="btn btn--line" href="?industry=multifamily#request">{t("Request apartment staff","Solicitar personal para apartamentos")}</a></div></div></section>

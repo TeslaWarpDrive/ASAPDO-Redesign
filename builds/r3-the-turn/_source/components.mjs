@@ -24,22 +24,22 @@ export function bento() {
       </article>
       <article class="tile">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><circle cx="16" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 33c1.5-6.5 6-10 11-10s9.5 3.5 11 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M27 17l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>${t('Every candidate personally interviewed', 'Cada candidato entrevistado en persona')}</h3>
-        <p>${t('Each person is interviewed and evaluated by our team before they start at your workplace.', 'Nuestro equipo entrevista y evalúa a cada persona antes de que empiece en su lugar de trabajo.')}</p>
+        <h3>${t('Pre-screened talent', 'Talento preseleccionado')}</h3>
+        <p>${t('Every candidate is personally interviewed and evaluated by our recruiters before they start at your workplace, so you get qualified people who are ready to work.', 'Nuestros reclutadores entrevistan y evalúan en persona a cada candidato antes de que empiece en su lugar de trabajo, para que reciba personal calificado.')}</p>
       </article>
       <article class="tile">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 8-5.6 14.2-13 17-7.4-2.8-13-9-13-17V9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 20l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>${t('Insured', 'Asegurados')}</h3>
-        <p>${t('We carry general liability and workers’ compensation insurance, and run payroll for every placement.', 'Contamos con seguro de responsabilidad general y de compensación laboral, y manejamos la nómina de cada asignación.')}</p>
+        <h3>${t('W-2 employees, fully insured', 'Empleados W-2, totalmente asegurados')}</h3>
+        <p>${t('Our associates are on our payroll, not yours. We carry general liability and workers’ compensation insurance and handle payroll taxes for every placement, which takes the risk and the paperwork off your desk.', 'Nuestro personal está en nuestra nómina, no en la suya. Contamos con seguro de responsabilidad general y de compensación laboral y manejamos los impuestos de nómina de cada asignación.')}</p>
       </article>
       <article class="tile tile-wide">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h28M13 5v6M27 5v6M12 22h6M12 28h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>${t('Temporary, temp-to-hire or buy out', 'Temporal, temporal con contratación o contratación directa')}</h3>
-        <p>${t('Cover a busy week, try someone before you hire, or hire them outright. A 4-hour minimum is billed per assignment, and you can cancel by 6 PM the day before.', 'Cubra una semana pesada, pruebe a alguien antes de contratarlo o contrátelo directamente. Se factura un mínimo de 4 horas por asignación, y puede cancelar antes de las 6 p. m. del día anterior.')}</p>
+        <h3>${t('Flexible staffing: temp, temp-to-hire or buyout', 'Personal flexible: temporal, temporal con contratación o buyout')}</h3>
+        <p>${t('Scale up for peak season, backfill an absence, or cover a special project. Go temp-to-hire to try someone before you commit, or buy out their contract and bring them onto your own payroll. A 4-hour minimum is billed per assignment, and you can cancel by 6 PM the day before.', 'Crezca en temporada alta, cubra una ausencia o un proyecto especial. Pruebe a alguien antes de contratarlo (temporal con contratación) o compre su contrato y páselo a su propia nómina. Se factura un mínimo de 4 horas por asignación, y puede cancelar antes de las 6 p. m. del día anterior.')}</p>
       </article>
       <article class="tile">
         <svg class="tile-ico" aria-hidden="true" viewBox="0 0 40 40"><rect x="5" y="11" width="30" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 17h30M10 25h7M27 25h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>${t('Payrolling services', 'Servicios de nómina (payrolling)')}</h3>
+        <h3>${t('Payrolling & employer of record', 'Nómina (payrolling) y empleador oficial')}</h3>
         <p>${t('Already found the person? ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork.', '¿Ya encontró a la persona? ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.')}</p>
       </article>
       <article class="tile">
@@ -103,8 +103,8 @@ export function film(root) {
   return `<section class="turn night" id="the-turn" aria-labelledby="turn-h" data-film data-root="${root}" data-frames="${FILM_N}" data-chapters="${CHAPTERS.map(c => c.t0).join(',')}">
   <div class="wrap turn-intro">
     <p class="eyebrow turn-eyebrow">${t('The film · Six industries, six roles', 'La película · Seis industrias, seis puestos')}</p>
-    <h2 id="turn-h" class="h-sec">${t('The turn: from open role to working shift.', 'El cambio: de vacante abierta a turno cubierto.')}</h2>
-    <p class="lede">${t('Every placement is a turn: a business has an open role, ASAP sends someone we have personally interviewed, and the shift gets worked. Scroll to play, scroll back to rewind. Each scene is a role we fill in one of the six industries we staff.', 'Cada asignación es un cambio: una empresa tiene una vacante, ASAP envía a alguien que entrevistamos en persona y el turno se trabaja. Desplázate para ver la película y regresa para rebobinar. Cada escena es un puesto que cubrimos en una de las seis industrias que atendemos.')}</p>
+    <h2 id="turn-h" class="h-sec">${t('From job order to first shift.', 'De la orden de trabajo al primer turno.')}</h2>
+    <p class="lede">${t('Every placement starts with a job order: a business has an open position, our recruiters match pre-screened talent we have personally interviewed, and the shift gets covered. Scroll to play, scroll back to rewind. Each scene is a role we fill in one of the six industries we staff.', 'Cada asignación empieza con una orden de trabajo: una empresa tiene una vacante, nuestros reclutadores asignan talento preseleccionado que entrevistamos en persona y el turno queda cubierto. Desplázate para ver la película y regresa para rebobinar. Cada escena es un puesto que cubrimos en una de las seis industrias que atendemos.')}</p>
   </div>
   <div class="turn-track" data-track>
     <div class="turn-pin" aria-hidden="true">
@@ -115,7 +115,7 @@ export function film(root) {
       <div class="turn-progress"><span data-progress></span></div>
     </div>
   </div>
-  <ol class="turn-stack" aria-label="The turn, industry by industry"${tattr('aria-label', 'The turn, industry by industry', 'El cambio, industria por industria')}>${stack}</ol>
+  <ol class="turn-stack" aria-label="The turn, industry by industry"${tattr('aria-label', 'From job order to first shift, industry by industry', 'De la orden de trabajo al primer turno, industria por industria')}>${stack}</ol>
   <p class="wrap turn-note">${t('Manufacturing, warehouse, call center, office and sales scenes: stock footage. The apartment scene: illustrative AI-generated footage created for this site, not a specific property. The people shown are not ASAP staff, residents or clients.', 'Escenas de manufactura, almacén, centro de llamadas, oficina y ventas: video de archivo. La escena de apartamentos: video ilustrativo generado con IA para este sitio, no es una propiedad específica. Las personas no son personal, residentes ni clientes de ASAP.')} <span class="turn-credit">${t('Stock footage: Pexels.', 'Video de archivo: Pexels.')}</span></p>
 </section>`;
 }
@@ -470,13 +470,13 @@ const IG = {
 };
 // Round 4: equal tiles in the brief's order (apartments not first, not "lead"); payrolling is a SERVICE tile.
 export const INDUSTRIES = [
-  { k: 'mfg', h: ['Manufacturing', 'Manufactura'], p: ['Machine operators and production and assembly associates.', 'Operadores de máquinas y asociados de producción y ensamble.'] },
-  { k: 'wh', h: ['Warehouse & distribution', 'Almacén y distribución'], p: ['Warehouse associates to pick, pack and ship, and forklift operators.', 'Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas.'] },
-  { k: 'call', h: ['Call centers', 'Centros de llamadas'], p: ['Call center representatives for customer service and phone support.', 'Representantes de centro de llamadas para servicio al cliente y atención telefónica.'] },
-  { k: 'admin', h: ['Administrative & office', 'Administración y oficina'], p: ['Administrative assistants, receptionists and front desk staff.', 'Asistentes administrativos, recepcionistas y personal de recepción.'] },
+  { k: 'mfg', h: ['Manufacturing', 'Manufactura'], sub: ['Light industrial', 'Industria ligera'], p: ['Machine operators and production and assembly associates.', 'Operadores de máquinas y asociados de producción y ensamble.'] },
+  { k: 'wh', h: ['Warehouse & distribution', 'Almacén y distribución'], sub: ['Logistics', 'Logística'], p: ['Warehouse associates to pick, pack and ship, and forklift operators.', 'Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas.'] },
+  { k: 'call', h: ['Call centers', 'Centros de llamadas'], sub: ['Customer service', 'Servicio al cliente'], p: ['Call center representatives for customer service and phone support.', 'Representantes de centro de llamadas para servicio al cliente y atención telefónica.'] },
+  { k: 'admin', h: ['Administrative & office', 'Administración y oficina'], sub: ['Clerical', 'Oficina'], p: ['Administrative assistants, receptionists and front desk staff.', 'Asistentes administrativos, recepcionistas y personal de recepción.'] },
   { k: 'sales', h: ['Sales', 'Ventas'], p: ['Sales representatives for customer-facing teams.', 'Representantes de ventas para equipos de atención a clientes.'] },
   { k: 'multi', h: ['Apartment communities', 'Comunidades de apartamentos'], sub: ['Multifamily', 'Multifamiliar'], p: ['Leasing agents, maintenance technicians, make ready and porters, and property and assistant managers. Where ASAP started in 2010.', 'Agentes de arrendamiento, técnicos de mantenimiento, make ready y porteros, y gerentes y gerentes asistentes de propiedad. Donde ASAP empezó en 2010.'], page: ['Job seekers: free training classes in leasing and management, shaped by real-time client feedback. ASAP is a RealPage Credentialed Vendor and a member of the apartment associations listed on this site.', 'Para quienes buscan empleo: clases gratuitas de arrendamiento y administración, basadas en la retroalimentación de clientes en tiempo real. ASAP es proveedor acreditado de RealPage y miembro de las asociaciones de apartamentos que aparecen en este sitio.'] },
-  { k: 'pay', service: true, h: ['Payrolling services', 'Servicios de nómina (payrolling)'], p: ['You already found the person; ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you can add people without adding payroll work.', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso, para que pueda sumar personas sin sumar trabajo de nómina.'] },
+  { k: 'pay', service: true, h: ['Payrolling services', 'Servicios de nómina (payrolling)'], sub: ['Employer of record', 'Empleador oficial'], p: ['You already found the person; ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you can add people without adding payroll work.', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso, para que pueda sumar personas sin sumar trabajo de nómina.'] },
 ];
 function indCard(x, root, page) {
   const ico = `<span class="ind-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${IG[x.k]}</svg></span>`;
@@ -493,7 +493,7 @@ export function industries(root, { page = false } = {}) {
   <div class="wrap">
     <div class="ind-head">
       <h2 id="ind-h" class="h-sec">${t('Industries we staff', 'Industrias que atendemos')}</h2>
-      <p class="lede">${t('Six industries, plus payrolling services. Every person is personally interviewed and evaluated before they start.', 'Seis industrias, además de servicios de nómina. Cada persona es entrevistada y evaluada en persona antes de empezar.')} <a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')}</a></p>
+      <p class="lede">${t('Six industries, plus payrolling services. Every candidate is pre-screened: personally interviewed and evaluated before they start.', 'Seis industrias, además de servicios de nómina. Cada persona es entrevistada y evaluada en persona antes de empezar.')} <a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')}</a></p>
     </div>
     <ul class="ind-grid">${items}</ul>
   </div>
@@ -539,7 +539,7 @@ export function govLine(root, cls = '') {
 export function industryBoard(root) {
   const rows = INDUSTRIES.map(x => `<li class="ib-row${x.service ? ' ib-svc' : ''}"><span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28">${IG[x.k]}</svg></span><span>${t(x.h[0], x.h[1])}</span>${x.service ? `<span class="ib-tag">${t('Service', 'Servicio')}</span>` : ''}</li>`).join('');
   return `<aside class="ind-board" aria-labelledby="ib-h">
-    <p class="ib-h" id="ib-h">${t('Who we staff', 'A quién cubrimos')}</p>
+    <p class="ib-h" id="ib-h">${t('Industries we serve', 'Industrias que atendemos')}</p>
     <ul class="ib-list">${rows}</ul>
     <p class="ib-note"><a href="${root}industries/index.html">${t('See roles by industry', 'Ver puestos por industria')} ${arrowIcon}</a></p>
   </aside>`;

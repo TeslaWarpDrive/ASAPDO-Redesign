@@ -370,7 +370,7 @@ ${assocRow(P)}
 function proofBand(P = '', { id = '', lead = true } = {}) {
   return `<section class="trust"${id ? ` id="${id}" tabindex="-1"` : ''} aria-label="Credentials">
 <div class="wrap">
-${lead ? `<p class="trust-lead">${S('Since 2010, staffing teams across six industries, plus payrolling. General liability and workers’ compensation insured. Every candidate personally interviewed and evaluated.', 'Desde 2010, personal para equipos de seis industrias, además del servicio de nómina. Seguro de responsabilidad civil general y de compensación laboral. Cada candidato entrevistado y evaluado en persona.')}</p>` : ''}
+${lead ? `<p class="trust-lead">${S('Since 2010, workforce solutions across six industries, plus payrolling. W-2 employees, general liability and workers’ compensation insured. Pre-screened talent: every candidate personally interviewed and evaluated.', 'Desde 2010, soluciones de personal en seis industrias, además del servicio de nómina. Empleados W-2 con seguro de responsabilidad civil general y de compensación laboral. Talento preseleccionado: cada candidato entrevistado y evaluado en persona.')}</p>` : ''}
 ${badges(P)}
 <p class="assoc">${S('Association memberships: Texas Apartment Association, National Apartment Association, Apartment Association of Greater Dallas (supplier member since 2020), Fort Worth Apartment Association (supplier partner), Apartment Association of Tarrant County and Houston Apartment Association.', 'Membresías: Texas Apartment Association, National Apartment Association, Apartment Association of Greater Dallas (socio proveedor desde 2020), Fort Worth Apartment Association (socio proveedor), Apartment Association of Tarrant County y Houston Apartment Association.')}</p>
 </div>
@@ -592,10 +592,10 @@ const IND_ICON = {
   payroll: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
 };
 const INDUSTRIES = [
-  { id: 'manufacturing', icon: 'factory', en: ['Manufacturing', 'Machine operators and production / assembly associates, safety trained on request.'], es: ['Manufactura', 'Operadores de máquinas y asociados de producción / ensamble, con capacitación en seguridad a solicitud.'] },
-  { id: 'warehouse', icon: 'box', en: ['Warehouse & distribution', 'Warehouse associates who pick, pack and ship, and forklift operators.'], es: ['Almacén y distribución', 'Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas.'] },
-  { id: 'call-centers', icon: 'headset', en: ['Call centers', 'Call center representatives, bilingual on request.'], es: ['Centros de llamadas', 'Representantes de centro de llamadas, bilingües a solicitud.'] },
-  { id: 'administrative', icon: 'clipboard', en: ['Administrative & office', 'Administrative assistants and receptionists for the front desk and the back office.'], es: ['Administración y oficina', 'Asistentes administrativos y recepcionistas para la recepción y la oficina.'] },
+  { id: 'manufacturing', icon: 'factory', en: ['Manufacturing & light industrial', 'Machine operators and production / assembly associates, safety trained on request.'], es: ['Manufactura', 'Operadores de máquinas y asociados de producción / ensamble, con capacitación en seguridad a solicitud.'] },
+  { id: 'warehouse', icon: 'box', en: ['Warehouse & logistics', 'Warehouse associates who pick, pack and ship, and forklift operators.'], es: ['Almacén y distribución', 'Asociados de almacén para surtir, empacar y enviar, y operadores de montacargas.'] },
+  { id: 'call-centers', icon: 'headset', en: ['Call centers & customer service', 'Call center representatives, bilingual on request.'], es: ['Centros de llamadas', 'Representantes de centro de llamadas, bilingües a solicitud.'] },
+  { id: 'administrative', icon: 'clipboard', en: ['Administrative & clerical', 'Administrative assistants and receptionists for the front desk and the back office.'], es: ['Administración y oficina', 'Asistentes administrativos y recepcionistas para la recepción y la oficina.'] },
   { id: 'sales', icon: 'tag', en: ['Sales', 'Sales representatives for inside and field teams.'], es: ['Ventas', 'Representantes de ventas para equipos internos y de campo.'] },
   { id: 'apartments', icon: 'home', en: ['Apartment communities (Multifamily)', 'Leasing agents, maintenance technicians, make-ready and porters, and property and assistant managers. Where ASAP started.'], es: ['Comunidades de apartamentos (multifamiliar)', 'Agentes de arrendamiento, técnicos de mantenimiento, make-ready y porteros, y gerentes y gerentes asistentes de propiedad. Donde ASAP empezó.'] },
   { id: 'payrolling', icon: 'payroll', service: true, en: ['Payrolling services', 'You already found the person; ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you can add people without adding payroll work.'], es: ['Servicios de nómina (payrolling)', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.'] },
@@ -620,7 +620,7 @@ function industriesSection(P) {
 <div class="wrap">
 <div class="sec-head">
 ${T('h2', 'Industries we staff', 'Industrias que atendemos', 'id="ind-h"')}
-${T('p', 'Six industries, one standard: every candidate is personally interviewed and evaluated first. Temporary, temp-to-hire or buy out, plus payrolling for people you already found.', 'Seis industrias, un mismo estándar: cada candidato es entrevistado y evaluado en persona primero. Temporal, temporal a permanente o compra de contrato, además del servicio de nómina para personas que usted ya encontró.', 'class="lead"')}
+${T('p', 'Six industries, one standard: every candidate is pre-screened, personally interviewed and evaluated first. Temporary staffing, temp-to-hire or buyout, plus payrolling for people you already found.', 'Seis industrias, un mismo estándar: cada candidato es entrevistado y evaluado en persona primero. Temporal, temporal a permanente o compra de contrato, además del servicio de nómina para personas que usted ya encontró.', 'class="lead"')}
 </div>
 ${industryList(P)}
 <p class="ind-more"><a class="btn btn-line" href="${P}industries/index.html">${S('All industries', 'Todas las industrias')}</a></p>
@@ -692,7 +692,7 @@ ${T('p', 'Temp-to-hire is a real way in: many assignments can become permanent.'
 </div>
 <div class="door door-sky">
 ${T('h2', 'Short-handed this week?', '¿Le falta personal esta semana?')}
-${T('p', 'Tell us the role, the start date and the work site. Temporary, temp-to-hire or buy out. Every candidate is personally interviewed and evaluated first. Already found the person? ASAP can handle their payroll.', 'Díganos el puesto, la fecha de inicio y el lugar de trabajo. Temporal, temporal a permanente o compra de contrato. Cada candidato es entrevistado y evaluado en persona primero. ¿Ya encontró a la persona? ASAP puede encargarse de su nómina.')}
+${T('p', 'Place a job order: tell us the position, headcount, start date and work site. Temporary staffing, temp-to-hire or buyout. Every candidate is pre-screened: personally interviewed and evaluated first. Already found the person? ASAP can handle their payroll.', 'Haga una orden de trabajo: díganos el puesto, cuántas personas, la fecha de inicio y el lugar de trabajo. Temporal, temporal a permanente o compra de contrato. Cada candidato es preseleccionado y entrevistado y evaluado en persona primero. ¿Ya encontró a la persona? ASAP puede encargarse de su nómina.')}
 ${T('p', '4-hour minimum billed per assignment. Cancel by 6 PM the day before.', 'Mínimo de 4 horas facturadas por asignación. Cancelaciones antes de las 6 PM del día anterior.', 'class="small"')}
 <div class="btn-row">${btnReq(P)}${btnCall()}</div>
 <p class="gov-line">${ICON.capitol}<span>${S('Also serving government contracts: manufacturing, call center, administrative, sales, warehouse, payrolling.', 'También atendemos contratos gubernamentales: manufactura, centros de llamadas, administración, ventas, almacén, servicios de nómina.')} <a href="${P}employers/index.html#government">${S('Government contracts', 'Contratos gubernamentales')}</a></span></p>
@@ -795,7 +795,7 @@ ${INDUSTRIES.filter((x) => !x.service).map((x) => `<p class="lbl lbl-ind">${S(am
 <div class="field"><label for="f-start">${S('Start date', 'Fecha de inicio')}</label><input type="date" id="f-start" name="start" required></div>
 <div class="field"><label for="f-sched">${S('Schedule', 'Horario')}</label><input type="text" id="f-sched" name="schedule" placeholder="Mon to Fri, 9 AM to 6 PM" data-es-placeholder="Lun a vie, 9 AM a 6 PM"></div>
 <div class="field"><label for="f-len">${S('Assignment length', 'Duración de la asignación')}</label><input type="text" id="f-len" name="length" placeholder="2 weeks" data-es-placeholder="2 semanas"></div>
-<div class="field"><label for="f-type">${S('Assignment type', 'Tipo de asignación')}</label><select id="f-type" name="type"><option data-es="Temporal">Temporary</option><option data-es="Temporal a permanente">Temp-to-hire</option><option data-es="Compra de contrato (buy out)">Buy out</option></select></div>
+<div class="field"><label for="f-type">${S('Assignment type', 'Tipo de asignación')}</label><select id="f-type" name="type"><option data-es="Personal temporal">Temporary staffing</option><option data-es="Temporal a permanente">Temp-to-hire</option><option data-es="Buyout (pasar a su nómina)">Buyout (convert to your payroll)</option></select></div>
 </div>
 ${T('p', 'Assignments carry a 4-hour minimum billed per assignment. Cancellations by 6 PM the day before.', 'Las asignaciones tienen un mínimo de 4 horas facturadas. Cancelaciones antes de las 6 PM del día anterior.', 'class="small" style="margin:14px 0 0"')}
 </fieldset>
@@ -832,19 +832,19 @@ ${proofBand(P)}
 <div class="sec-head">${T('h2', 'Why employers call ASAP', 'Por qué los empleadores llaman a ASAP')}</div>
 <ul class="cards3">
 <li class="card">${T('h3', 'Six industries, one standard', 'Seis industrias, un mismo estándar')}${T('p', 'Manufacturing, warehouse, call center, administrative, sales and apartment community roles, all filled the same careful way.', 'Puestos de manufactura, almacén, centros de llamadas, administración, ventas y comunidades de apartamentos, todos cubiertos con el mismo cuidado.')}</li>
-<li class="card">${T('h3', 'Screened in person', 'Evaluados en persona')}${T('p', 'Every candidate is personally interviewed and evaluated before placement, so the person who arrives is the person you asked for.', 'Cada candidato es entrevistado y evaluado en persona antes de ser colocado, para que llegue la persona que usted pidió.')}</li>
-<li class="card">${T('h3', 'Covered', 'Con cobertura')}${T('p', 'General liability and workers’ compensation insurance, payroll services, and RealPage Credentialed Vendor status.', 'Seguro de responsabilidad civil general y de compensación laboral, servicios de nómina y acreditación como proveedor de RealPage.')}</li>
+<li class="card">${T('h3', 'Pre-screened talent', 'Talento preseleccionado')}${T('p', 'Every candidate is personally interviewed and evaluated by our recruiters before placement, so the person who arrives is the person you asked for.', 'Cada candidato es entrevistado y evaluado en persona antes de ser colocado, para que llegue la persona que usted pidió.')}</li>
+<li class="card">${T('h3', 'W-2 and fully insured', 'W-2 y totalmente asegurados')}${T('p', 'Our associates are on our payroll, not yours: general liability and workers’ compensation insurance, payroll taxes handled, and RealPage Credentialed Vendor status.', 'Seguro de responsabilidad civil general y de compensación laboral, servicios de nómina y acreditación como proveedor de RealPage.')}</li>
 </ul>
 </div>
 </section>
 <section class="section section-dawn">
 <div class="wrap">
-<div class="sec-head">${T('h2', 'Four ways to work with ASAP', 'Cuatro formas de trabajar con ASAP')}</div>
+<div class="sec-head">${T('h2', 'Flexible staffing, four ways', 'Personal flexible, de cuatro formas')}</div>
 <ul class="cards3 cards4">
-<li class="card">${T('h3', 'Temporary', 'Temporal')}${T('p', 'Cover a vacancy, a leave or a busy season for as long as you need.', 'Cubra una vacante, una ausencia o la temporada alta el tiempo que necesite.')}</li>
-<li class="card">${T('h3', 'Temp-to-hire', 'Temporal a permanente')}${T('p', 'Work with someone on site first, then bring them onto your team.', 'Trabaje primero con la persona en el sitio y luego súmela a su equipo.')}</li>
-<li class="card">${T('h3', 'Buy out', 'Compra de contrato')}${T('p', 'Hire an ASAP associate directly when the fit is right.', 'Contrate directamente a un asociado de ASAP cuando sea la persona indicada.')}</li>
-<li class="card" id="payrolling">${T('h3', 'Payrolling services', 'Servicios de nómina (payrolling)')}${T('p', 'You already found the person. ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you add people without adding payroll work.', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.')}</li>
+<li class="card">${T('h3', 'Temporary staffing', 'Personal temporal')}${T('p', 'Scale up for peak season, backfill a vacancy or a leave, or cover a special project, for as long as you need.', 'Crezca en temporada alta, cubra una vacante o una ausencia, o un proyecto especial, el tiempo que necesite.')}</li>
+<li class="card">${T('h3', 'Temp-to-hire', 'Temporal a permanente')}${T('p', 'Try before you hire: work with someone on site first, then bring them onto your team.', 'Trabaje primero con la persona en el sitio y luego súmela a su equipo.')}</li>
+<li class="card">${T('h3', 'Buyout', 'Buyout (compra de contrato)')}${T('p', 'Convert an ASAP associate to your own payroll when the fit is right.', 'Contrate directamente a un asociado de ASAP cuando sea la persona indicada.')}</li>
+<li class="card" id="payrolling">${T('h3', 'Payrolling & employer of record', 'Nómina (payrolling) y empleador oficial')}${T('p', 'You already found the person. ASAP becomes the employer of record and handles pay, payroll taxes, workers’ compensation and onboarding paperwork, so you add people without adding payroll work.', 'Usted ya encontró a la persona; ASAP se convierte en el empleador oficial y se encarga del pago, los impuestos de nómina, la compensación laboral y la documentación de ingreso.')}</li>
 </ul>
 ${T('p', 'Terms: 4-hour minimum billed per assignment. Cancellations by 6 PM the day before.', 'Condiciones: mínimo de 4 horas facturadas por asignación. Cancelaciones antes de las 6 PM del día anterior.', 'class="lead" style="margin-top:28px"')}
 </div>
@@ -878,7 +878,7 @@ ${btnCall('btn-navy')}
 </section>
 <section class="section section-mist" id="request" tabindex="-1">
 <div class="wrap" style="max-width:980px">
-<div class="sec-head">${T('h2', 'Request staff', 'Solicitar personal')}${T('p', 'Tell us who you need. A staffing consultant follows up by phone.', 'Díganos a quién necesita. Un consultor le dará seguimiento por teléfono.', 'class="lead"')}
+<div class="sec-head">${T('h2', 'Place a job order', 'Haga una orden de trabajo')}${T('p', 'Tell us who you need and how many. A staffing consultant follows up by phone.', 'Díganos a quién necesita. Un consultor le dará seguimiento por teléfono.', 'class="lead"')}
 <p><span class="ph-mark">${S('Placeholder: online booking link for a call, awaiting ASAP', 'Pendiente: enlace para agendar una llamada, en espera de ASAP')}</span></p></div>
 ${reqForm(P)}
 </div>
@@ -985,7 +985,7 @@ ${T('p', 'Apply on ASAP’s job board. Every candidate is personally interviewed
 ` + foot(2);
 
 pages['industries/index.html'] = (P = '../') => head({ title: 'Industries we staff | ASAP Personnel', desc: 'ASAP Personnel staffs manufacturing, warehouse and distribution, call center, administrative and office, sales and apartment community teams, and offers payrolling services. Dallas, Fort Worth, Houston and Atlanta.', depth: 1, current: 'industries' }) + `
-${pageHead({ tone: 'sky', h1en: 'Industries we staff.', h1es: 'Industrias que atendemos.', leaden: 'Six industries, staffed the same way: every candidate personally interviewed and evaluated first, placed temporary, temp-to-hire or buy out. Plus payrolling services for people you already found.', leades: 'Seis industrias, atendidas de la misma forma: cada candidato entrevistado y evaluado en persona primero, colocado de forma temporal, temporal a permanente o con compra de contrato. Además, servicios de nómina para personas que usted ya encontró.', buttons: `<div class="btn-row">${btnReq(P)}${btnCall()}</div>` })}
+${pageHead({ tone: 'sky', h1en: 'Industries we staff.', h1es: 'Industrias que atendemos.', leaden: 'Six industries, staffed the same way: every candidate pre-screened, personally interviewed and evaluated first, placed as temporary staffing, temp-to-hire or buyout. Plus payrolling services for people you already found.', leades: 'Seis industrias, atendidas de la misma forma: cada candidato entrevistado y evaluado en persona primero, colocado de forma temporal, temporal a permanente o con compra de contrato. Además, servicios de nómina para personas que usted ya encontró.', buttons: `<div class="btn-row">${btnReq(P)}${btnCall()}</div>` })}
 <section class="section">
 <div class="wrap">
 ${industryList(P, { page: true })}

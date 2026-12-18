@@ -123,7 +123,7 @@ export function footer(root) {
     <div class="foot-brand">
       <div class="foot-marks"><a class="logo-plate logo-plate-lg" href="${root}index.html"><img src="${root}assets/brand/asap-logo.png" width="1420" height="513" alt="ASAP Personnel, home" loading="lazy"></a>${tmStamp(root, 'tm-brand')}</div>
       <p class="foot-slogan">${t('Right People, Right Now!', '¡La gente correcta, ahora mismo!')}</p>
-      <p>${t('Staffing for manufacturing, warehouses, call centers, offices, sales and apartment communities since 2010, plus payrolling services. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos desde 2010, además de servicios de nómina. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
+      <p>${t('Staffing and workforce solutions for manufacturing, warehouses, call centers, offices, sales and apartment communities since 2010, plus payrolling services. Office hours Monday to Friday, 8:00 AM to 5:00 PM.', 'Personal y soluciones de fuerza laboral para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos desde 2010, además de servicios de nómina. Horario de oficina: lunes a viernes, de 8:00 a. m. a 5:00 p. m.')}</p>
     </div>
     <ul class="foot-branches">${br}</ul>
     <div class="foot-links">

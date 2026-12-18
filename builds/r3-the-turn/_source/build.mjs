@@ -16,7 +16,7 @@ resetI18n();
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="hero-h" class="h-hero">${t('The right people, for every kind of work.', 'La gente correcta, para cada tipo de trabajo.')}</h1>
-      <p class="hero-sub">${t('Staffing for manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Dallas, Fort Worth, Houston, The Woodlands and Atlanta. Since 2010.', 'Personal para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Dallas, Fort Worth, Houston, The Woodlands y Atlanta. Desde 2010.')}</p>
+      <p class="hero-sub">${t('Temporary staffing, temp-to-hire and payrolling for manufacturing, warehouses, call centers, offices, sales and apartment communities. Dallas, Fort Worth, Houston, The Woodlands and Atlanta. Since 2010.', 'Personal temporal, temporal con contratación y servicio de nómina para manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos. Dallas, Fort Worth, Houston, The Woodlands y Atlanta. Desde 2010.')}</p>
       ${heroButtons(root)}
       ${govLine(root, 'on-night')}
     </div>
@@ -68,7 +68,7 @@ resetI18n();
     <h2 id="how-h" class="h-sec">${t('How it works', 'Cómo funciona')}</h2>
     <ol class="steps">
       <li><h3>${t('Apply', 'Aplica')}</h3><p>${t('Apply on our job board or call the branch nearest you.', 'Aplica en nuestra bolsa de trabajo o llama a la oficina más cercana.')}</p></li>
-      <li><h3>${t('Meet us', 'Conócenos')}</h3><p>${t('Every candidate is personally interviewed and evaluated by our team.', 'Nuestro equipo entrevista y evalúa en persona a cada candidato.')}</p></li>
+      <li><h3>${t('Meet us', 'Conócenos')}</h3><p>${t('Every candidate is pre-screened: personally interviewed and evaluated by our recruiters.', 'Cada candidato es preseleccionado: nuestros reclutadores lo entrevistan y evalúan en persona.')}</p></li>
       <li><h3>${t('Get placed', 'Empieza a trabajar')}</h3><p>${t('We match you with an employer in the area you want to work. Many temp roles become permanent.', 'Te asignamos con un empleador en la zona donde quieres trabajar. Muchos puestos temporales se vuelven permanentes.')}</p></li>
     </ol>
   </div>
@@ -104,7 +104,7 @@ resetI18n();
   <div class="wrap emp-grid">
     <div>
       <h1 id="em-h" class="h-page" style="view-transition-name: page-title">${t('Staff for your business.', 'Personal para tu empresa.')}</h1>
-      <p class="lede">${t('Tell us the role, the start date and the work site. We send people we have personally interviewed, on our payroll and covered by our insurance. Already found the person? Ask about payrolling.', 'Dinos el puesto, la fecha de inicio y el lugar de trabajo. Enviamos personas que entrevistamos en persona, en nuestra nómina y cubiertas por nuestro seguro. ¿Ya encontraste a la persona? Pregunta por el servicio de nómina.')}</p>
+      <p class="lede">${t('Place a job order: tell us the position, headcount, start date and work site. We send pre-screened talent we have personally interviewed, on our W-2 payroll and covered by our insurance. Already found the person? Ask about payrolling.', 'Haga una orden de trabajo: díganos el puesto, cuántas personas necesita, la fecha de inicio y el lugar de trabajo. Enviamos talento preseleccionado que entrevistamos en persona, en nuestra nómina W-2 y cubierto por nuestro seguro. ¿Ya encontró a la persona? Pregunte por el servicio de nómina.')}</p>
       <div class="hero-ctas">
         <a class="btn btn-light btn-lg magnetic" href="#request">${t('Request staff', 'Solicitar personal')}</a>
         <a class="btn btn-ghost btn-lg" href="${tel(PHONE.main)}">${t('Call', 'Llamar al')} ${PHONE.main}</a>
@@ -129,9 +129,9 @@ ${showcase(root)}
 <section class="mist sec" aria-labelledby="terms-h">
   <div class="wrap two-col">
     <div>
-      <h2 id="terms-h" class="h-sec">${t('Simple terms', 'Términos sencillos')}</h2>
+      <h2 id="terms-h" class="h-sec">${t('Flexible staffing terms', 'Términos de personal flexibles')}</h2>
       <ul class="ticks">
-        <li>${t('Temporary, temp-to-hire or buy out.', 'Temporal, temporal con contratación o contratación directa.')}</li>
+        <li>${t('Temporary staffing, temp-to-hire or buyout (move a temp onto your own payroll).', 'Personal temporal, temporal con contratación o buyout (pase a un temporal a su propia nómina).')}</li>
         <li>${t('4-hour minimum billed per assignment.', 'Mínimo de 4 horas facturadas por asignación.')}</li>
         <li>${t('Cancel by 6 PM the day before.', 'Cancela antes de las 6 p. m. del día anterior.')}</li>
         <li>${t('We carry general liability and workers’ compensation, and run payroll.', 'Contamos con seguro de responsabilidad general y compensación laboral, y manejamos la nómina.')}</li>
@@ -147,7 +147,7 @@ ${showcase(root)}
 ${govSection(root)}
 <section class="paper sec" id="request" aria-labelledby="req-h">
   <div class="wrap form-wrap">
-    <h2 id="req-h" class="h-sec">${t('Request staff', 'Solicitar personal')}</h2>
+    <h2 id="req-h" class="h-sec">${t('Place a job order', 'Haga una orden de trabajo')}</h2>
     <p class="lede">${t('Prefer to talk? Call', '¿Prefieres hablar? Llama al')} <a href="${tel(PHONE.main)}">${PHONE.main}</a> (Dallas), <a href="${tel(PHONE.mid)}">${PHONE.mid}</a> (Mid-Cities) ${t('or', 'o')} <a href="${tel(PHONE.hou)}">${PHONE.hou}</a> (Houston).</p>
     ${requestForm()}
   </div>
@@ -248,9 +248,9 @@ ${credentials({ variant: 'band', root })}
     <div>
       <h2 id="gw-h" class="h-sec">${t('How we work', 'Cómo trabajamos')}</h2>
       <ul class="ticks">
-        <li>${t('Every candidate is personally interviewed and evaluated by our team.', 'Nuestro equipo entrevista y evalúa en persona a cada candidato.')}</li>
+        <li>${t('Every candidate is pre-screened: personally interviewed and evaluated by our recruiters.', 'Cada candidato es preseleccionado: nuestros reclutadores lo entrevistan y evalúan en persona.')}</li>
         <li>${t('We carry general liability and workers’ compensation, and run payroll.', 'Contamos con seguro de responsabilidad general y compensación laboral, y manejamos la nómina.')}</li>
-        <li>${t('Temporary, temp-to-hire or buy out.', 'Temporal, temporal con contratación o contratación directa.')}</li>
+        <li>${t('Temporary staffing, temp-to-hire or buyout (move a temp onto your own payroll).', 'Personal temporal, temporal con contratación o buyout (pase a un temporal a su propia nómina).')}</li>
         <li>${t('Offices in Dallas, Mid-Cities, Houston and Atlanta.', 'Oficinas en Dallas, Mid-Cities, Houston y Atlanta.')}</li>
       </ul>
     </div>
@@ -282,7 +282,7 @@ resetI18n();
   <div class="wrap">
     <p class="eyebrow">${t('Industries', 'Industrias')}</p>
     <h1 id="in-h" class="h-page">${t('Six industries, one way of working.', 'Seis industrias, una forma de trabajar.')}</h1>
-    <p class="lede">${t('Manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Every person is personally interviewed and evaluated, for temporary, temp-to-hire and buy-out roles, from offices in Dallas, Mid-Cities, Houston and Atlanta.', 'Manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Cada persona es entrevistada y evaluada en persona, para puestos temporales, temporales con contratación y de contratación directa, desde oficinas en Dallas, Mid-Cities, Houston y Atlanta.')}</p>
+    <p class="lede">${t('Manufacturing, warehouses, call centers, offices, sales and apartment communities, plus payrolling services. Every person is personally interviewed and evaluated, for temporary staffing, temp-to-hire and buyouts, from offices in Dallas, Mid-Cities, Houston and Atlanta.', 'Manufactura, almacenes, centros de llamadas, oficinas, ventas y comunidades de apartamentos, además de servicios de nómina. Cada persona es entrevistada y evaluada en persona, para puestos temporales, temporales con contratación y de contratación directa, desde oficinas en Dallas, Mid-Cities, Houston y Atlanta.')}</p>
     <div class="hero-ctas">
       <a class="btn btn-blue btn-lg" href="${tel(PHONE.main)}">${t('Call', 'Llamar al')} ${PHONE.main}</a>
       <a class="btn btn-line btn-lg" href="${root}employers/index.html#request">${t('Request staff', 'Solicitar personal')}</a>

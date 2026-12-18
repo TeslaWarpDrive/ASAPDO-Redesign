@@ -812,3 +812,6 @@ html.hdr-fit-1 .btn-call .sr-only { position: absolute !important; }
 html.hdr-fit-2 .main-nav { display: none; }
 html.hdr-fit-2 .menu-btn { display: inline-flex; }
 html.hdr-fit-2 .hdr-inner { justify-content: space-between; }
+
+/* r6: service tile sub-label on navy */
+.ind-svc .ind-sub { color: var(--blue-light); }
